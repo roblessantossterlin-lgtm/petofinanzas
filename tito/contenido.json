@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-11-27",
+  "actualizado": "2026-11-28",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -142,6 +142,20 @@
       "titulo": "La canción de pedir perdón",
       "archivo": "assets/cancion-2026-11-27-perdon.mp3",
       "fecha": "2026-11-27"
+    },
+    {
+      "id": "dibujo-2026-11-28-abeja",
+      "tipo": "dibujo",
+      "titulo": "Tito y la abeja",
+      "archivo": "assets/dibujo-2026-11-28-abeja.png",
+      "fecha": "2026-11-28"
+    },
+    {
+      "id": "cancion-2026-11-28-manos",
+      "tipo": "cancion",
+      "titulo": "La canción de lavarse las manos",
+      "archivo": "assets/cancion-2026-11-28-manos.mp3",
+      "fecha": "2026-11-28"
     }
   ]
 }
