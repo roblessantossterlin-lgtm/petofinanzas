@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-11-28",
+  "actualizado": "2026-11-29",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -156,6 +156,20 @@
       "titulo": "La canción de lavarse las manos",
       "archivo": "assets/cancion-2026-11-28-manos.mp3",
       "fecha": "2026-11-28"
+    },
+    {
+      "id": "dibujo-2026-11-29-castillo",
+      "tipo": "dibujo",
+      "titulo": "Tito y el castillo",
+      "archivo": "assets/dibujo-2026-11-29-castillo.png",
+      "fecha": "2026-11-29"
+    },
+    {
+      "id": "cancion-2026-11-29-porfavor",
+      "tipo": "cancion",
+      "titulo": "La canción del por favor",
+      "archivo": "assets/cancion-2026-11-29-porfavor.mp3",
+      "fecha": "2026-11-29"
     }
   ]
 }
