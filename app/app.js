@@ -36,8 +36,8 @@ applyPlatformClass();
 
 /* ---------------- Constantes ---------------- */
 const DB_KEY = 'cgastos.db.v1';
-const BUILD_LABEL = 'Compilación 118';
-const BUILD_NUM = 118;
+const BUILD_LABEL = 'Compilación 119';
+const BUILD_NUM = 119;
 /* Compilación 58 (informe de testers, día 6): la etiqueta visible se
    lee en el idioma activo — en inglés el pie ya no termina en la
    palabra española «Compilación». BUILD_LABEL queda como forma
@@ -14355,13 +14355,15 @@ function closeMenu() {
    5. Vista previa de importar (CSV/PDF) visible: cancelarla.
    6. Panel «Secciones visibles» abierto en Ajustes: plegarlo.
    7. Cualquier sección que no sea la principal: volver a ella.
-   8. Ya en la principal: la primera pulsación avisa con un mensaje
-      breve («Pulsa atrás otra vez para salir») y solo la segunda,
-      dentro de 2,5 s, sale con App.exitApp(). Nadie queda atrapado:
-      dos atrás seguidos salen, sin más fricción.
+   8. Ya en la principal y en modo demo: salir de la demo
+      (Compilación 119), como el botón «Salir de la demo».
+   9. Ya en la principal (app real): la primera pulsación avisa con
+      un mensaje breve («Pulsa atrás otra vez para salir») y solo la
+      segunda, dentro de 2,5 s, sale con App.exitApp(). Nadie queda
+      atrapado: dos atrás seguidos salen, sin más fricción.
    handleHardwareBack() devuelve qué hizo ('exit', 'drawer', 'photo',
-   'sheet', 'panel', 'home' o 'arm-exit') para que las pruebas lo
-   verifiquen sin teléfono. */
+   'sheet', 'panel', 'home', 'demo' o 'arm-exit') para que las
+   pruebas lo verifiquen sin teléfono. */
 let backExitArmedAt = 0;
 function handleHardwareBack() {
   const shell = document.getElementById('app-shell');
@@ -14381,6 +14383,12 @@ function handleHardwareBack() {
     if (body && !body.hidden) { toggleSectionsBody(); return 'panel'; }
   }
   if (currentView !== 'home') { showView('home'); return 'home'; }
+  /* Compilación 119: ya en la principal Y en modo demo, atrás SALE
+     de la demo (igual que el botón «Salir de la demo») en vez de
+     armar la salida de la app. Antes, el visitante de la demo veía
+     «Pulsa atrás otra vez para salir» y la segunda pulsación
+     cerraba la app entera: la demo parecía no tener salida. */
+  if (demoMode) { exitDemo(); return 'demo'; }
   const now = Date.now();
   if (now - backExitArmedAt < 2500) { backExitArmedAt = 0; return 'exit'; }
   backExitArmedAt = now;
