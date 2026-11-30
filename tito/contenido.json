@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-11-29",
+  "actualizado": "2026-11-30",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -170,6 +170,20 @@
       "titulo": "La canción del por favor",
       "archivo": "assets/cancion-2026-11-29-porfavor.mp3",
       "fecha": "2026-11-29"
+    },
+    {
+      "id": "dibujo-2026-11-30-nieve",
+      "tipo": "dibujo",
+      "titulo": "Tito y la nieve",
+      "archivo": "assets/dibujo-2026-11-30-nieve.png",
+      "fecha": "2026-11-30"
+    },
+    {
+      "id": "cancion-2026-11-30-vestirse",
+      "tipo": "cancion",
+      "titulo": "La canción de vestirse",
+      "archivo": "assets/cancion-2026-11-30-vestirse.mp3",
+      "fecha": "2026-11-30"
     }
   ]
 }
