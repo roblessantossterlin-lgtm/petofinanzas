@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-12-01",
+  "actualizado": "2026-12-02",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -198,6 +198,20 @@
       "titulo": "La canción de escuchar",
       "archivo": "assets/cancion-2026-12-01-escuchar.mp3",
       "fecha": "2026-12-01"
+    },
+    {
+      "id": "dibujo-2026-12-02-bicicleta",
+      "tipo": "dibujo",
+      "titulo": "Tito y la bicicleta",
+      "archivo": "assets/dibujo-2026-12-02-bicicleta.png",
+      "fecha": "2026-12-02"
+    },
+    {
+      "id": "cancion-2026-12-02-valentia",
+      "tipo": "cancion",
+      "titulo": "La canción de la valentía",
+      "archivo": "assets/cancion-2026-12-02-valentia.mp3",
+      "fecha": "2026-12-02"
     }
   ]
 }
