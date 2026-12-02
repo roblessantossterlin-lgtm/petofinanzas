@@ -2049,19 +2049,7 @@
        desplegable de tres botones de la Comp. 85 quedó cancelado. -->
   <button id="fab-universal" class="fab fab-universal88" type="button" data-i18n-aria="chat88_fab_aria" aria-label="Abrir el chat de PETO">✨</button>
   <!-- Compilación 86 · Añadido 10: pantalla de permisos de primer uso. -->
-<section id="view-perms" class="view perms-view" hidden>
-  <header class="chat-head">
-    <h2 data-i18n="perm10_title">Antes de empezar</h2>
-  </header>
-  <div class="perms-body">
-    <p class="perms-intro" data-i18n="perm10_intro"></p>
-    <div id="perm-rows-welcome"></div>
-  </div>
-  <footer class="perms-foot">
-    <button type="button" id="perm-skip" class="btn" data-i18n="perm10_skip">Omitir</button>
-    <button type="button" id="perm-continue" class="btn primary" data-i18n="perm10_continue">Continuar</button>
-  </footer>
-</section>
+
 <!-- Compilación 86 · Añadido 10: explicación cuando un permiso está denegado. -->
 <!-- Compilación 87 (punto 4): la «semana en dinero» completa vive
      aquí, en su propia vista; en Inicio solo van 2 líneas + Ver más. -->
@@ -2273,6 +2261,24 @@
     <button id="photo-overlay-close" type="button" class="btn btn-secondary" data-i18n="photo_close">Cerrar</button>
   </div>
 </div>
+<!-- Compilación 120: la hoja de permisos vive FUERA de #app-shell.
+     Dentro quedaba atrapada en el contenedor oculto cuando se abría
+     desde la bienvenida («Empezar»/entrevista parecían muertos en
+     Android: la hoja se abría a 0×0 dentro del shell escondido). -->
+<section id="view-perms" class="view perms-view" hidden>
+  <header class="chat-head">
+    <h2 data-i18n="perm10_title">Antes de empezar</h2>
+  </header>
+  <div class="perms-body">
+    <p class="perms-intro" data-i18n="perm10_intro"></p>
+    <div id="perm-rows-welcome"></div>
+  </div>
+  <footer class="perms-foot">
+    <button type="button" id="perm-skip" class="btn" data-i18n="perm10_skip">Omitir</button>
+    <button type="button" id="perm-continue" class="btn primary" data-i18n="perm10_continue">Continuar</button>
+  </footer>
+</section>
+
 
 <section id="san-public" hidden>
   <div id="san-public-topbar" hidden>

@@ -36,8 +36,8 @@ applyPlatformClass();
 
 /* ---------------- Constantes ---------------- */
 const DB_KEY = 'cgastos.db.v1';
-const BUILD_LABEL = 'Compilación 119';
-const BUILD_NUM = 119;
+const BUILD_LABEL = 'Compilación 120';
+const BUILD_NUM = 120;
 /* Compilación 58 (informe de testers, día 6): la etiqueta visible se
    lee en el idioma activo — en inglés el pie ya no termina en la
    palabra española «Compilación». BUILD_LABEL queda como forma
@@ -251,6 +251,9 @@ let db = null;
    la sincronización con la nube queda apagada en la demo. */
 const DEMO_DB_KEY = 'cgastos.db.demo.v1';
 const DEMO_FLAG_KEY = 'cgastos.demo.v1';
+/* Compilación 120: la demo se abrió desde la bienvenida
+   (todavía sin cuenta): al salir se vuelve a la bienvenida. */
+const DEMO_WELCOME_KEY = 'cgastos.demo.welcome.v1';
 let demoMode = false;
 let expMonth = currentMonthKey();
 /* Compilación 109 (punto 1): el filtro de la lista de Gastos —
@@ -315,6 +318,10 @@ function defaultData() {
        Pro» de Inicio recuerda cuándo se cerró para reaparecer a
        los 14 días (proCardDismissedAt). */
     guideDone: false, proCardDismissedAt: null,
+    /* Compilación 120: la oferta de Pro quedó pendiente de
+       PRESENTAR tras crear una cuenta nueva (ver
+       maybeShowProOffer120); false = nada pendiente. */
+    proOfferPending120: false,
       /* Parche Compilación 49: versión del mapa de categorías del
          banco ya aplicada a ESTOS datos (settings.bankMapV en
          bankRunSync). 0 = los movimientos del banco se importaron
@@ -528,6 +535,12 @@ function enterDemo() {
     localStorage.setItem(DEMO_FLAG_KEY, '1');
     localStorage.removeItem(DEMO_DB_KEY);
   } catch (e) { /* sin almacenamiento: la demo vive solo en memoria */ }
+  try {
+    const ob120 = document.getElementById('view-onboarding');
+    const shell120 = document.getElementById('app-shell');
+    if ((ob120 && !ob120.hidden) || (shell120 && shell120.hidden)) localStorage.setItem(DEMO_WELCOME_KEY, '1');
+    else localStorage.removeItem(DEMO_WELCOME_KEY);
+  } catch (e) { /* sin almacenamiento: manda la regla de onboarded */ }
   demoMode = true;
   const demo = demoData();
   try { localStorage.setItem(DEMO_DB_KEY, JSON.stringify(demo)); } catch (e) { /* sigue en memoria */ }
@@ -551,6 +564,13 @@ function exitDemo() {
   applyTextSize();
   applyStaticI18n();
   renderSettings();
+  /* Compilación 120: quien entró a la demo desde la bienvenida
+     (todavía sin cuenta) vuelve a la bienvenida al salir,
+     aunque un toque previo en «Empezar» hubiera marcado
+     onboarded: la demo no es una puerta al Inicio real. */
+  let fromWelcome120 = false;
+  try { fromWelcome120 = localStorage.getItem(DEMO_WELCOME_KEY) === '1'; localStorage.removeItem(DEMO_WELCOME_KEY); } catch (e) { /* sin almacenamiento */ }
+  if (fromWelcome120) { showOnboarding(); return; }
   if (!db.settings.onboarded) { showOnboarding(); return; }
   if (db.settings.pinHash) { showLock(); return; }
   document.getElementById('view-onboarding').hidden = true;
@@ -1020,6 +1040,7 @@ function validateData(raw) {
   d.settings.proCardDismissedAt =
     (typeof s.proCardDismissedAt === 'number' && Number.isFinite(s.proCardDismissedAt))
       ? s.proCardDismissedAt : null;
+  d.settings.proOfferPending120 = s.proOfferPending120 === true;
   d.settings.bankMapV = (typeof s.bankMapV === 'number' && Number.isFinite(s.bankMapV) && s.bankMapV >= 0)
     ? Math.trunc(s.bankMapV) : 0;
   /* Compilación 50: la copia local de conexiones y saldos del
@@ -24684,6 +24705,12 @@ async function onCloudSignUp() {
       await cloudPush();
       sharedRefresh();
       cloudStatus(t('cloud_ok_up'));
+      /* Compilación 120: cuenta NUEVA → la oferta de Pro se
+         presenta al momento si no hay asistente abierto; si lo
+         hay, queda pendiente y la presenta finishSetupWizard. */
+      markProOfferPending120();
+      const wiz120 = document.getElementById('setup-wizard');
+      if (!wiz120 || wiz120.hidden) maybeShowProOffer120();
     } else {
       showError('cloud-error', t('cloud_err_confirm'));
     }
@@ -24854,7 +24881,7 @@ async function onCloudDeleteConfirm105() {
   await cloudSignOutLocalOnly();
   try { localStorage.removeItem(DB_KEY); } catch (e) { /* sin almacenamiento */ }
   try { localStorage.removeItem(OWNER_KEY105); } catch (e) { /* sin almacenamiento */ }
-  try { localStorage.removeItem(DEMO_DB_KEY); localStorage.removeItem(DEMO_FLAG_KEY); } catch (e) { /* sin almacenamiento */ }
+  try { localStorage.removeItem(DEMO_DB_KEY); localStorage.removeItem(DEMO_FLAG_KEY); localStorage.removeItem(DEMO_WELCOME_KEY); } catch (e) { /* sin almacenamiento */ }
   demoMode = false;
   db = defaultData();
   try { db.settings.summaryTz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* zona por defecto */ }
@@ -25148,6 +25175,9 @@ async function onGateSubmit103(ev) {
         await cloudSyncNow(true);
         renderCloudCard();
         gate103Status('');
+        /* Compilación 120: cuenta NUEVA → al entrar se presenta
+           el muro de Pro (lo consume enterApp). */
+        markProOfferPending120();
         webGateProceed103();
         /* Compilación 105 (punto 3): el registro con éxito entra
            directo Y lo confirma a la vista dentro de la app. */
@@ -30657,6 +30687,31 @@ function hideProPaywall() {
   const o = document.getElementById('pro-paywall');
   if (o) o.hidden = true;
 }
+/* Compilación 120 (rechazo de Apple, Guideline 2.1(a): el revisor
+   creó una cuenta y Pro ya estaba activo sin ver nunca la compra).
+   Al crear una cuenta NUEVA, Pro NO se activa en silencio: se
+   PRESENTA el muro de compra con la prueba de 14 días que ofrece
+   la tienda, y la persona decide — suscribirse (la hoja de pago de
+   la tienda manda) o cerrarlo con «Ahora no» y seguir gratis. La
+   bandera solo anota que la oferta quedó pendiente de presentar;
+   se consume una sola vez y entrar con una cuenta existente nunca
+   la marca. El estado Pro sigue viviendo SOLO en la confirmación
+   de la tienda (PetoBilling._sync), como siempre. */
+function markProOfferPending120() {
+  if (!db || !db.settings) return;
+  if (db.settings.proOfferPending120 !== true) {
+    db.settings.proOfferPending120 = true;
+    save();
+  }
+}
+function maybeShowProOffer120() {
+  if (!db || !db.settings || db.settings.proOfferPending120 !== true) return false;
+  db.settings.proOfferPending120 = false;
+  save();
+  if (demoMode || isPro()) return false;
+  showProPaywall();
+  return true;
+}
 function onProWaitlist() {
   db.settings.proWaitlist = true;
   save();
@@ -33065,6 +33120,9 @@ function enterApp() {
   if (setupPending) { setupPending = false; startSetupWizard(); }
   else if (guidePending) { guidePending = false; startGuideTour(); }
   else if (ob98Pending) { ob98Pending = false; tour100AfterInterview = !db.settings.guideDone; openAiChat(); chat88Push('start98', null, ''); }
+  /* Compilación 120: cuenta recién creada → ANTES del tour se
+     presenta el muro de Pro con la prueba de la tienda. */
+  else if (maybeShowProOffer120()) { /* muro presentado: el tour espera a la próxima entrada */ }
   /* Compilación 100: sin asistente, sin guía pendiente y sin
      entrevista, llegar a Inicio dispara el tour si nunca se vio. */
   else maybeStartTour100();
@@ -33378,6 +33436,9 @@ function finishSetupWizard() {
      muerto). Si la IA falla, ob98Start98 ya enseña el error en
      el chat con su tarjeta de respaldo: nunca pantalla muerta. */
   if (ob98Pending) { ob98Pending = false; tour100AfterInterview = !db.settings.guideDone; openAiChat(); chat88Push('start98', null, ''); return; }
+  /* Compilación 120: si el asistente creó la cuenta, el muro de
+     Pro se presenta al terminar, antes del tour. */
+  if (maybeShowProOffer120()) return;
   startGuideTour();
 }
 /* Compilación 101 (pedido de Sterlin): el nombre se pide JUNTO
