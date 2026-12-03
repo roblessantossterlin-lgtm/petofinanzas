@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-12-02",
+  "actualizado": "2026-12-03",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -212,6 +212,20 @@
       "titulo": "La canción de la valentía",
       "archivo": "assets/cancion-2026-12-02-valentia.mp3",
       "fecha": "2026-12-02"
+    },
+    {
+      "id": "dibujo-2026-12-03-tambor",
+      "tipo": "dibujo",
+      "titulo": "Tito y el tambor",
+      "archivo": "assets/dibujo-2026-12-03-tambor.png",
+      "fecha": "2026-12-03"
+    },
+    {
+      "id": "cancion-2026-12-03-cama",
+      "tipo": "cancion",
+      "titulo": "La canción de la cama",
+      "archivo": "assets/cancion-2026-12-03-cama.mp3",
+      "fecha": "2026-12-03"
     }
   ]
 }
