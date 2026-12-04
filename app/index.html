@@ -51,6 +51,16 @@
   <div class="chat-head107">
     <h2 data-i18n="ai2_chat_title">Pregúntale a tu dinero</h2>
   </div>
+  <!-- Compilación 123: el progreso de la entrevista de
+       bienvenida (barra que arranca por encima de cero, las 6
+       facetas que se van llenando y «Saltar pregunta»). Vive
+       oculto fuera de la entrevista; lo pinta ob123SyncProgress. -->
+  <div id="ob123-progress" class="ob123-progress" hidden>
+    <p id="ob123-progress-label" class="small"></p>
+    <div class="ob123-bar"><div id="ob123-bar-fill"></div></div>
+    <div id="ob123-chips" class="ob123-chips"></div>
+    <button id="ob123-skip" type="button" class="btn btn-ghost btn-small" data-i18n="c123_ob_skip_btn">Saltar pregunta</button>
+  </div>
   <button class="btn btn-back" type="button" id="ai-chat-back" data-i18n="back">← Todas las opciones</button>
   <div id="ai-chat-msgs" class="chat-msgs"></div>
   <p id="ai-chat-status" class="muted small" aria-live="polite"></p>
@@ -82,20 +92,19 @@
 <section id="view-onboarding" class="view" hidden>
   <div class="onboarding-box welcome-box">
     <img class="ob-logo" src="icons/icon-192.png" alt="PETO Finanzas" width="96" height="96">
-    <h2 data-i18n="ob_title">Tu dinero, claro y sin estrés</h2>
+    <h2 data-i18n="ob_title">PETO Finanzas: descubre en qué se te va el dinero</h2>
     <p class="ob-intro"><span data-i18n="ob_intro_1">Apunta un gasto en segundos.</span><br>
     <span data-i18n="ob_intro_2">Con tu cuenta en la nube.</span><br>
     <span data-i18n="ob_intro_3">Tus datos se sincronizan con tu teléfono.</span></p>
-    <div id="ob-start-wrap">
-      <button id="ob-start" type="button" class="btn btn-primary btn-big" data-i18n="ob_start">Empezar</button>
-    </div>
-    <!-- Compilación 98 (Fase F · 7): la entrevista inicial con
-         IA como puerta de entrada alternativa. Entra como
-         «Empezar» y deja abierta su tarjeta en el chat; nada se
-         guarda sin la confirmación de la tarjeta final. -->
+    <!-- Compilación 123: la entrevista es LA puerta de entrada
+         (un solo CTA principal: «Empezar mi plan»); el arranque
+         clásico queda como salida secundaria sin IA. -->
     <div class="ob-interview">
-      <button id="ob-interview-btn" type="button" class="btn btn-secondary btn-big" data-i18n="c98_ob_btn">✨ Empezar con la entrevista de IA</button>
+      <button id="ob-interview-btn" type="button" class="btn btn-primary btn-big" data-i18n="c123_ob_cta">Empezar mi plan</button>
       <p class="muted small" data-i18n="c98_ob_hint">La IA te pregunta y arma tus datos iniciales: ingreso, pagos fijos, deudas y categorías. Nada se guarda sin que lo confirmes.</p>
+    </div>
+    <div id="ob-start-wrap">
+      <button id="ob-start" type="button" class="btn btn-ghost" data-i18n="c123_ob_manual">Empezar sin la IA (formularios)</button>
     </div>
     <div class="ob-demo">
       <button id="ob-demo-btn" type="button" class="btn btn-ghost" data-i18n="demo_btn">Ver una demo</button>
@@ -2191,6 +2200,14 @@
       <p id="pro-sub114" class="pro-sub114"></p>
       <p id="pro-price-line" class="total-line"></p>
       <p id="pro-unified105" class="muted small"></p>
+      <!-- Compilación 123: la línea de tiempo de la prueba
+           (estilo Monarch): hoy empieza, el día 11 avisamos y
+           el día 14 es el primer cobro — sin cobros sorpresa. -->
+      <ul id="pro-timeline123" class="pro-timeline123">
+        <li data-i18n="c123_tl_today">Hoy: empieza tu prueba gratis con acceso completo</li>
+        <li data-i18n="c123_tl_remind">Día 11: te avisamos antes de que la prueba termine</li>
+        <li data-i18n="c123_tl_charge">Día 14: primer cobro de $4.99 al mes · Cancela cuando quieras</li>
+      </ul>
       <ul id="pro-benefits" class="item-list"></ul>
       <div id="pro-buy-box" hidden>
         <button id="pro-buy-btn" type="button" class="btn btn-primary btn-big"></button>
@@ -2227,10 +2244,15 @@
   <!-- Compilación 105 (punto 13): pantalla previa a Plaid. -->
   <div id="plaid-intro105" class="chooser" hidden>
     <div class="chooser-card">
-      <h3 data-i18n="c105_plaid_title">Conectar tu banco</h3>
-      <p class="muted" data-i18n="c105_plaid_text">Conectar tu banco es opcional y seguro (Plaid). Te pedirá tu banco y tus credenciales del banco; no guardamos tu contraseña. O crea una cuenta manual.</p>
-      <button id="plaid-intro-go105" type="button" class="btn btn-primary btn-big" data-i18n="c105_plaid_continue">Continuar con Plaid</button>
-      <button id="plaid-intro-manual105" type="button" class="btn btn-secondary" data-i18n="c105_plaid_manual">Crear una cuenta manual</button>
+      <h3 data-i18n="c123_bank_title">Conecta tu banco y tu presupuesto se actualiza solo</h3>
+      <ul class="item-list">
+        <li data-i18n="c123_bank_b1">Tus gastos se registran automáticamente, sin escribirlos a mano</li>
+        <li data-i18n="c123_bank_b2">Detectamos suscripciones y cobros que quizá olvidaste</li>
+      </ul>
+      <p class="muted small" data-i18n="c123_bank_sec">🔒 Cifrado de 256 bits · Nunca vemos tu contraseña · Puedes desconectarlo cuando quieras</p>
+      <p class="muted small" data-i18n="c123_bank_proline">La sincronización automática es parte de PETO Pro, con 14 días gratis.</p>
+      <button id="plaid-intro-go105" type="button" class="btn btn-primary btn-big" data-i18n="c123_bank_cta">Añadir mi banco al instante</button>
+      <button id="plaid-intro-manual105" type="button" class="btn btn-secondary" data-i18n="c123_bank_skip">Ahora no — empezar a mano</button>
       <button id="plaid-intro-cancel105" type="button" class="btn btn-ghost" data-i18n="btn_cancel">Cancelar</button>
     </div>
   </div>

@@ -1,4 +1,15 @@
 /* PETO Finanzas — estilos (sin recursos externos) */
+
+/* ---------------- Compilación 123 · Progreso de la entrevista
+   y línea de tiempo del muro de Pro ---------------- */
+.ob123-progress { margin: 8px 0 4px; }
+.ob123-bar { height: 8px; border-radius: 999px; background: rgba(127, 127, 127, .25); overflow: hidden; }
+#ob123-bar-fill { height: 100%; width: 0; border-radius: 999px; background: var(--accent); transition: width .4s ease; }
+.ob123-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.ob123-chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(127, 127, 127, .45); opacity: .7; }
+.ob123-chip.done { opacity: 1; border-color: var(--accent); }
+.pro-timeline123 { text-align: left; margin: 10px 0; padding-left: 22px; }
+.pro-timeline123 li { margin: 4px 0; }
 :root{
   --accent:#F5A623;
   --accent-dark:#FFB93E;
