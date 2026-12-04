@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-12-03",
+  "actualizado": "2026-12-04",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -226,6 +226,20 @@
       "titulo": "La canción de la cama",
       "archivo": "assets/cancion-2026-12-03-cama.mp3",
       "fecha": "2026-12-03"
+    },
+    {
+      "id": "dibujo-2026-12-04-zapato",
+      "tipo": "dibujo",
+      "titulo": "Tito y el zapato",
+      "archivo": "assets/dibujo-2026-12-04-zapato.png",
+      "fecha": "2026-12-04"
+    },
+    {
+      "id": "cancion-2026-12-04-cara",
+      "tipo": "cancion",
+      "titulo": "La canción de la cara",
+      "archivo": "assets/cancion-2026-12-04-cara.mp3",
+      "fecha": "2026-12-04"
     }
   ]
 }
