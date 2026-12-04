@@ -33245,7 +33245,11 @@ function ob123BankSkip(m) {
    gasto, sin pantalla de fracaso. */
 function ob123BankSkipped() {
   ob123ScheduleBankReminder();
-  showView('home');
+  /* El formulario de gasto vive en la vista Gastos (Comp. 89):
+     hay que navegar ahí, como hace la entrada normal de gasto;
+     en Inicio el formulario quedaba dentro de una vista oculta. */
+  showView('gastos');
+  resetExpenseForm();
   openExpenseForm89();
   const w = document.getElementById('exp-form-wrap89');
   if (w && typeof w.scrollIntoView === 'function') {
@@ -33275,7 +33279,8 @@ function ob123BankConnected() {
 function ob123FirstExpense(m) {
   if (m) m.state = 'opened';
   closeAiChat();
-  showView('home');
+  showView('gastos');
+  resetExpenseForm();
   openExpenseForm89();
   const w = document.getElementById('exp-form-wrap89');
   if (w && typeof w.scrollIntoView === 'function') {
