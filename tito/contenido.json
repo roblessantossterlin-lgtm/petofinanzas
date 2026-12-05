@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-12-04",
+  "actualizado": "2026-12-05",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -240,6 +240,20 @@
       "titulo": "La canción de la cara",
       "archivo": "assets/cancion-2026-12-04-cara.mp3",
       "fecha": "2026-12-04"
+    },
+    {
+      "id": "dibujo-2026-12-05-gato",
+      "tipo": "dibujo",
+      "titulo": "Tito y el gato",
+      "archivo": "assets/dibujo-2026-12-05-gato.png",
+      "fecha": "2026-12-05"
+    },
+    {
+      "id": "cancion-2026-12-05-agua",
+      "tipo": "cancion",
+      "titulo": "La canción del agua",
+      "archivo": "assets/cancion-2026-12-05-agua.mp3",
+      "fecha": "2026-12-05"
     }
   ]
 }
