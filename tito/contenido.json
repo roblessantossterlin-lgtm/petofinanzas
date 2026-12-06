@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-12-05",
+  "actualizado": "2026-12-06",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -254,6 +254,20 @@
       "titulo": "La canción del agua",
       "archivo": "assets/cancion-2026-12-05-agua.mp3",
       "fecha": "2026-12-05"
+    },
+    {
+      "id": "dibujo-2026-12-06-perro",
+      "tipo": "dibujo",
+      "titulo": "Tito y el perro",
+      "archivo": "assets/dibujo-2026-12-06-perro.png",
+      "fecha": "2026-12-06"
+    },
+    {
+      "id": "cancion-2026-12-06-amigo",
+      "tipo": "cancion",
+      "titulo": "La canción del amigo",
+      "archivo": "assets/cancion-2026-12-06-amigo.mp3",
+      "fecha": "2026-12-06"
     }
   ]
 }
