@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-12-07",
+  "actualizado": "2026-12-08",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -282,6 +282,20 @@
       "titulo": "La canción de reciclar",
       "archivo": "assets/cancion-2026-12-07-reciclar.mp3",
       "fecha": "2026-12-07"
+    },
+    {
+      "id": "dibujo-2026-12-08-huerta",
+      "tipo": "dibujo",
+      "titulo": "Tito y el manzano",
+      "archivo": "assets/dibujo-2026-12-08-huerta.png",
+      "fecha": "2026-12-08"
+    },
+    {
+      "id": "cancion-2026-12-08-turno",
+      "tipo": "cancion",
+      "titulo": "La canción del turno",
+      "archivo": "assets/cancion-2026-12-08-turno.mp3",
+      "fecha": "2026-12-08"
     }
   ]
 }
