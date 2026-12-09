@@ -228,6 +228,15 @@ hr{border:none;border-top:1px solid var(--line);margin:1.1rem 0}
 .item-sub{color:var(--muted);font-size:.88rem;word-break:break-word}
 .item-amount{font-weight:700;white-space:nowrap}
 .item-actions{display:flex;gap:.4rem;flex:0 0 auto}
+/* Compilación 125: en ancho de teléfono las acciones de una fila .item
+   bajan a su propia fila completa. Antes .item-actions (flex:0 0 auto,
+   sin wrap) exprimía .item-main hasta una columna de 1 carácter
+   (Deudas: 22–35px) y desbordaba la pantalla (Ahorros: acciones de
+   365px en pantallas de 360–430px). En pantallas anchas no cambia nada. */
+@media (max-width:560px){
+  .item{flex-wrap:wrap}
+  .item-actions{flex:1 1 100%;flex-wrap:wrap}
+}
 .chip{
   display:inline-block;padding:.16rem .62rem;letter-spacing:.01em;border-radius:999px;font-size:.78rem;font-weight:700;
 }
@@ -1878,6 +1887,11 @@ html[data-theme="oscuro"] .chat-pill93{background:rgba(19,19,43,.45)}
 /* P14: el selector crudo de foto queda oculto (sin display:none,
    para que el botón propio pueda abrirlo en todos los navegadores). */
 .sr-only-file99{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+/* Compilación 125: .form-card input (mayor especificidad) estiraba
+   este selector oculto a width:100% y, en position:absolute,
+   desbordaba la pantalla en Ahorros (scroll horizontal fantasma).
+   Se gana la especificidad y se mantiene en 1px. */
+.form-card input.sr-only-file99{width:1px;height:1px;min-height:0;padding:0;border:0}
 .goal-photo-row99{display:flex;align-items:center;gap:.6rem;margin:.4rem 0}
 /* P20: bienvenida con jerarquía clara: selector de idioma arriba
    y alineado, botones de ancho completo (primario, secundario y
