@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-12-09",
+  "actualizado": "2026-12-10",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -310,6 +310,20 @@
       "titulo": "La canción de los libros",
       "archivo": "assets/cancion-2026-12-09-libros.mp3",
       "fecha": "2026-12-09"
+    },
+    {
+      "id": "dibujo-2026-12-10-lluvia",
+      "tipo": "dibujo",
+      "titulo": "Tito y la lluvia",
+      "archivo": "assets/dibujo-2026-12-10-lluvia.png",
+      "fecha": "2026-12-10"
+    },
+    {
+      "id": "cancion-2026-12-10-despacio",
+      "tipo": "cancion",
+      "titulo": "La canción de comer despacio",
+      "archivo": "assets/cancion-2026-12-10-despacio.mp3",
+      "fecha": "2026-12-10"
     }
   ]
 }
