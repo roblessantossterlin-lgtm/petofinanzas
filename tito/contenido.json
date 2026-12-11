@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-12-10",
+  "actualizado": "2026-12-11",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -324,6 +324,20 @@
       "titulo": "La canción de comer despacio",
       "archivo": "assets/cancion-2026-12-10-despacio.mp3",
       "fecha": "2026-12-10"
+    },
+    {
+      "id": "dibujo-2026-12-11-avion",
+      "tipo": "dibujo",
+      "titulo": "Tito y el avión",
+      "archivo": "assets/dibujo-2026-12-11-avion.png",
+      "fecha": "2026-12-11"
+    },
+    {
+      "id": "cancion-2026-12-11-luces",
+      "tipo": "cancion",
+      "titulo": "La canción de las luces",
+      "archivo": "assets/cancion-2026-12-11-luces.mp3",
+      "fecha": "2026-12-11"
     }
   ]
 }
