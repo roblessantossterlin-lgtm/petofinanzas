@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descargar PETO Finanzas — Tu dinero, en orden.</title>
+<meta name="description" content="Descarga PETO Finanzas gratis en Google Play y App Store. Controla tus gastos, tus deudas y tus ahorros en español.">
+<link rel="icon" href="/favicon-192.png">
+<meta property="og:title" content="PETO Finanzas — Tu dinero, en orden.">
+<meta property="og:description" content="Descarga la app gratis: Google Play y App Store.">
+<meta property="og:image" content="https://petofinanzas.com/portada.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: radial-gradient(120% 90% at 50% 0%, #23235c 0%, #14132e 55%, #0d0c22 100%);
+    color: #f4f1e6; height: 100dvh; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 14px 20px 12px; text-align: center;
+  }
+  .logo { width: 52px; height: 52px; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.45); flex: none; }
+  h1 { font-size: clamp(26px, 7vw, 40px); line-height: 1.1; margin: 10px 0 4px; font-weight: 800; flex: none; }
+  h1 .gold { color: #f5b93f; }
+  p.sub { color: #c9c6e8; font-size: 14.5px; max-width: 420px; line-height: 1.35; flex: none; }
+  .shot {
+    width: auto; max-width: min(240px, 64vw); max-height: 36dvh; object-fit: contain;
+    border-radius: 22px; margin: 12px 0 2px; flex: 0 1 auto; min-height: 0;
+    border: 1px solid rgba(245,185,63,.45);
+    box-shadow: 0 24px 60px rgba(0,0,0,.55);
+  }
+  .stores { display: flex; flex-direction: column; gap: 10px; width: min(360px, 92vw); margin-top: 14px; flex: none; }
+  a.store {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    padding: 13px 20px; border-radius: 16px; text-decoration: none;
+    font-size: 18px; font-weight: 800; letter-spacing: .2px;
+    background: #1d1c45; color: #f4f1e6; border: 1.5px solid rgba(245,185,63,.55);
+    transition: transform .12s ease, background .12s ease;
+  }
+  a.store:active { transform: scale(.98); }
+  a.store small { display: block; font-size: 11.5px; font-weight: 600; color: #b9b6dd; letter-spacing: .6px; text-transform: uppercase; }
+  a.store .txt { text-align: left; line-height: 1.25; }
+  a.store.highlight {
+    background: linear-gradient(180deg, #ffc44d, #f0a51f); color: #241a02; border-color: #ffc44d;
+    box-shadow: 0 14px 34px rgba(240,165,31,.35);
+  }
+  a.store.highlight small { color: #6b4e05; }
+  .free { margin-top: 10px; color: #9d9ac4; font-size: 12.5px; flex: none; }
+  footer { margin-top: auto; padding-top: 8px; color: #7c79a6; font-size: 12px; flex: none; }
+  @media (max-height: 700px) {
+    .logo { width: 44px; height: 44px; }
+    h1 { font-size: 24px; margin: 8px 0 2px; }
+    p.sub { font-size: 13.5px; }
+    .shot { max-height: 30dvh; margin: 8px 0 0; }
+    .stores { margin-top: 10px; gap: 8px; }
+    a.store { padding: 11px 18px; font-size: 17px; }
+  }
+  @media (min-height: 900px) {
+    .shot { max-height: 44dvh; }
+  }
+  footer a { color: #b9b6dd; }
+</style>
+</head>
+<body>
+  <img class="logo" src="/logo.png" alt="PETO Finanzas">
+  <h1>Tu dinero,<br><span class="gold">en orden.</span></h1>
+  <p class="sub">Controla tus gastos, tus deudas y tus ahorros en español, desde tu teléfono.</p>
+
+  <img class="shot" src="captura.png" alt="PETO Finanzas en tu teléfono">
+
+  <div class="stores">
+    <a class="store" id="btn-play" href="https://play.google.com/store/apps/details?id=app.peto">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.7 2.2l-.1.1zm12 9.1-2.7-2.7 3.4-3.4 4 2.3c1.2.7 1.2 1.8 0 2.5l-4 2.3-.7-1zm-.6.6 2.7 2.7-3.4 3.4-.1-.1 2.6-2.6c.5-.5.5-1.3 0-1.8L15 12zm-2.1 3.6-9.2 9.2c.3.3.9.4 1.6 0l10.9-6.2-3.3-3zm0-7.2 3.3-3L5.3 1.2c-.7-.4-1.3-.3-1.6 0l9.2 9.2z" transform="scale(.92)"/></svg>
+      <span class="txt"><small>Descargar en</small>Google Play</span>
+    </a>
+    <a class="store" id="btn-appstore" href="https://apps.apple.com/us/app/peto-finanzas/id6837360060">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.9 2.37-4.29 2.48-4.36-1.35-1.98-3.46-2.25-4.21-2.28-1.79-.18-3.5 1.06-4.4 1.06-.91 0-2.31-1.03-3.8-1-1.95.03-3.75 1.14-4.76 2.88-2.03 3.52-.52 8.74 1.46 11.6.97 1.4 2.12 2.97 3.63 2.91 1.46-.06 2.01-.94 3.77-.94s2.26.94 3.8.91c1.57-.02 2.57-1.42 3.53-2.83 1.11-1.63 1.57-3.19 1.6-3.27-.04-.02-3.07-1.18-3.1-4.68zM14.16 4.06c.8-.97 1.34-2.32 1.19-3.66-1.15.05-2.55.77-3.38 1.74-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.63z"/></svg>
+      <span class="txt"><small>Descargar en</small>App Store</span>
+    </a>
+  </div>
+
+  <p class="free">Gratis · PETO Pro opcional, $4.99/mes con 14 días de prueba</p>
+
+  <footer><a href="/">petofinanzas.com</a> · PETO Finanzas</footer>
+
+<script>
+  // Resalta el botón de la tienda del visitante (Android -> Google Play, iOS -> App Store).
+  (function () {
+    var ua = navigator.userAgent || '';
+    var id = /android/i.test(ua) ? 'btn-play'
+           : /iphone|ipad|ipod/i.test(ua) ? 'btn-appstore' : null;
+    if (id) document.getElementById(id).classList.add('highlight');
+  })();
+</script>
+</body>
+</html>
