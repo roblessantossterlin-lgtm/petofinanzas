@@ -14,23 +14,24 @@
   body {
     font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: radial-gradient(120% 90% at 50% 0%, #23235c 0%, #14132e 55%, #0d0c22 100%);
-    color: #f4f1e6; min-height: 100dvh;
+    color: #f4f1e6; height: 100dvh; overflow: hidden;
     display: flex; flex-direction: column; align-items: center;
-    padding: 28px 20px 40px; text-align: center;
+    padding: 14px 20px 12px; text-align: center;
   }
-  .logo { width: 76px; height: 76px; border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
-  h1 { font-size: clamp(30px, 8vw, 44px); line-height: 1.12; margin: 18px 0 8px; font-weight: 800; }
+  .logo { width: 52px; height: 52px; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.45); flex: none; }
+  h1 { font-size: clamp(26px, 7vw, 40px); line-height: 1.1; margin: 10px 0 4px; font-weight: 800; flex: none; }
   h1 .gold { color: #f5b93f; }
-  p.sub { color: #c9c6e8; font-size: 16px; max-width: 420px; line-height: 1.45; }
+  p.sub { color: #c9c6e8; font-size: 14.5px; max-width: 420px; line-height: 1.35; flex: none; }
   .shot {
-    width: min(270px, 72vw); border-radius: 26px; margin: 26px 0 6px;
+    width: auto; max-width: min(240px, 64vw); max-height: 36dvh; object-fit: contain;
+    border-radius: 22px; margin: 12px 0 2px; flex: 0 1 auto; min-height: 0;
     border: 1px solid rgba(245,185,63,.45);
     box-shadow: 0 24px 60px rgba(0,0,0,.55);
   }
-  .stores { display: flex; flex-direction: column; gap: 14px; width: min(360px, 92vw); margin-top: 26px; }
+  .stores { display: flex; flex-direction: column; gap: 10px; width: min(360px, 92vw); margin-top: 14px; flex: none; }
   a.store {
     display: flex; align-items: center; justify-content: center; gap: 12px;
-    padding: 17px 20px; border-radius: 16px; text-decoration: none;
+    padding: 13px 20px; border-radius: 16px; text-decoration: none;
     font-size: 18px; font-weight: 800; letter-spacing: .2px;
     background: #1d1c45; color: #f4f1e6; border: 1.5px solid rgba(245,185,63,.55);
     transition: transform .12s ease, background .12s ease;
@@ -43,8 +44,19 @@
     box-shadow: 0 14px 34px rgba(240,165,31,.35);
   }
   a.store.highlight small { color: #6b4e05; }
-  .free { margin-top: 18px; color: #9d9ac4; font-size: 13.5px; }
-  footer { margin-top: auto; padding-top: 34px; color: #7c79a6; font-size: 12.5px; }
+  .free { margin-top: 10px; color: #9d9ac4; font-size: 12.5px; flex: none; }
+  footer { margin-top: auto; padding-top: 8px; color: #7c79a6; font-size: 12px; flex: none; }
+  @media (max-height: 700px) {
+    .logo { width: 44px; height: 44px; }
+    h1 { font-size: 24px; margin: 8px 0 2px; }
+    p.sub { font-size: 13.5px; }
+    .shot { max-height: 30dvh; margin: 8px 0 0; }
+    .stores { margin-top: 10px; gap: 8px; }
+    a.store { padding: 11px 18px; font-size: 17px; }
+  }
+  @media (min-height: 900px) {
+    .shot { max-height: 44dvh; }
+  }
   footer a { color: #b9b6dd; }
 </style>
 </head>
