@@ -160,6 +160,25 @@
     </div>
   </section>
 
+  <!-- Comp. 126 · Espacio AdSense de la portada, PREPARADO pero
+       DESACTIVADO: petofinanzas.com sigue en revisión de AdSense
+       (11-dic-2026) y no hay unidades web todavía. Al aprobarse,
+       pegar el data-ad-slot real en landingSlot y poner
+       enabled:true. Sin IDs inventados. -->
+  <div id="peto-landing-ad" hidden style="max-width:970px;margin:1.5rem auto;padding:0 1rem;box-sizing:border-box"></div>
+  <script>
+  window.PETO_LANDING_ADS = { enabled: false, client: 'ca-pub-3320274772268090', landingSlot: '' };
+  (function () {
+    var cfg = window.PETO_LANDING_ADS;
+    if (!cfg.enabled || !cfg.landingSlot) return;
+    var wrap = document.getElementById('peto-landing-ad');
+    wrap.hidden = false;
+    wrap.innerHTML = '<ins class="adsbygoogle" style="display:block" data-ad-client="' + cfg.client
+      + '" data-ad-slot="' + cfg.landingSlot + '" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* sin anuncio */ }
+  })();
+  </script>
+
   <footer class="site">
     <p data-i18n="foot_1">PETO Finanzas · <a href="/privacidad/">Política de privacidad</a> · <a href="/terminos/">Términos</a> · <a href="/app/">Abrir la app web</a> · <a href="/precios/">Precios</a> · <a href="/recursos/">Recursos</a> · <a href="/blog/">Blog</a></p>
     <p data-i18n="foot_2">Contacto: <a href="mailto:roblessantossterlin@gmail.com">roblessantossterlin@gmail.com</a> · Teléfono: <a href="tel:+13474492484">+1 (347) 449-2484</a></p>

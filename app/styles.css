@@ -2087,3 +2087,26 @@ html[data-accent="verde"] .chat-action93{color:#1A1A3E}
 .exp-trip89{color:var(--accent);font-weight:600}
 
 
+
+/* Compilación 126 · Entrevista/asistente a PANTALLA COMPLETA
+   (pedido de Sterlin 11-dic-2026 con captura): mientras el
+   asistente de primer uso («Set up your PETO Finanzas», pasos
+   1-3) está abierto, la app NO se ve detrás: ni encabezado, ni
+   tarjeta «Join PETO Pro», ni tab bar, ni FAB, ni banner (el
+   banner nativo se suprime desde app.js con setAdsSuppressed).
+   El asistente pasa de tarjeta flotante (.guide-card) a capa
+   fija de pantalla completa con fondo propio, scroll interno y
+   área segura iOS (insets superior/inferior). El skip («Ahora
+   no» por paso y «Saltar todo») sigue visible dentro. */
+#setup-wizard.setup-wizard{
+  position:fixed;inset:0;left:0;right:0;bottom:auto;transform:none;
+  width:100%;max-width:none;height:100dvh;z-index:70;
+  background:var(--bg,#141433);border:none;border-radius:0;box-shadow:none;
+  overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;
+  padding:calc(1.2rem + var(--sat,0px)) 1.1rem calc(1.2rem + var(--sab,0px));
+  display:flex;flex-direction:column;justify-content:center;
+}
+#setup-wizard[hidden]{display:none}
+#setup-wizard > *{width:100%;max-width:430px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+body.setup-open126 #bottom-nav,
+body.setup-open126 #fab-universal{display:none !important}

@@ -173,3 +173,62 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }, 300);
 })();
+
+/* ---------- 6. Anuncios web AdSense (Comp. 126, DESACTIVADOS) ----------
+   Decisión de Sterlin (11-dic-2026): anuncios también en la web,
+   con las reglas de la casa — usuario gratis sí, Pro SIN anuncios
+   también en web, nada durante la entrevista/asistente a pantalla
+   completa ni al pagar. Estado 11-dic-2026: petofinanzas.com está
+   en revisión de AdSense («Preparando el sitio» desde el 6-dic;
+   ads.txt autorizado) y NO hay unidades web todavía. Por eso el
+   espacio queda PREPARADO pero DESACTIVADO tras esta constante:
+   cuando AdSense apruebe el sitio, se pega el data-ad-slot real
+   en appSlot, se pone enabled:true y se despliega; sin IDs
+   inventados jamás. El espacio es una franja discreta al final
+   del contenido, fuera de la entrevista y de los modales. */
+window.PETO_WEB_ADS = {
+  enabled: false,        // activar SOLO con AdSense aprobado
+  client: 'ca-pub-3320274772268090',
+  appSlot: '',           // data-ad-slot de la unidad de la app web (pendiente de AdSense)
+};
+(function () {
+  var cfg = window.PETO_WEB_ADS;
+  if (!cfg || !cfg.enabled || !cfg.appSlot) return; // desactivado: no se reserva hueco
+  function proPaidWeb() {
+    try {
+      var raw = window.localStorage.getItem('cgastos.db.v1') || '';
+      var db = raw ? JSON.parse(raw) : null;
+      return !!(db && db.settings && db.settings.pro === true);
+    } catch (e) { return false; }
+  }
+  function maybeShowWebAd() {
+    if (proPaidWeb()) return; // Pro sin anuncios, también en web
+    var wiz = document.getElementById('setup-wizard');
+    if (wiz && !wiz.hidden) return; // nunca durante la entrevista
+    var shell = document.getElementById('app-shell');
+    if (!shell || shell.hidden) return; // solo dentro de la app
+    if (document.getElementById('peto-web-ad')) return;
+    var wrap = document.createElement('div');
+    wrap.id = 'peto-web-ad';
+    wrap.style.cssText = 'max-width:430px;margin:1rem auto;padding:0 1rem;box-sizing:border-box';
+    wrap.innerHTML = '<ins class="adsbygoogle" style="display:block"'
+      + ' data-ad-client="' + cfg.client + '"'
+      + ' data-ad-slot="' + cfg.appSlot + '"'
+      + ' data-ad-format="auto" data-full-width-responsive="true"></ins>';
+    shell.appendChild(wrap);
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + cfg.client;
+    s.crossOrigin = 'anonymous';
+    s.onload = function () {
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* sin anuncio */ }
+    };
+    document.head.appendChild(s);
+  }
+  var tries = 0;
+  var iv = setInterval(function () {
+    tries++;
+    maybeShowWebAd();
+    if (document.getElementById('peto-web-ad') || tries > 60) clearInterval(iv);
+  }, 1000);
+})();

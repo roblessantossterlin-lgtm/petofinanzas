@@ -36,8 +36,8 @@ applyPlatformClass();
 
 /* ---------------- Constantes ---------------- */
 const DB_KEY = 'cgastos.db.v1';
-const BUILD_LABEL = 'Compilación 125';
-const BUILD_NUM = 125;
+const BUILD_LABEL = 'Compilación 126';
+const BUILD_NUM = 126;
 /* Compilación 58 (informe de testers, día 6): la etiqueta visible se
    lee en el idioma activo — en inglés el pie ya no termina en la
    palabra española «Compilación». BUILD_LABEL queda como forma
@@ -33830,6 +33830,7 @@ function closeInAppOverlays101() {
   closeGuideCardOnly101();
   const wiz = document.getElementById('setup-wizard');
   if (wiz) wiz.hidden = true;
+  if (typeof setSetupFullscreen126 === 'function') setSetupFullscreen126(false);
   /* OJO: setupPending NO se toca aquí — enterApp() llama a esta
      guarda ANTES de consumir la marca del asistente pendiente;
      resetearla aquí mataba el asistente de primer uso (regresión
@@ -34013,6 +34014,16 @@ function maybeStartTour100() {
    quien se quedó sin cuenta. */
 let setupPending = false;
 let setupStep = 0;
+/* Compilación 126: el asistente es pantalla completa (CSS) y
+   mientras vive se ocultan tab bar/FAB (body.setup-open126) y se
+   suprime el banner nativo; al cerrar se restaura todo. */
+let setupAdsHeld126 = false;
+function setSetupFullscreen126(open) {
+  document.body.classList.toggle('setup-open126', !!open);
+  if (open && !setupAdsHeld126) { setupAdsHeld126 = true; setAdsSuppressed(true); }
+  if (!open && setupAdsHeld126) { setupAdsHeld126 = false; setAdsSuppressed(false); }
+  if (open) window.scrollTo(0, 0);
+}
 function setupState() {
   return {
     account: !!cloudUser,
@@ -34027,6 +34038,7 @@ function startSetupWizard() {
   renderSetupWizard();
   const w = document.getElementById('setup-wizard');
   if (w) w.hidden = false;
+  setSetupFullscreen126(true);
 }
 function openSetupWizard() {
   /* Reapertura manual desde la tarjeta de Inicio: vale aunque el
@@ -34036,6 +34048,7 @@ function openSetupWizard() {
   renderSetupWizard();
   const w = document.getElementById('setup-wizard');
   if (w) w.hidden = false;
+  setSetupFullscreen126(true);
 }
 function renderSetupWizard() {
   const st = setupState();
@@ -34060,6 +34073,7 @@ function finishSetupWizard() {
   captureSetupName101();
   const w = document.getElementById('setup-wizard');
   if (w) w.hidden = true;
+  setSetupFullscreen126(false);
   if (db && !db.settings.setupDone) { db.settings.setupDone = true; save(); }
   /* Compilación 98: quien entró por el botón de la entrevista
      la encuentra abierta al terminar el asistente.
