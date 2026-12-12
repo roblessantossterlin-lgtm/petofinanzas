@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-12-11",
+  "actualizado": "2026-12-12",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -338,6 +338,20 @@
       "titulo": "La canción de las luces",
       "archivo": "assets/cancion-2026-12-11-luces.mp3",
       "fecha": "2026-12-11"
+    },
+    {
+      "id": "dibujo-2026-12-12-carro",
+      "tipo": "dibujo",
+      "titulo": "Tito y el carro",
+      "archivo": "assets/dibujo-2026-12-12-carro.png",
+      "fecha": "2026-12-12"
+    },
+    {
+      "id": "cancion-2026-12-12-tequiero",
+      "tipo": "cancion",
+      "titulo": "La canción del te quiero",
+      "archivo": "assets/cancion-2026-12-12-tequiero.mp3",
+      "fecha": "2026-12-12"
     }
   ]
 }
