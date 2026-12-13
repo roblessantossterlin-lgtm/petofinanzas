@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-12-12",
+  "actualizado": "2026-12-13",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -352,6 +352,20 @@
       "titulo": "La canción del te quiero",
       "archivo": "assets/cancion-2026-12-12-tequiero.mp3",
       "fecha": "2026-12-12"
+    },
+    {
+      "id": "dibujo-2026-12-13-flor",
+      "tipo": "dibujo",
+      "titulo": "Tito y la flor gigante",
+      "archivo": "assets/dibujo-2026-12-13-flor.png",
+      "fecha": "2026-12-13"
+    },
+    {
+      "id": "cancion-2026-12-13-ayuda",
+      "tipo": "cancion",
+      "titulo": "La canción de pedir ayuda",
+      "archivo": "assets/cancion-2026-12-13-ayuda.mp3",
+      "fecha": "2026-12-13"
     }
   ]
 }
