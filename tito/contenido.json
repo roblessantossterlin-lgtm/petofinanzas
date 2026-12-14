@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-12-13",
+  "actualizado": "2026-12-14",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -366,6 +366,20 @@
       "titulo": "La canción de pedir ayuda",
       "archivo": "assets/cancion-2026-12-13-ayuda.mp3",
       "fecha": "2026-12-13"
+    },
+    {
+      "id": "dibujo-2026-12-14-bosque",
+      "tipo": "dibujo",
+      "titulo": "Tito y el bosque",
+      "archivo": "assets/dibujo-2026-12-14-bosque.png",
+      "fecha": "2026-12-14"
+    },
+    {
+      "id": "cancion-2026-12-14-respirar",
+      "tipo": "cancion",
+      "titulo": "La canción de respirar",
+      "archivo": "assets/cancion-2026-12-14-respirar.mp3",
+      "fecha": "2026-12-14"
     }
   ]
 }
