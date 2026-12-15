@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-12-14",
+  "actualizado": "2026-12-15",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -380,6 +380,20 @@
       "titulo": "La canción de respirar",
       "archivo": "assets/cancion-2026-12-14-respirar.mp3",
       "fecha": "2026-12-14"
+    },
+    {
+      "id": "dibujo-2026-12-15-conejo",
+      "tipo": "dibujo",
+      "titulo": "Tito y el conejo",
+      "archivo": "assets/dibujo-2026-12-15-conejo.png",
+      "fecha": "2026-12-15"
+    },
+    {
+      "id": "cancion-2026-12-15-buenosdias",
+      "tipo": "cancion",
+      "titulo": "La canción de los buenos días",
+      "archivo": "assets/cancion-2026-12-15-buenosdias.mp3",
+      "fecha": "2026-12-15"
     }
   ]
 }
