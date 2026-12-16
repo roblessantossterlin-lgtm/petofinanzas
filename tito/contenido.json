@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-12-15",
+  "actualizado": "2026-12-16",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -394,6 +394,20 @@
       "titulo": "La canción de los buenos días",
       "archivo": "assets/cancion-2026-12-15-buenosdias.mp3",
       "fecha": "2026-12-15"
+    },
+    {
+      "id": "dibujo-2026-12-16-ballena",
+      "tipo": "dibujo",
+      "titulo": "Tito y la ballena",
+      "archivo": "assets/dibujo-2026-12-16-ballena.png",
+      "fecha": "2026-12-16"
+    },
+    {
+      "id": "cancion-2026-12-16-abrazos",
+      "tipo": "cancion",
+      "titulo": "La canción de los abrazos",
+      "archivo": "assets/cancion-2026-12-16-abrazos.mp3",
+      "fecha": "2026-12-16"
     }
   ]
 }
