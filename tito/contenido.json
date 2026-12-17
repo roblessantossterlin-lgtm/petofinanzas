@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-12-16",
+  "actualizado": "2026-12-17",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -408,6 +408,20 @@
       "titulo": "La canción de los abrazos",
       "archivo": "assets/cancion-2026-12-16-abrazos.mp3",
       "fecha": "2026-12-16"
+    },
+    {
+      "id": "dibujo-2026-12-17-buho",
+      "tipo": "dibujo",
+      "titulo": "Tito y el búho",
+      "archivo": "assets/dibujo-2026-12-17-buho.png",
+      "fecha": "2026-12-17"
+    },
+    {
+      "id": "cancion-2026-12-17-bajito",
+      "tipo": "cancion",
+      "titulo": "La canción de hablar bajito",
+      "archivo": "assets/cancion-2026-12-17-bajito.mp3",
+      "fecha": "2026-12-17"
     }
   ]
 }
