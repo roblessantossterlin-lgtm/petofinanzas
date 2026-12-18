@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-12-17",
+  "actualizado": "2026-12-18",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -422,6 +422,20 @@
       "titulo": "La canción de hablar bajito",
       "archivo": "assets/cancion-2026-12-17-bajito.mp3",
       "fecha": "2026-12-17"
+    },
+    {
+      "id": "dibujo-2026-12-18-jirafa",
+      "tipo": "dibujo",
+      "titulo": "Tito y la jirafa",
+      "archivo": "assets/dibujo-2026-12-18-jirafa.png",
+      "fecha": "2026-12-18"
+    },
+    {
+      "id": "cancion-2026-12-18-abuelos",
+      "tipo": "cancion",
+      "titulo": "La canción de los abuelos",
+      "archivo": "assets/cancion-2026-12-18-abuelos.mp3",
+      "fecha": "2026-12-18"
     }
   ]
 }
