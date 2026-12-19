@@ -36,8 +36,8 @@ applyPlatformClass();
 
 /* ---------------- Constantes ---------------- */
 const DB_KEY = 'cgastos.db.v1';
-const BUILD_LABEL = 'Compilación 126';
-const BUILD_NUM = 126;
+const BUILD_LABEL = 'Compilación 127';
+const BUILD_NUM = 127;
 /* Compilación 58 (informe de testers, día 6): la etiqueta visible se
    lee en el idioma activo — en inglés el pie ya no termina en la
    palabra española «Compilación». BUILD_LABEL queda como forma
@@ -1520,7 +1520,7 @@ es: {
   pay18_title: 'Resumen de tu día de cobro',
   pay18_line: 'Cobraste {income} · apartado {saved} · libre {free}',
   pay18_line_est: 'Cobro estimado {income} · apartado {saved} · libre {free}',
-  pay18_manual_note: 'El apartado es el que anotaste a mano: PETO nunca aparta dinero solo.',
+  pay18_manual_note: 'El apartado es el que anotaste a mano: PETO Finanzas nunca aparta dinero solo.',
   pay18_log_btn: 'Anotar mi cobro y apartado',
   pay18_notif_title: 'Hoy es tu día de cobro',
   pay18_notif_body: 'Cobro estimado {income} · tu último apartado manual {saved} · libre estimado {free}. Anota el apartado de hoy a mano.',
@@ -2354,7 +2354,7 @@ en: {
   pay18_title: 'Your payday summary',
   pay18_line: 'You got paid {income} · set aside {saved} · free {free}',
   pay18_line_est: 'Estimated pay {income} · set aside {saved} · free {free}',
-  pay18_manual_note: 'The set-aside is what you logged by hand: PETO never sets money aside on its own.',
+  pay18_manual_note: 'The set-aside is what you logged by hand: PETO Finanzas never sets money aside on its own.',
   pay18_log_btn: 'Log my pay and set-aside',
   pay18_notif_title: 'Today is your payday',
   pay18_notif_body: 'Estimated pay {income} · your last manual set-aside {saved} · estimated free {free}. Log today\'s set-aside by hand.',
@@ -3188,7 +3188,7 @@ it: {
   pay18_title: 'Riepilogo del giorno di paga',
   pay18_line: 'Hai ricevuto {income} · accantonato {saved} · libero {free}',
   pay18_line_est: 'Paga stimata {income} · accantonato {saved} · libero {free}',
-  pay18_manual_note: 'L\'accantonamento è quello che hai annotato a mano: PETO non accantona mai denaro da solo.',
+  pay18_manual_note: 'L\'accantonamento è quello che hai annotato a mano: PETO Finanzas non accantona mai denaro da solo.',
   pay18_log_btn: 'Annota paga e accantonamento',
   pay18_notif_title: 'Oggi è giorno di paga',
   pay18_notif_body: 'Paga stimata {income} · ultimo accantonamento manuale {saved} · libero stimato {free}. Annota a mano quello di oggi.',
@@ -4265,7 +4265,7 @@ pt: {
   pay18_title: 'Resumo do seu dia de pagamento',
   pay18_line: 'Você recebeu {income} · separado {saved} · livre {free}',
   pay18_line_est: 'Pagamento estimado {income} · separado {saved} · livre {free}',
-  pay18_manual_note: 'O valor separado é o que você anotou à mão: o PETO nunca separa dinheiro sozinho.',
+  pay18_manual_note: 'O valor separado é o que você anotou à mão: o PETO Finanzas nunca separa dinheiro sozinho.',
   pay18_log_btn: 'Anotar pagamento e valor separado',
   pay18_notif_title: 'Hoje é seu dia de pagamento',
   pay18_notif_body: 'Pagamento estimado {income} · seu último valor separado manual {saved} · livre estimado {free}. Anote o de hoje à mão.',
@@ -5342,7 +5342,7 @@ fr: {
   pay18_title: 'Résumé de ton jour de paie',
   pay18_line: 'Tu as reçu {income} · mis de côté {saved} · libre {free}',
   pay18_line_est: 'Paie estimée {income} · mis de côté {saved} · libre {free}',
-  pay18_manual_note: 'La mise de côté est celle que tu as notée à la main : PETO ne met jamais d\'argent de côté tout seul.',
+  pay18_manual_note: 'La mise de côté est celle que tu as notée à la main : PETO Finanzas ne met jamais d\'argent de côté tout seul.',
   pay18_log_btn: 'Noter ma paie et ma mise de côté',
   pay18_notif_title: 'Aujourd\'hui, c\'est jour de paie',
   pay18_notif_body: 'Paie estimée {income} · ta dernière mise de côté manuelle {saved} · libre estimé {free}. Note celle d\'aujourd\'hui à la main.',
@@ -6419,7 +6419,7 @@ de: {
   pay18_title: 'Deine Zahltag-Übersicht',
   pay18_line: 'Du hast {income} erhalten · zurückgelegt {saved} · frei {free}',
   pay18_line_est: 'Geschätzter Lohn {income} · zurückgelegt {saved} · frei {free}',
-  pay18_manual_note: 'Zurückgelegt ist, was du von Hand eingetragen hast: PETO legt nie von selbst Geld zurück.',
+  pay18_manual_note: 'Zurückgelegt ist, was du von Hand eingetragen hast: PETO Finanzas legt nie von selbst Geld zurück.',
   pay18_log_btn: 'Lohn und Rücklage eintragen',
   pay18_notif_title: 'Heute ist dein Zahltag',
   pay18_notif_body: 'Geschätzter Lohn {income} · deine letzte manuelle Rücklage {saved} · geschätzt frei {free}. Trage die von heute von Hand ein.',
@@ -7496,7 +7496,7 @@ zh: {
   pay18_title: '发薪日摘要',
   pay18_line: '你收到了 {income} · 已预留 {saved} · 可用 {free}',
   pay18_line_est: '预计工资 {income} · 已预留 {saved} · 可用 {free}',
-  pay18_manual_note: '预留金额是你手动记录的：PETO 从不会自动预留资金。',
+  pay18_manual_note: '预留金额是你手动记录的：PETO Finanzas 从不会自动预留资金。',
   pay18_log_btn: '记录工资和预留',
   pay18_notif_title: '今天是你的发薪日',
   pay18_notif_body: '预计工资 {income} · 你上次手动预留 {saved} · 预计可用 {free}。请手动记录今天的预留。',
@@ -8573,7 +8573,7 @@ ja: {
   pay18_title: '給料日のまとめ',
   pay18_line: '{income} 受け取り · 積立 {saved} · 自由 {free}',
   pay18_line_est: '給料の目安 {income} · 積立 {saved} · 自由 {free}',
-  pay18_manual_note: '積立はあなたが手で記録した分です。PETOが勝手に積み立てることはありません。',
+  pay18_manual_note: '積立はあなたが手で記録した分です。PETO Finanzasが勝手に積み立てることはありません。',
   pay18_log_btn: '給料と積立を記録',
   pay18_notif_title: '今日は給料日です',
   pay18_notif_body: '給料の目安 {income} · 前回の手動積立 {saved} · 自由の目安 {free}。今日の積立を手で記録してください。',
@@ -9650,7 +9650,7 @@ ko: {
   pay18_title: '급여일 요약',
   pay18_line: '{income} 수령 · 따로 둔 돈 {saved} · 자유 {free}',
   pay18_line_est: '예상 급여 {income} · 따로 둔 돈 {saved} · 자유 {free}',
-  pay18_manual_note: '따로 둔 돈은 직접 기록한 금액입니다. PETO는 스스로 돈을 따로 두지 않습니다.',
+  pay18_manual_note: '따로 둔 돈은 직접 기록한 금액입니다. PETO Finanzas는 스스로 돈을 따로 두지 않습니다.',
   pay18_log_btn: '급여와 따로 둔 돈 기록',
   pay18_notif_title: '오늘이 급여일입니다',
   pay18_notif_body: '예상 급여 {income} · 지난 수동 적립 {saved} · 예상 자유 {free}. 오늘 적립을 직접 기록하세요.',
@@ -10727,7 +10727,7 @@ ru: {
   pay18_title: 'Итог дня зарплаты',
   pay18_line: 'Вы получили {income} · отложено {saved} · свободно {free}',
   pay18_line_est: 'Ожидаемая зарплата {income} · отложено {saved} · свободно {free}',
-  pay18_manual_note: 'Отложено — то, что вы записали вручную: PETO никогда не откладывает деньги сам.',
+  pay18_manual_note: 'Отложено — то, что вы записали вручную: PETO Finanzas никогда не откладывает деньги сам.',
   pay18_log_btn: 'Записать зарплату и отложенное',
   pay18_notif_title: 'Сегодня день зарплаты',
   pay18_notif_body: 'Ожидаемая зарплата {income} · последнее ручное отложенное {saved} · свободно примерно {free}. Запишите сегодняшнее вручную.',
@@ -11804,7 +11804,7 @@ hi: {
   pay18_title: 'आपके वेतन दिवस का सारांश',
   pay18_line: 'आपको {income} मिला · अलग रखा {saved} · मुक्त {free}',
   pay18_line_est: 'अनुमानित वेतन {income} · अलग रखा {saved} · मुक्त {free}',
-  pay18_manual_note: 'अलग रखा वही है जो आपने हाथ से लिखा: PETO कभी खुद पैसे अलग नहीं रखता।',
+  pay18_manual_note: 'अलग रखा वही है जो आपने हाथ से लिखा: PETO Finanzas कभी खुद पैसे अलग नहीं रखता।',
   pay18_log_btn: 'वेतन और अलग रखा लिखें',
   pay18_notif_title: 'आज आपका वेतन दिवस है',
   pay18_notif_body: 'अनुमानित वेतन {income} · आपका पिछला मैनुअल अलग रखा {saved} · अनुमानित मुक्त {free}। आज का हाथ से लिखें।',
@@ -12881,7 +12881,7 @@ ar: {
   pay18_title: 'ملخص يوم الراتب',
   pay18_line: 'قبضت {income} · المُدّخر {saved} · الحر {free}',
   pay18_line_est: 'الراتب المتوقع {income} · المُدّخر {saved} · الحر {free}',
-  pay18_manual_note: 'المُدّخر هو ما سجلته يدويًا: PETO لا يدّخر المال وحده أبدًا.',
+  pay18_manual_note: 'المُدّخر هو ما سجلته يدويًا: PETO Finanzas لا يدّخر المال وحده أبدًا.',
   pay18_log_btn: 'سجّل راتبك وادخارك',
   pay18_notif_title: 'اليوم يوم راتبك',
   pay18_notif_body: 'الراتب المتوقع {income} · آخر ادخار يدوي {saved} · الحر المتوقع {free}. سجّل ادخار اليوم يدويًا.',
