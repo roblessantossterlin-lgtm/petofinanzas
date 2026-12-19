@@ -1515,6 +1515,8 @@ es: {
   c99_plan_applied: 'Sugerencia aplicada: ajústala a tu gusto, nada se guarda hasta que tú guardes.',
   c99_notif_recur_title: 'Mañana cae un cargo',
   c99_notif_recur_body: 'Mañana cae {name} · {amount}',
+  c99_notif_recur48_title: 'En 2 días cae un cargo',
+  c99_notif_recur48_body: 'En 2 días cae {name} · {amount}',
   c99_goals_empty: 'Todavía no tienes otras metas.',
   c99_goal_new_btn: '+ Nueva meta',
   c99_photo_btn: 'Elegir foto',
@@ -1955,6 +1957,8 @@ es: {
   err_limit_savings: 'Llegaste al límite de ahorros guardados.',
   goal_prompt: '¿Para qué estás ahorrando?', goal_prompt_sub: 'Crea una meta y mira cómo tu ahorro se acerca a ella.',
   goal_form_create: 'Crear meta', goal_form_edit: 'Editar meta',
+  goal_tpl_title: 'Empieza con una plantilla de un toque:', goal_tpl_emergency: 'Fondo de emergencia',
+  goal_tpl_family: 'Dinero para mi familia', goal_tpl_trip: 'Viaje a mi país',
   goal_name_label: 'Nombre de la meta', goal_name_ph: 'Ej.: Fondo de emergencia', goal_target_label: 'Cantidad meta ($)',
   goal_create_btn: 'Crear meta', goal_save_btn: 'Guardar meta',
   goal_progress: 'Llevas {have} de {target}', goal_remaining: 'Te faltan {amount}', goal_done: '🎉 ¡Meta cumplida!',
@@ -2334,6 +2338,8 @@ en: {
   c99_plan_applied: 'Suggestion filled in: adjust it as you like, nothing is saved until you save.',
   c99_notif_recur_title: 'A charge lands tomorrow',
   c99_notif_recur_body: 'Tomorrow: {name} · {amount}',
+  c99_notif_recur48_title: 'A charge lands in 2 days',
+  c99_notif_recur48_body: 'In 2 days: {name} · {amount}',
   c99_goals_empty: 'You have no other goals yet.',
   c99_goal_new_btn: '+ New goal',
   c99_photo_btn: 'Choose photo',
@@ -2774,6 +2780,8 @@ en: {
   err_limit_savings: 'You reached the saved savings limit.',
   goal_prompt: 'What are you saving for?', goal_prompt_sub: 'Create a goal and watch your savings get closer to it.',
   goal_form_create: 'Create goal', goal_form_edit: 'Edit goal',
+  goal_tpl_title: 'Start with a one-tap template:', goal_tpl_emergency: 'Emergency fund',
+  goal_tpl_family: 'Money for my family', goal_tpl_trip: 'Trip to my country',
   goal_name_label: 'Goal name', goal_name_ph: 'E.g.: Emergency fund', goal_target_label: 'Goal amount ($)',
   goal_create_btn: 'Create goal', goal_save_btn: 'Save goal',
   goal_progress: "You've saved {have} of {target}", goal_remaining: '{amount} to go', goal_done: '🎉 Goal reached!',
@@ -3153,6 +3161,8 @@ it: {
   c99_plan_applied: 'Suggerimento inserito: regolalo come vuoi, non si salva nulla finché non salvi tu.',
   c99_notif_recur_title: 'Domani arriva un addebito',
   c99_notif_recur_body: 'Domani: {name} · {amount}',
+  c99_notif_recur48_title: 'Tra 2 giorni arriva un addebito',
+  c99_notif_recur48_body: 'Tra 2 giorni: {name} · {amount}',
   c99_goals_empty: 'Non hai ancora altri obiettivi.',
   c99_goal_new_btn: '+ Nuovo obiettivo',
   c99_photo_btn: 'Scegli foto',
@@ -3710,6 +3720,8 @@ it: {
   goal_prompt_sub: 'Crea un obiettivo e guarda il tuo risparmio avvicinarsi all’obiettivo.',
   goal_form_create: 'Crea obiettivo',
   goal_form_edit: 'Modifica obiettivo',
+  goal_tpl_title: 'Inizia con un modello con un tocco:', goal_tpl_emergency: 'Fondo di emergenza',
+  goal_tpl_family: 'Soldi per la mia famiglia', goal_tpl_trip: 'Viaggio nel mio paese',
   goal_name_label: 'Nome dell’obiettivo',
   goal_name_ph: 'Es.: Fondo di emergenza',
   goal_target_label: 'Importo obiettivo ($)',
@@ -4215,6 +4227,8 @@ pt: {
   c99_plan_applied: 'Sugestão preenchida: ajuste como quiser, nada é salvo até você salvar.',
   c99_notif_recur_title: 'Amanhã cai uma cobrança',
   c99_notif_recur_body: 'Amanhã: {name} · {amount}',
+  c99_notif_recur48_title: 'Em 2 dias cai uma cobrança',
+  c99_notif_recur48_body: 'Em 2 dias: {name} · {amount}',
   c99_goals_empty: 'Você ainda não tem outras metas.',
   c99_goal_new_btn: '+ Nova meta',
   c99_photo_btn: 'Escolher foto',
@@ -4772,6 +4786,8 @@ pt: {
   goal_prompt_sub: 'Crie uma meta e veja sua poupança se aproximar dela.',
   goal_form_create: 'Criar meta',
   goal_form_edit: 'Editar meta',
+  goal_tpl_title: 'Comece com um modelo de um toque:', goal_tpl_emergency: 'Fundo de emergência',
+  goal_tpl_family: 'Dinheiro para minha família', goal_tpl_trip: 'Viagem ao meu país',
   goal_name_label: 'Nome da meta',
   goal_name_ph: 'Ex.: Fundo de emergência',
   goal_target_label: 'Valor da meta ($)',
@@ -5277,6 +5293,8 @@ fr: {
   c99_plan_applied: 'Suggestion remplie : ajuste-la à ton goût, rien n’est enregistré tant que tu n’enregistres pas.',
   c99_notif_recur_title: 'Un prélèvement tombe demain',
   c99_notif_recur_body: 'Demain : {name} · {amount}',
+  c99_notif_recur48_title: 'Un prélèvement tombe dans 2 jours',
+  c99_notif_recur48_body: 'Dans 2 jours : {name} · {amount}',
   c99_goals_empty: 'Tu n’as pas encore d’autres objectifs.',
   c99_goal_new_btn: '+ Nouvel objectif',
   c99_photo_btn: 'Choisir une photo',
@@ -5834,6 +5852,8 @@ fr: {
   goal_prompt_sub: 'Crée un objectif et regarde ton épargne s’en approcher.',
   goal_form_create: 'Créer un objectif',
   goal_form_edit: 'Modifier l’objectif',
+  goal_tpl_title: 'Commence avec un modèle en un toucher :', goal_tpl_emergency: 'Fonds d’urgence',
+  goal_tpl_family: 'Argent pour ma famille', goal_tpl_trip: 'Voyage dans mon pays',
   goal_name_label: 'Nom de l’objectif',
   goal_name_ph: 'Ex. : Fonds d’urgence',
   goal_target_label: 'Montant de l’objectif ($)',
@@ -6339,6 +6359,8 @@ de: {
   c99_plan_applied: 'Vorschlag eingetragen: Passe ihn nach Wunsch an, gespeichert wird erst, wenn du speicherst.',
   c99_notif_recur_title: 'Morgen kommt eine Abbuchung',
   c99_notif_recur_body: 'Morgen: {name} · {amount}',
+  c99_notif_recur48_title: 'In 2 Tagen kommt eine Abbuchung',
+  c99_notif_recur48_body: 'In 2 Tagen: {name} · {amount}',
   c99_goals_empty: 'Du hast noch keine weiteren Ziele.',
   c99_goal_new_btn: '+ Neues Ziel',
   c99_photo_btn: 'Foto wählen',
@@ -6896,6 +6918,8 @@ de: {
   goal_prompt_sub: 'Erstelle ein Ziel und sieh zu, wie deine Ersparnisse näher kommen.',
   goal_form_create: 'Ziel erstellen',
   goal_form_edit: 'Ziel bearbeiten',
+  goal_tpl_title: 'Starte mit einer Vorlage mit einem Tipp:', goal_tpl_emergency: 'Notfallfonds',
+  goal_tpl_family: 'Geld für meine Familie', goal_tpl_trip: 'Reise in mein Land',
   goal_name_label: 'Name des Ziels',
   goal_name_ph: 'Z. B.: Notfallfonds',
   goal_target_label: 'Zielbetrag ($)',
@@ -7401,6 +7425,8 @@ zh: {
   c99_plan_applied: '已填入建议：可按你的想法调整，你点保存之前不会保存任何东西。',
   c99_notif_recur_title: '明天有一笔扣款',
   c99_notif_recur_body: '明天：{name} · {amount}',
+  c99_notif_recur48_title: '2天后有一笔扣款',
+  c99_notif_recur48_body: '2天后：{name} · {amount}',
   c99_goals_empty: '你还没有其他目标。',
   c99_goal_new_btn: '+ 新目标',
   c99_photo_btn: '选择照片',
@@ -7958,6 +7984,8 @@ zh: {
   goal_prompt_sub: '创建一个目标，看着你的储蓄一步步接近它。',
   goal_form_create: '创建目标',
   goal_form_edit: '编辑目标',
+  goal_tpl_title: '用一键模板开始：', goal_tpl_emergency: '应急基金',
+  goal_tpl_family: '给家人的钱', goal_tpl_trip: '回国旅行',
   goal_name_label: '目标名称',
   goal_name_ph: '例如：应急基金',
   goal_target_label: '目标金额 ($)',
@@ -8463,6 +8491,8 @@ ja: {
   c99_plan_applied: '提案を入力しました：お好みで調整を。保存するまで何も保存されません。',
   c99_notif_recur_title: '明日、請求が落ちます',
   c99_notif_recur_body: '明日：{name} · {amount}',
+  c99_notif_recur48_title: '2日後に請求が落ちます',
+  c99_notif_recur48_body: '2日後：{name} · {amount}',
   c99_goals_empty: 'ほかの目標はまだありません。',
   c99_goal_new_btn: '+ 新しい目標',
   c99_photo_btn: '写真を選ぶ',
@@ -9020,6 +9050,8 @@ ja: {
   goal_prompt_sub: '目標を作成して、貯蓄が近づいていくのを見守りましょう。',
   goal_form_create: '目標を作成',
   goal_form_edit: '目標を編集',
+  goal_tpl_title: 'ワンタップのテンプレートで始める：', goal_tpl_emergency: '緊急資金',
+  goal_tpl_family: '家族へのお金', goal_tpl_trip: '母国への旅行',
   goal_name_label: '目標の名前',
   goal_name_ph: '例：緊急用資金',
   goal_target_label: '目標金額（$）',
@@ -9525,6 +9557,8 @@ ko: {
   c99_plan_applied: '제안이 입력됐습니다: 원하는 대로 조정하세요. 저장하기 전에는 아무것도 저장되지 않습니다.',
   c99_notif_recur_title: '내일 청구가 빠져나갑니다',
   c99_notif_recur_body: '내일: {name} · {amount}',
+  c99_notif_recur48_title: '2일 후 청구가 빠져나갑니다',
+  c99_notif_recur48_body: '2일 후: {name} · {amount}',
   c99_goals_empty: '아직 다른 목표가 없습니다.',
   c99_goal_new_btn: '+ 새 목표',
   c99_photo_btn: '사진 선택',
@@ -10082,6 +10116,8 @@ ko: {
   goal_prompt_sub: '목표를 만들면 저축이 목표에 가까워지는 것을 볼 수 있습니다.',
   goal_form_create: '목표 만들기',
   goal_form_edit: '목표 편집',
+  goal_tpl_title: '원터치 템플릿으로 시작:', goal_tpl_emergency: '비상 자금',
+  goal_tpl_family: '가족을 위한 돈', goal_tpl_trip: '고국 여행',
   goal_name_label: '목표 이름',
   goal_name_ph: '예: 비상금',
   goal_target_label: '목표 금액($)',
@@ -10587,6 +10623,8 @@ ru: {
   c99_plan_applied: 'Предложение подставлено: поправь по вкусу, ничего не сохранится, пока не сохранишь ты.',
   c99_notif_recur_title: 'Завтра списание',
   c99_notif_recur_body: 'Завтра: {name} · {amount}',
+  c99_notif_recur48_title: 'Через 2 дня списание',
+  c99_notif_recur48_body: 'Через 2 дня: {name} · {amount}',
   c99_goals_empty: 'Других целей пока нет.',
   c99_goal_new_btn: '+ Новая цель',
   c99_photo_btn: 'Выбрать фото',
@@ -11144,6 +11182,8 @@ ru: {
   goal_prompt_sub: 'Создайте цель и наблюдайте, как ваши сбережения приближаются к ней.',
   goal_form_create: 'Создать цель',
   goal_form_edit: 'Изменить цель',
+  goal_tpl_title: 'Начни с шаблона в одно касание:', goal_tpl_emergency: 'Резервный фонд',
+  goal_tpl_family: 'Деньги для семьи', goal_tpl_trip: 'Поездка на родину',
   goal_name_label: 'Название цели',
   goal_name_ph: 'Например: Резервный фонд',
   goal_target_label: 'Сумма цели ($)',
@@ -11649,6 +11689,8 @@ hi: {
   c99_plan_applied: 'सुझाव भर दिया गया है: अपनी पसंद से बदल लो, जब तक तुम सहेजोगे नहीं, कुछ सहेजा नहीं जाएगा.',
   c99_notif_recur_title: 'कल एक चार्ज कटेगा',
   c99_notif_recur_body: 'कल: {name} · {amount}',
+  c99_notif_recur48_title: '2 दिन में एक चार्ज कटेगा',
+  c99_notif_recur48_body: '2 दिन में: {name} · {amount}',
   c99_goals_empty: 'अभी कोई और लक्ष्य नहीं है.',
   c99_goal_new_btn: '+ नया लक्ष्य',
   c99_photo_btn: 'फ़ोटो चुनो',
@@ -12206,6 +12248,8 @@ hi: {
   goal_prompt_sub: 'लक्ष्य बनाएँ और देखें कि आपकी बचत उसके करीब कैसे पहुँचती है।',
   goal_form_create: 'लक्ष्य बनाएँ',
   goal_form_edit: 'लक्ष्य संपादित करें',
+  goal_tpl_title: 'एक टैप के टेम्पलेट से शुरू करें:', goal_tpl_emergency: 'आपातकालीन फंड',
+  goal_tpl_family: 'मेरे परिवार के लिए पैसा', goal_tpl_trip: 'मेरे देश की यात्रा',
   goal_name_label: 'लक्ष्य का नाम',
   goal_name_ph: 'जैसे: आपातकालीन निधि',
   goal_target_label: 'लक्ष्य राशि ($)',
@@ -12711,6 +12755,8 @@ ar: {
   c99_plan_applied: 'تم ملء الاقتراح: عدّله كما تحب، لن يُحفظ شيء حتى تحفظ أنت.',
   c99_notif_recur_title: 'غدًا تقع رسوم',
   c99_notif_recur_body: 'غدًا: {name} · {amount}',
+  c99_notif_recur48_title: 'بعد يومين تقع رسوم',
+  c99_notif_recur48_body: 'بعد يومين: {name} · {amount}',
   c99_goals_empty: 'ليس لديك أهداف أخرى بعد.',
   c99_goal_new_btn: '+ هدف جديد',
   c99_photo_btn: 'اختر صورة',
@@ -13268,6 +13314,8 @@ ar: {
   goal_prompt_sub: 'أنشئ هدفًا وشاهد مدّخراتك تقترب منه.',
   goal_form_create: 'إنشاء هدف',
   goal_form_edit: 'تعديل الهدف',
+  goal_tpl_title: 'ابدأ بقالب بلمسة واحدة:', goal_tpl_emergency: 'صندوق الطوارئ',
+  goal_tpl_family: 'مال لعائلتي', goal_tpl_trip: 'سفر إلى بلدي',
   goal_name_label: 'اسم الهدف',
   goal_name_ph: 'مثال: صندوق الطوارئ',
   goal_target_label: 'مبلغ الهدف ($)',
@@ -14201,12 +14249,18 @@ function syncAdsForModals() {
      _sync() ya reevalúa el banner al instante (arreglo 5, Comp. 85):
      las precargas dejan de pedirse en ese mismo momento. */
 let petoInterShown86 = false;
+/* 18-dic-2026 (plan de apps aprobado por Sterlin): intersticiales
+   APAGADOS en gratis durante la prueba de 60 días. Flag reversible:
+   volver a true los reactiva tal cual. El banner y el recompensado
+   opt-in NO se tocan (decisión pendiente de Sterlin); Pro ya era
+   sin anuncios en todo formato. Revisar al cerrar la prueba. */
+const PETO_INTERSTITIALS_ENABLED = false;
 function petoProPaid86() { return !!(db && db.settings && db.settings.pro === true); }
 function adsPreloadFormats86() {
   if (petoProPaid86()) return; /* Pro: ni precargar, de ningún formato */
   const p = capPlugin('PetoAds');
   if (!p) return;
-  if (!petoInterShown86 && typeof p.loadInterstitial === 'function') {
+  if (PETO_INTERSTITIALS_ENABLED && !petoInterShown86 && typeof p.loadInterstitial === 'function') {
     try { p.loadInterstitial(); } catch (e) { /* sin plugin no hay formato */ }
   }
   if (typeof p.loadRewarded === 'function') {
@@ -14214,6 +14268,7 @@ function adsPreloadFormats86() {
   }
 }
 async function adsShowInterstitial86(reason) {
+  if (!PETO_INTERSTITIALS_ENABLED) return false; /* 18-dic-2026: prueba 60 días sin intersticiales */
   if (petoProPaid86() || petoInterShown86) return false;
   if (anyModalOpen()) return false; /* jamás sobre un modal o formulario */
   const p = capPlugin('PetoAds');
@@ -17378,6 +17433,43 @@ function resetGoalForm() {
   clearGoalVisual();
   showError('goal-error', '');
 }
+/* 18-dic-2026 (plan de apps): plantillas de meta de un toque con
+   nombre hispano. Solo PRE-RELLENAN el formulario (nombre, icono y,
+   en el fondo de emergencia, los $1,000); la persona ajusta la
+   cantidad y confirma con el botón de siempre. El nombre se guarda
+   como texto en el idioma activo, igual que si lo escribiera a mano.
+   Solo aparecen al crear, nunca al editar una meta existente. */
+const GOAL_TEMPLATES = [
+  { nameKey: 'goal_tpl_emergency', icon: '🐷', targetCents: 100000 },
+  { nameKey: 'goal_tpl_family', icon: '🏠', targetCents: null },
+  { nameKey: 'goal_tpl_trip', icon: '✈️', targetCents: null },
+];
+function renderGoalTemplates() {
+  const box = document.getElementById('goal-templates');
+  if (!box) return;
+  clearNode(box);
+  if (goal2EditingId || goalEditing) { box.hidden = true; return; }
+  box.hidden = false;
+  box.appendChild(el('p', 'muted small', t('goal_tpl_title')));
+  const row = el('div', 'goal-templates-row');
+  for (const tpl of GOAL_TEMPLATES) {
+    const label = tpl.icon + ' ' + t(tpl.nameKey) + (tpl.targetCents ? ' · ' + fmt(tpl.targetCents) : '');
+    const b = el('button', 'chip goal-tpl-btn', label);
+    b.type = 'button';
+    b.addEventListener('click', () => {
+      document.getElementById('goal-name').value = t(tpl.nameKey);
+      if (tpl.targetCents) document.getElementById('goal-target').value = (tpl.targetCents / 100).toFixed(2);
+      goalIconSel = tpl.icon;
+      renderGoalIcons();
+      showError('goal-error', '');
+      const focusId = tpl.targetCents ? 'goal-submit' : 'goal-target';
+      const focusEl = document.getElementById(focusId);
+      if (focusEl && typeof focusEl.focus === 'function') focusEl.focus();
+    });
+    row.appendChild(b);
+  }
+  box.appendChild(row);
+}
 function updateGoalFormChrome() {
   const form = document.getElementById('goal-form');
   const title = document.getElementById('goal-form-title');
@@ -17397,6 +17489,7 @@ function updateGoalFormChrome() {
     submit.textContent = t('goal2_create');
     cancel.hidden = true;
   }
+  renderGoalTemplates();
 }
 function renderGoal() {
   const card = document.getElementById('goal-card');
@@ -23275,7 +23368,11 @@ async function scheduleNotifications() {
     /* Compilación 99 · P10: aviso el día ANTES de cada cargo
        recurrente detectado (el detector de las Comp. 54/76), a las
        9:00 como los pagos fijos. El que ya es pago fijo no se
-       avisa dos veces. Hasta dos ocurrencias próximas por cargo. */
+       avisa dos veces. Hasta dos ocurrencias próximas por cargo.
+       18-dic-2026 (plan de apps): se suma un aviso 48 h antes del
+       cobro, con id propio (recur99…48), para dar tiempo a mover
+       dinero o cancelar; el de 24 h se queda. Ambos caen a las
+       9:00 y solo se programan si aún están en el futuro. */
     const fixedNames99 = new Set((db.fixed || []).map((f) => String(f.name || '').trim().toLowerCase()));
     for (const r of detectRecurring()) {
       if (!r || !r.nextDate) continue;
@@ -23286,6 +23383,8 @@ async function scheduleNotifications() {
         const pp99 = d99.split('-');
         const due99 = new Date(Number(pp99[0]), Number(pp99[1]) - 1, Number(pp99[2]), 9, 0, 0);
         const before99 = new Date(due99.getTime() - 24 * 3600 * 1000);
+        const before48 = new Date(due99.getTime() - 48 * 3600 * 1000);
+        if (before48 > now) list.push({ id: notifId('recur99' + r.name + d99 + '48'), title: t('c99_notif_recur48_title'), body: t('c99_notif_recur48_body', { name: r.name, amount: fmt(r.amount) }), isExactNotification: false, schedule: { at: before48 } });
         if (before99 > now) list.push({ id: notifId('recur99' + r.name + d99), title: t('c99_notif_recur_title'), body: t('c99_notif_recur_body', { name: r.name, amount: fmt(r.amount) }), isExactNotification: false, schedule: { at: before99 } });
         d99 = addDaysStr(d99, step99);
       }
