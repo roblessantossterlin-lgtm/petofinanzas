@@ -1517,6 +1517,16 @@ es: {
   c99_notif_recur_body: 'Mañana cae {name} · {amount}',
   c99_notif_recur48_title: 'En 2 días cae un cargo',
   c99_notif_recur48_body: 'En 2 días cae {name} · {amount}',
+  pay18_title: 'Resumen de tu día de cobro',
+  pay18_line: 'Cobraste {income} · apartado {saved} · libre {free}',
+  pay18_line_est: 'Cobro estimado {income} · apartado {saved} · libre {free}',
+  pay18_manual_note: 'El apartado es el que anotaste a mano: PETO nunca aparta dinero solo.',
+  pay18_log_btn: 'Anotar mi cobro y apartado',
+  pay18_notif_title: 'Hoy es tu día de cobro',
+  pay18_notif_body: 'Cobro estimado {income} · tu último apartado manual {saved} · libre estimado {free}. Anota el apartado de hoy a mano.',
+  score_home_title: 'Salud de tu dinero',
+  score_home_sub: 'Tu PETO Score según los datos de tu app. No es un buró de crédito.',
+  score_home_detail: 'Ver el detalle',
   c99_goals_empty: 'Todavía no tienes otras metas.',
   c99_goal_new_btn: '+ Nueva meta',
   c99_photo_btn: 'Elegir foto',
@@ -2341,6 +2351,16 @@ en: {
   c99_notif_recur_body: 'Tomorrow: {name} · {amount}',
   c99_notif_recur48_title: 'A charge lands in 2 days',
   c99_notif_recur48_body: 'In 2 days: {name} · {amount}',
+  pay18_title: 'Your payday summary',
+  pay18_line: 'You got paid {income} · set aside {saved} · free {free}',
+  pay18_line_est: 'Estimated pay {income} · set aside {saved} · free {free}',
+  pay18_manual_note: 'The set-aside is what you logged by hand: PETO never sets money aside on its own.',
+  pay18_log_btn: 'Log my pay and set-aside',
+  pay18_notif_title: 'Today is your payday',
+  pay18_notif_body: 'Estimated pay {income} · your last manual set-aside {saved} · estimated free {free}. Log today\'s set-aside by hand.',
+  score_home_title: 'Health of your money',
+  score_home_sub: 'Your PETO Score from your app data. It is not a credit bureau.',
+  score_home_detail: 'See the detail',
   c99_goals_empty: 'You have no other goals yet.',
   c99_goal_new_btn: '+ New goal',
   c99_photo_btn: 'Choose photo',
@@ -3165,6 +3185,16 @@ it: {
   c99_notif_recur_body: 'Domani: {name} · {amount}',
   c99_notif_recur48_title: 'Tra 2 giorni arriva un addebito',
   c99_notif_recur48_body: 'Tra 2 giorni: {name} · {amount}',
+  pay18_title: 'Riepilogo del giorno di paga',
+  pay18_line: 'Hai ricevuto {income} · accantonato {saved} · libero {free}',
+  pay18_line_est: 'Paga stimata {income} · accantonato {saved} · libero {free}',
+  pay18_manual_note: 'L\'accantonamento è quello che hai annotato a mano: PETO non accantona mai denaro da solo.',
+  pay18_log_btn: 'Annota paga e accantonamento',
+  pay18_notif_title: 'Oggi è giorno di paga',
+  pay18_notif_body: 'Paga stimata {income} · ultimo accantonamento manuale {saved} · libero stimato {free}. Annota a mano quello di oggi.',
+  score_home_title: 'Salute dei tuoi soldi',
+  score_home_sub: 'Il tuo PETO Score dai dati della tua app. Non è un ufficio di credito.',
+  score_home_detail: 'Vedi il dettaglio',
   c99_goals_empty: 'Non hai ancora altri obiettivi.',
   c99_goal_new_btn: '+ Nuovo obiettivo',
   c99_photo_btn: 'Scegli foto',
@@ -4232,6 +4262,16 @@ pt: {
   c99_notif_recur_body: 'Amanhã: {name} · {amount}',
   c99_notif_recur48_title: 'Em 2 dias cai uma cobrança',
   c99_notif_recur48_body: 'Em 2 dias: {name} · {amount}',
+  pay18_title: 'Resumo do seu dia de pagamento',
+  pay18_line: 'Você recebeu {income} · separado {saved} · livre {free}',
+  pay18_line_est: 'Pagamento estimado {income} · separado {saved} · livre {free}',
+  pay18_manual_note: 'O valor separado é o que você anotou à mão: o PETO nunca separa dinheiro sozinho.',
+  pay18_log_btn: 'Anotar pagamento e valor separado',
+  pay18_notif_title: 'Hoje é seu dia de pagamento',
+  pay18_notif_body: 'Pagamento estimado {income} · seu último valor separado manual {saved} · livre estimado {free}. Anote o de hoje à mão.',
+  score_home_title: 'Saúde do seu dinheiro',
+  score_home_sub: 'Seu PETO Score com os dados do seu app. Não é um birô de crédito.',
+  score_home_detail: 'Ver o detalhe',
   c99_goals_empty: 'Você ainda não tem outras metas.',
   c99_goal_new_btn: '+ Nova meta',
   c99_photo_btn: 'Escolher foto',
@@ -5299,6 +5339,16 @@ fr: {
   c99_notif_recur_body: 'Demain : {name} · {amount}',
   c99_notif_recur48_title: 'Un prélèvement tombe dans 2 jours',
   c99_notif_recur48_body: 'Dans 2 jours : {name} · {amount}',
+  pay18_title: 'Résumé de ton jour de paie',
+  pay18_line: 'Tu as reçu {income} · mis de côté {saved} · libre {free}',
+  pay18_line_est: 'Paie estimée {income} · mis de côté {saved} · libre {free}',
+  pay18_manual_note: 'La mise de côté est celle que tu as notée à la main : PETO ne met jamais d\'argent de côté tout seul.',
+  pay18_log_btn: 'Noter ma paie et ma mise de côté',
+  pay18_notif_title: 'Aujourd\'hui, c\'est jour de paie',
+  pay18_notif_body: 'Paie estimée {income} · ta dernière mise de côté manuelle {saved} · libre estimé {free}. Note celle d\'aujourd\'hui à la main.',
+  score_home_title: 'Santé de ton argent',
+  score_home_sub: 'Ton PETO Score selon les données de ton app. Ce n\'est pas un bureau de crédit.',
+  score_home_detail: 'Voir le détail',
   c99_goals_empty: 'Tu n’as pas encore d’autres objectifs.',
   c99_goal_new_btn: '+ Nouvel objectif',
   c99_photo_btn: 'Choisir une photo',
@@ -6366,6 +6416,16 @@ de: {
   c99_notif_recur_body: 'Morgen: {name} · {amount}',
   c99_notif_recur48_title: 'In 2 Tagen kommt eine Abbuchung',
   c99_notif_recur48_body: 'In 2 Tagen: {name} · {amount}',
+  pay18_title: 'Deine Zahltag-Übersicht',
+  pay18_line: 'Du hast {income} erhalten · zurückgelegt {saved} · frei {free}',
+  pay18_line_est: 'Geschätzter Lohn {income} · zurückgelegt {saved} · frei {free}',
+  pay18_manual_note: 'Zurückgelegt ist, was du von Hand eingetragen hast: PETO legt nie von selbst Geld zurück.',
+  pay18_log_btn: 'Lohn und Rücklage eintragen',
+  pay18_notif_title: 'Heute ist dein Zahltag',
+  pay18_notif_body: 'Geschätzter Lohn {income} · deine letzte manuelle Rücklage {saved} · geschätzt frei {free}. Trage die von heute von Hand ein.',
+  score_home_title: 'Gesundheit deines Geldes',
+  score_home_sub: 'Dein PETO Score aus deinen App-Daten. Keine Kreditauskunftei.',
+  score_home_detail: 'Details ansehen',
   c99_goals_empty: 'Du hast noch keine weiteren Ziele.',
   c99_goal_new_btn: '+ Neues Ziel',
   c99_photo_btn: 'Foto wählen',
@@ -7433,6 +7493,16 @@ zh: {
   c99_notif_recur_body: '明天：{name} · {amount}',
   c99_notif_recur48_title: '2天后有一笔扣款',
   c99_notif_recur48_body: '2天后：{name} · {amount}',
+  pay18_title: '发薪日摘要',
+  pay18_line: '你收到了 {income} · 已预留 {saved} · 可用 {free}',
+  pay18_line_est: '预计工资 {income} · 已预留 {saved} · 可用 {free}',
+  pay18_manual_note: '预留金额是你手动记录的：PETO 从不会自动预留资金。',
+  pay18_log_btn: '记录工资和预留',
+  pay18_notif_title: '今天是你的发薪日',
+  pay18_notif_body: '预计工资 {income} · 你上次手动预留 {saved} · 预计可用 {free}。请手动记录今天的预留。',
+  score_home_title: '你的资金健康',
+  score_home_sub: '根据你的应用数据计算的 PETO Score。不是征信机构。',
+  score_home_detail: '查看详情',
   c99_goals_empty: '你还没有其他目标。',
   c99_goal_new_btn: '+ 新目标',
   c99_photo_btn: '选择照片',
@@ -8500,6 +8570,16 @@ ja: {
   c99_notif_recur_body: '明日：{name} · {amount}',
   c99_notif_recur48_title: '2日後に請求が落ちます',
   c99_notif_recur48_body: '2日後：{name} · {amount}',
+  pay18_title: '給料日のまとめ',
+  pay18_line: '{income} 受け取り · 積立 {saved} · 自由 {free}',
+  pay18_line_est: '給料の目安 {income} · 積立 {saved} · 自由 {free}',
+  pay18_manual_note: '積立はあなたが手で記録した分です。PETOが勝手に積み立てることはありません。',
+  pay18_log_btn: '給料と積立を記録',
+  pay18_notif_title: '今日は給料日です',
+  pay18_notif_body: '給料の目安 {income} · 前回の手動積立 {saved} · 自由の目安 {free}。今日の積立を手で記録してください。',
+  score_home_title: 'お金の健康',
+  score_home_sub: 'アプリのデータによる PETO Score です。信用機関ではありません。',
+  score_home_detail: '詳細を見る',
   c99_goals_empty: 'ほかの目標はまだありません。',
   c99_goal_new_btn: '+ 新しい目標',
   c99_photo_btn: '写真を選ぶ',
@@ -9567,6 +9647,16 @@ ko: {
   c99_notif_recur_body: '내일: {name} · {amount}',
   c99_notif_recur48_title: '2일 후 청구가 빠져나갑니다',
   c99_notif_recur48_body: '2일 후: {name} · {amount}',
+  pay18_title: '급여일 요약',
+  pay18_line: '{income} 수령 · 따로 둔 돈 {saved} · 자유 {free}',
+  pay18_line_est: '예상 급여 {income} · 따로 둔 돈 {saved} · 자유 {free}',
+  pay18_manual_note: '따로 둔 돈은 직접 기록한 금액입니다. PETO는 스스로 돈을 따로 두지 않습니다.',
+  pay18_log_btn: '급여와 따로 둔 돈 기록',
+  pay18_notif_title: '오늘이 급여일입니다',
+  pay18_notif_body: '예상 급여 {income} · 지난 수동 적립 {saved} · 예상 자유 {free}. 오늘 적립을 직접 기록하세요.',
+  score_home_title: '내 돈의 건강',
+  score_home_sub: '앱 데이터로 계산한 PETO Score입니다. 신용 기관이 아닙니다.',
+  score_home_detail: '자세히 보기',
   c99_goals_empty: '아직 다른 목표가 없습니다.',
   c99_goal_new_btn: '+ 새 목표',
   c99_photo_btn: '사진 선택',
@@ -10634,6 +10724,16 @@ ru: {
   c99_notif_recur_body: 'Завтра: {name} · {amount}',
   c99_notif_recur48_title: 'Через 2 дня списание',
   c99_notif_recur48_body: 'Через 2 дня: {name} · {amount}',
+  pay18_title: 'Итог дня зарплаты',
+  pay18_line: 'Вы получили {income} · отложено {saved} · свободно {free}',
+  pay18_line_est: 'Ожидаемая зарплата {income} · отложено {saved} · свободно {free}',
+  pay18_manual_note: 'Отложено — то, что вы записали вручную: PETO никогда не откладывает деньги сам.',
+  pay18_log_btn: 'Записать зарплату и отложенное',
+  pay18_notif_title: 'Сегодня день зарплаты',
+  pay18_notif_body: 'Ожидаемая зарплата {income} · последнее ручное отложенное {saved} · свободно примерно {free}. Запишите сегодняшнее вручную.',
+  score_home_title: 'Здоровье ваших денег',
+  score_home_sub: 'Ваш PETO Score по данным приложения. Это не кредитное бюро.',
+  score_home_detail: 'Смотреть детали',
   c99_goals_empty: 'Других целей пока нет.',
   c99_goal_new_btn: '+ Новая цель',
   c99_photo_btn: 'Выбрать фото',
@@ -11701,6 +11801,16 @@ hi: {
   c99_notif_recur_body: 'कल: {name} · {amount}',
   c99_notif_recur48_title: '2 दिन में एक चार्ज कटेगा',
   c99_notif_recur48_body: '2 दिन में: {name} · {amount}',
+  pay18_title: 'आपके वेतन दिवस का सारांश',
+  pay18_line: 'आपको {income} मिला · अलग रखा {saved} · मुक्त {free}',
+  pay18_line_est: 'अनुमानित वेतन {income} · अलग रखा {saved} · मुक्त {free}',
+  pay18_manual_note: 'अलग रखा वही है जो आपने हाथ से लिखा: PETO कभी खुद पैसे अलग नहीं रखता।',
+  pay18_log_btn: 'वेतन और अलग रखा लिखें',
+  pay18_notif_title: 'आज आपका वेतन दिवस है',
+  pay18_notif_body: 'अनुमानित वेतन {income} · आपका पिछला मैनुअल अलग रखा {saved} · अनुमानित मुक्त {free}। आज का हाथ से लिखें।',
+  score_home_title: 'आपके पैसे की सेहत',
+  score_home_sub: 'आपके ऐप डेटा से आपका PETO Score। यह क्रेडिट ब्यूरो नहीं है।',
+  score_home_detail: 'विवरण देखें',
   c99_goals_empty: 'अभी कोई और लक्ष्य नहीं है.',
   c99_goal_new_btn: '+ नया लक्ष्य',
   c99_photo_btn: 'फ़ोटो चुनो',
@@ -12768,6 +12878,16 @@ ar: {
   c99_notif_recur_body: 'غدًا: {name} · {amount}',
   c99_notif_recur48_title: 'بعد يومين تقع رسوم',
   c99_notif_recur48_body: 'بعد يومين: {name} · {amount}',
+  pay18_title: 'ملخص يوم الراتب',
+  pay18_line: 'قبضت {income} · المُدّخر {saved} · الحر {free}',
+  pay18_line_est: 'الراتب المتوقع {income} · المُدّخر {saved} · الحر {free}',
+  pay18_manual_note: 'المُدّخر هو ما سجلته يدويًا: PETO لا يدّخر المال وحده أبدًا.',
+  pay18_log_btn: 'سجّل راتبك وادخارك',
+  pay18_notif_title: 'اليوم يوم راتبك',
+  pay18_notif_body: 'الراتب المتوقع {income} · آخر ادخار يدوي {saved} · الحر المتوقع {free}. سجّل ادخار اليوم يدويًا.',
+  score_home_title: 'صحة أموالك',
+  score_home_sub: 'نتيجتك PETO Score من بيانات التطبيق. ليست مكتب ائتمان.',
+  score_home_detail: 'عرض التفاصيل',
   c99_goals_empty: 'ليس لديك أهداف أخرى بعد.',
   c99_goal_new_btn: '+ هدف جديد',
   c99_photo_btn: 'اختر صورة',
@@ -15047,6 +15167,74 @@ function paydayIncomeCents() {
   const count = paydaysInRange(first, new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate()).length;
   return count > 0 ? Math.round(monthly / count) : monthly;
 }
+
+/* 18-dic-2026 (plan de apps): resumen del día de cobro con montos
+   («cobraste $X, apartado $Y, libre $Z») sobre paydayIncomeCents()/
+   nextPaydayDate(). El apartado es SOLO el anotado a mano en los
+   ingresos de ese día (savingsCents / «a Ahorros») más los ahorros
+   sueltos de ese día: nunca se aparta nada automático. Si hoy aún
+   no se anotó el cobro, X es la estimación de siempre y se dice. */
+function paydayManualSavedCents(dateStr) {
+  let total = 0;
+  for (const i of (db.incomes || [])) {
+    if (i.date === dateStr && !isTransferMov(i)) total += effectiveSavingsOfIncome(i);
+  }
+  for (const s of (db.savings || [])) if (s.date === dateStr) total += s.amountCents || 0;
+  return total;
+}
+function lastManualSavedCents() {
+  const today = todayStr();
+  let bestDate = null;
+  for (const i of (db.incomes || [])) {
+    if (i.date < today && !isTransferMov(i) && effectiveSavingsOfIncome(i) > 0) {
+      if (!bestDate || i.date > bestDate) bestDate = i.date;
+    }
+  }
+  for (const s of (db.savings || [])) {
+    if (s.date < today && (s.amountCents || 0) > 0 && (!bestDate || s.date > bestDate)) bestDate = s.date;
+  }
+  return bestDate ? paydayManualSavedCents(bestDate) : 0;
+}
+function paydaySummary() {
+  if (!db || !payConfigured()) return null;
+  const now = new Date();
+  const today = todayStr();
+  const logged = sumCents((db.incomes || []).filter((i) => i.date === today && !isTransferMov(i)));
+  const income = logged > 0 ? logged : paydayIncomeCents();
+  const saved = paydayManualSavedCents(today);
+  const next = nextPaydayDate(now);
+  return {
+    isToday: isPaydayOn(now),
+    nextDate: next ? localDateStr(next) : null,
+    incomeCents: income, savedCents: saved, freeCents: income - saved,
+    estimated: logged <= 0, loggedCents: logged,
+  };
+}
+function renderPaydayCard() {
+  const card = document.getElementById('payday-card');
+  if (!card || !db) return;
+  const sum = paydaySummary();
+  if (!sum || !sum.isToday) { card.hidden = true; return; }
+  card.hidden = false;
+  const line = document.getElementById('payday-line');
+  if (line) {
+    line.textContent = t(sum.estimated ? 'pay18_line_est' : 'pay18_line', {
+      income: fmt(sum.incomeCents), saved: fmt(sum.savedCents), free: fmt(sum.freeCents),
+    });
+  }
+  const btn = document.getElementById('payday-log-btn');
+  if (btn) btn.onclick = () => showView('ingresos');
+}
+/* 18-dic-2026 (plan de apps): «Salud de tu dinero» (el PETO Score
+   de siempre, computePetoScore) también en Inicio, con el detalle
+   completo en Resumen como hasta ahora. */
+function renderHomeScore() {
+  const num = document.getElementById('home-score-num');
+  if (!num || !db) return;
+  num.textContent = String(computePetoScore().total);
+  const btn = document.getElementById('home-score-btn');
+  if (btn) btn.onclick = () => showView('resumen');
+}
 /* Tarjetas de crédito conocidas por la app: las cuentas manuales
    con datos de tarjeta y las cuentas de crédito del banco (con
    los datos que la persona escribió en db.cardInfo, porque el
@@ -16276,6 +16464,8 @@ function renderHome() {
   renderAiWeeklyCard();
   renderAiFlowCard();
   renderSpendToday();
+  renderPaydayCard(); // 18-dic-2026: resumen del día de cobro con montos (solo ese día)
+  renderHomeScore(); // 18-dic-2026: «Salud de tu dinero» también en Inicio
   renderHomeToday();
   renderHomePanel();
   renderStreak();
@@ -23317,7 +23507,8 @@ async function scheduleNotifications() {
     /* Compilación 76: la firma cubre también el cobro (frecuencia)
        y los vencimientos de tarjeta, para reprogramar al cambiar. */
     const sig = JSON.stringify(db.fixed) + '|' + lang() + '|' +
-      JSON.stringify({ p: db.settings.payday, f: db.settings.payFreq, m: db.settings.payMonthDay, a: db.settings.payAnchor, ci: db.cardInfo, ac: (db.accounts || []).map((x) => [x.id, x.cardDueDay || 0]) }) + '|' + recurSig99();
+      JSON.stringify({ p: db.settings.payday, f: db.settings.payFreq, m: db.settings.payMonthDay, a: db.settings.payAnchor, ci: db.cardInfo, ac: (db.accounts || []).map((x) => [x.id, x.cardDueDay || 0]) }) + '|' + recurSig99() +
+      '|' + paydayIncomeCents() + '|' + lastManualSavedCents(); /* 18-dic-2026: los montos del resumen de cobro reprograman su aviso */
     if (sig === lastNotifSig) return;
     const pending = await LN.getPending();
     if (pending.notifications.length) await LN.cancel(pending);
@@ -23370,6 +23561,16 @@ async function scheduleNotifications() {
         const due = new Date(np.getFullYear(), np.getMonth(), np.getDate(), 9, 0, 0);
         const dayBefore = new Date(due.getTime() - 24 * 3600 * 1000);
         if (dayBefore > now) list.push({ id: notifId('payday' + key), title: t('notif_payday_t'), body: t('notif_payday_b'), isExactNotification: false, schedule: { at: dayBefore } });
+        /* 18-dic-2026 (plan de apps): el día del cobro a las 9:00,
+           el resumen CON MONTOS — cobro estimado, último apartado
+           manual anotado y libre estimado. Nada se aparta solo. */
+        const income18 = paydayIncomeCents();
+        if (due > now && income18 > 0) {
+          const saved18 = lastManualSavedCents();
+          list.push({ id: notifId('paydaySum' + key), title: t('pay18_notif_title'),
+            body: t('pay18_notif_body', { income: fmt(income18), saved: fmt(saved18), free: fmt(income18 - saved18) }),
+            isExactNotification: false, schedule: { at: due } });
+        }
         cursor = new Date(np.getFullYear(), np.getMonth(), np.getDate() + 1);
       }
     }

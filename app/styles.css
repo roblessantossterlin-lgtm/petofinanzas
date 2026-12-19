@@ -2125,3 +2125,6 @@ body.setup-open126 #fab-universal{display:none !important}
 .pro-plan-badge{font-size:.72rem;font-weight:700;padding:.1rem .45rem;border-radius:999px;background:var(--accent,#F5A623);color:#1A1A3E}
 .pro-plan-price{font-weight:600}
 .pro-plan-bank{font-size:.8rem;color:var(--muted,#B9B9D9)}
+
+/* 18-dic-2026 (plan de apps): resumen del día de cobro en Inicio */
+.payday-line18{font-size:1.15rem;font-weight:700;margin:.35rem 0}
