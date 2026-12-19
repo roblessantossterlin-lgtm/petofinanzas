@@ -1873,7 +1873,7 @@ es: {
   cloud_err_login: 'No se pudo entrar. Revisa tu correo y contraseña.',
   cloud_err_exists: 'Ese correo ya tiene cuenta. Usa «Entrar».',
   cloud_err_confirm: 'Cuenta creada. Revisa tu correo y confirma tu cuenta, luego entra.',
-  cloud_err_generic: 'Algo falló con la nube. Revisa tu internet e inténtalo de nuevo.', cloud_name: 'Tu nombre', cloud_err_signup: 'No se pudo crear la cuenta. Revisa el correo y que la contraseña tenga al menos 6 caracteres, e inténtalo de nuevo.', chat105_edited_line: 'Abierto en el formulario: revísalo y guárdalo desde ahí.', c105_fab_label: '✨ Agregar / Preguntar', c105_add_expense_btn: '+ Agregar gasto', c105_new_btn: '+ Nuevo', c105_subs_btn: '🔁 Suscripciones', c105_bud_income_hint: 'Sin banco conectado, escríbelo tú: es lo que ganas al mes.', c105_bud_detect_btn: 'Detectar desde mi banco', c105_zero_explain: 'Modo base cero: le das un trabajo a cada dólar de tu ingreso hasta que no quede nada sin asignar.', c105_env_explain: 'Sobre con arrastre: lo que no gastes este mes se suma al tope del mes que viene.', c105_efund_note: 'Cualquier ahorro que anotes suma a tu fondo.', c105_next_explain: 'Son 3 pasos para empezar: tu presupuesto, tu primer gasto y tu cuenta.', c105_pro_line: '$4.99 al mes · 14 días gratis · Sincronización bancaria incluida', c105_cloud_two_lines: '«Borrar mis datos de la nube» borra solo la copia guardada en la nube: tu cuenta sigue existiendo y los datos de este teléfono no se tocan. «Eliminar mi cuenta» lo borra TODO —cuenta y datos— para siempre.', c105_cash_to_ph: 'Elige la cuenta', c105_plaid_title: 'Conectar tu banco', c105_plaid_text: 'Conectar tu banco es opcional y seguro (Plaid). Te pedirá tu banco y tus credenciales del banco; no guardamos tu contraseña. O crea una cuenta manual.', c105_plaid_continue: 'Continuar con Plaid', c105_plaid_manual: 'Crear una cuenta manual', c105_plaid_opening: 'Abriendo Plaid…', c105_afford_ask_amount: '¿De cuánto es la compra? Escríbeme el monto y te digo si te lo puedes permitir.', c105_delete_title: 'Eliminar mi cuenta', c105_delete_text: 'Se borrarán tu cuenta, tus movimientos, presupuestos y metas. No se puede deshacer.', c105_delete_btn: 'Sí, eliminar mi cuenta',
+  cloud_err_generic: 'Algo falló con la nube. Revisa tu internet e inténtalo de nuevo.', cloud_name: 'Tu nombre', cloud_err_signup: 'No se pudo crear la cuenta. Revisa el correo y que la contraseña tenga al menos 6 caracteres, e inténtalo de nuevo.', chat105_edited_line: 'Abierto en el formulario: revísalo y guárdalo desde ahí.', c105_fab_label: '✨ Agregar / Preguntar', c105_add_expense_btn: '+ Agregar gasto', c105_new_btn: '+ Nuevo', c105_subs_btn: '🔁 Suscripciones', c105_bud_income_hint: 'Sin banco conectado, escríbelo tú: es lo que ganas al mes.', c105_bud_detect_btn: 'Detectar desde mi banco', c105_zero_explain: 'Modo base cero: le das un trabajo a cada dólar de tu ingreso hasta que no quede nada sin asignar.', c105_env_explain: 'Sobre con arrastre: lo que no gastes este mes se suma al tope del mes que viene.', c105_efund_note: 'Cualquier ahorro que anotes suma a tu fondo.', c105_next_explain: 'Son 3 pasos para empezar: tu presupuesto, tu primer gasto y tu cuenta.', c105_pro_line: '$39.99 al año (ahorra 33%) o $4.99 al mes · 14 días gratis · Sincronización bancaria incluida en ambos', c105_cloud_two_lines: '«Borrar mis datos de la nube» borra solo la copia guardada en la nube: tu cuenta sigue existiendo y los datos de este teléfono no se tocan. «Eliminar mi cuenta» lo borra TODO —cuenta y datos— para siempre.', c105_cash_to_ph: 'Elige la cuenta', c105_plaid_title: 'Conectar tu banco', c105_plaid_text: 'Conectar tu banco es opcional y seguro (Plaid). Te pedirá tu banco y tus credenciales del banco; no guardamos tu contraseña. O crea una cuenta manual.', c105_plaid_continue: 'Continuar con Plaid', c105_plaid_manual: 'Crear una cuenta manual', c105_plaid_opening: 'Abriendo Plaid…', c105_afford_ask_amount: '¿De cuánto es la compra? Escríbeme el monto y te digo si te lo puedes permitir.', c105_delete_title: 'Eliminar mi cuenta', c105_delete_text: 'Se borrarán tu cuenta, tus movimientos, presupuestos y metas. No se puede deshacer.', c105_delete_btn: 'Sí, eliminar mi cuenta',
   cloud_conflict: 'Hay datos distintos en la nube y en este teléfono. ¿Quieres bajar los de la nube y reemplazar los de este teléfono? (Cancelar = subir los de este teléfono)',
   cloud_wipe_confirm: '¿Borrar TODOS tus datos de la nube? Lo de este teléfono se queda como está.',
   cloud_delete: 'Eliminar mi cuenta',
@@ -2094,7 +2094,7 @@ es: {
   pro_status_waitlist: 'Estás en la lista de espera de PETO Pro.',
   pro_btn_see: 'Ver PETO Pro',
   pro_wall_title: 'Esto es de PETO Pro ⭐',
-  pro_price_line: 'Solo $4.99 al mes',
+  pro_price_line: 'Solo $39.99 al año (ahorra 33%) o $4.99 al mes',
   pro_benefit_cloud: '☁️ Nube sin límites para tus datos',
   pro_benefit_report: '📊 Informe avanzado: compara meses y exporta en CSV',
   pro_benefit_shared: '🏠 Presupuesto compartido con tu hogar',
@@ -2116,6 +2116,7 @@ es: {
   pro_buy_pending: 'Tu pago quedó pendiente de aprobación. PETO Pro se activará en cuanto la tienda lo confirme.',
   pro_restore_none: 'No encontramos una suscripción activa para restaurar.',
   pro_per_month: 'al mes',
+  pro_plan_mensual: 'Mensual', pro_plan_anual: 'Anual', pro_per_year: 'al año', pro_save33: 'Ahorra 33%', pro_plan_bank: 'Sincronización bancaria incluida', pro_renew_line_anual: 'Después se cobra el precio indicado y la suscripción se renueva cada año hasta que la canceles. Puedes cancelarla cuando quieras desde los ajustes de tu cuenta de la tienda.', c114_sub_title_anual: 'PETO Pro anual', c114_sub_period_anual: 'Suscripción anual', c123_tl_charge_anual: 'Día 14: primer cobro de $39.99 al año · Cancela cuando quieras',
   c114_sub_title: 'PETO Pro mensual', c114_sub_period: 'Suscripción mensual', c114_eula_link: 'Términos de uso (EULA)', c114_privacy_link: 'Política de privacidad',
   c115_debt_title: '🏁 Tu plan de salida de deudas con IA', c115_debt_note: 'Con lo que ya pagas al mes, la app simula las dos rutas y la IA te explica cuál te conviene y por qué, con tus números.', c115_debt_empty: 'Anota primero una deuda pendiente: el plan se arma con tus deudas reales y lo que pagas al mes.', c115_paying_line: 'Pagando {pay} al mes en total:', c115_route_avalanche: 'Avalancha · mayor interés primero', c115_route_snowball: 'Bola de nieve · menor saldo primero', c115_free_when: 'Libre de deudas: {when} · {months}', c115_interest_total: 'Interés total: {amount}', c115_recommended: '★ La recomendada', c115_saves_line: 'Ahorras {amount} de interés frente a la otra ruta.', c115_tie_line: 'Las dos rutas cuestan casi lo mismo en interés: aquí manda la motivación.', c115_route_blocked: 'Con ese pago total, esta ruta no hace bajar el saldo.', c115_ai_btn: '✨ Que la IA me lo explique', c115_ai_working: 'La IA está comparando tus rutas…', c115_ai_none: 'La IA no trajo la explicación esta vez. La comparación de arriba sigue siendo tu plan.',
   c115_bill_title: '🤝 Negociador de facturas con IA', c115_bill_note: 'Elige uno de tus cargos fijos o suscripciones y la IA te redacta un mensaje listo para copiar y enviar pidiendo una rebaja. Tú lo envías: la app no contacta a nadie por ti.', c115_bill_empty: 'Cuando tengas pagos fijos o suscripciones detectadas, podrás redactar tu mensaje de rebaja desde aquí.', c115_bill_btn: 'Redactar texto', c115_bill_working: 'Redactando tu mensaje…', c115_bill_none: 'La IA no trajo el mensaje esta vez. Prueba de nuevo en un momento.', c115_bill_text_title: 'Tu mensaje, listo para enviar:', c115_copy: 'Copiar texto', c115_cat_internet: 'Internet', c115_cat_phone: 'Teléfono', c115_cat_insurance: 'Seguro', c115_cat_other: 'Otro servicio', c115_monthly: '{amount}/mes',
@@ -2696,7 +2697,7 @@ en: {
   cloud_err_login: 'Could not sign in. Check your email and password.',
   cloud_err_exists: 'That email already has an account. Use “Sign in”.',
   cloud_err_confirm: 'Account created. Check your email to confirm your account, then sign in.',
-  cloud_err_generic: 'Something failed with the cloud. Check your internet and try again.', cloud_name: 'Your name', cloud_err_signup: 'The account could not be created. Check the email and make sure the password has at least 6 characters, then try again.', chat105_edited_line: 'Opened in the form: review it and save it from there.', c105_fab_label: '✨ Add / Ask', c105_add_expense_btn: '+ Add expense', c105_new_btn: '+ New', c105_subs_btn: '🔁 Subscriptions', c105_bud_income_hint: 'With no bank connected, type it yourself: it is what you earn each month.', c105_bud_detect_btn: 'Detect it from my bank', c105_zero_explain: 'Zero-based mode: you give every dollar of your income a job until nothing is left unassigned.', c105_env_explain: 'Envelope with rollover: what you do not spend this month adds to next month’s limit.', c105_efund_note: 'Any saving you record counts toward your fund.', c105_next_explain: 'There are 3 steps to get started: your budget, your first expense and your account.', c105_pro_line: '$4.99 a month · 14 days free · Bank sync included', c105_cloud_two_lines: '“Erase my cloud data” deletes only the copy stored in the cloud: your account stays and the data on this phone is untouched. “Delete my account” erases EVERYTHING — account and data — forever.', c105_cash_to_ph: 'Choose the account', c105_plaid_title: 'Connect your bank', c105_plaid_text: 'Connecting your bank is optional and secure (Plaid). It will ask for your bank and your bank credentials; we never store your password. Or create a manual account.', c105_plaid_continue: 'Continue with Plaid', c105_plaid_manual: 'Create a manual account', c105_plaid_opening: 'Opening Plaid…', c105_afford_ask_amount: 'How much is the purchase? Tell me the amount and I will tell you if you can afford it.', c105_delete_title: 'Delete my account', c105_delete_text: 'Your account, your movements, budgets and goals will be erased. This cannot be undone.', c105_delete_btn: 'Yes, delete my account',
+  cloud_err_generic: 'Something failed with the cloud. Check your internet and try again.', cloud_name: 'Your name', cloud_err_signup: 'The account could not be created. Check the email and make sure the password has at least 6 characters, then try again.', chat105_edited_line: 'Opened in the form: review it and save it from there.', c105_fab_label: '✨ Add / Ask', c105_add_expense_btn: '+ Add expense', c105_new_btn: '+ New', c105_subs_btn: '🔁 Subscriptions', c105_bud_income_hint: 'With no bank connected, type it yourself: it is what you earn each month.', c105_bud_detect_btn: 'Detect it from my bank', c105_zero_explain: 'Zero-based mode: you give every dollar of your income a job until nothing is left unassigned.', c105_env_explain: 'Envelope with rollover: what you do not spend this month adds to next month’s limit.', c105_efund_note: 'Any saving you record counts toward your fund.', c105_next_explain: 'There are 3 steps to get started: your budget, your first expense and your account.', c105_pro_line: '$39.99 a year (save 33%) or $4.99 a month · 14 days free · Bank sync included in both', c105_cloud_two_lines: '“Erase my cloud data” deletes only the copy stored in the cloud: your account stays and the data on this phone is untouched. “Delete my account” erases EVERYTHING — account and data — forever.', c105_cash_to_ph: 'Choose the account', c105_plaid_title: 'Connect your bank', c105_plaid_text: 'Connecting your bank is optional and secure (Plaid). It will ask for your bank and your bank credentials; we never store your password. Or create a manual account.', c105_plaid_continue: 'Continue with Plaid', c105_plaid_manual: 'Create a manual account', c105_plaid_opening: 'Opening Plaid…', c105_afford_ask_amount: 'How much is the purchase? Tell me the amount and I will tell you if you can afford it.', c105_delete_title: 'Delete my account', c105_delete_text: 'Your account, your movements, budgets and goals will be erased. This cannot be undone.', c105_delete_btn: 'Yes, delete my account',
   cloud_conflict: 'The cloud and this phone hold different data. Download the cloud data and replace what is on this phone? (Cancel = upload this phone’s data)',
   cloud_wipe_confirm: 'Delete ALL your cloud data? What is on this phone stays as it is.',
   cloud_delete: 'Delete my account',
@@ -2917,7 +2918,7 @@ en: {
   pro_status_waitlist: 'You are on the PETO Pro waiting list.',
   pro_btn_see: 'See PETO Pro',
   pro_wall_title: 'This is a PETO Pro feature ⭐',
-  pro_price_line: 'Only $4.99 a month',
+  pro_price_line: 'Only $39.99 a year (save 33%) or $4.99 a month',
   pro_benefit_cloud: '☁️ Unlimited cloud for your data',
   pro_benefit_report: '📊 Advanced report: compare months and export CSV',
   pro_benefit_shared: '🏠 Shared budget with your household',
@@ -2939,6 +2940,7 @@ en: {
   pro_buy_pending: 'Your payment is pending approval. PETO Pro will turn on as soon as the store confirms it.',
   pro_restore_none: 'We could not find an active subscription to restore.',
   pro_per_month: 'a month',
+  pro_plan_mensual: 'Monthly', pro_plan_anual: 'Yearly', pro_per_year: 'a year', pro_save33: 'Save 33%', pro_plan_bank: 'Bank sync included', pro_renew_line_anual: 'After that, the price shown is charged and the subscription renews every year until you cancel. You can cancel anytime from your store account settings.', c114_sub_title_anual: 'PETO Pro Yearly', c114_sub_period_anual: 'Yearly subscription', c123_tl_charge_anual: 'Day 14: first charge of $39.99 a year · Cancel anytime',
   c114_sub_title: 'PETO Pro Monthly', c114_sub_period: 'Monthly subscription', c114_eula_link: 'Terms of Use (EULA)', c114_privacy_link: 'Privacy Policy',
   c115_debt_title: '🏁 Your debt exit plan with AI', c115_debt_note: 'With what you already pay each month, the app simulates both routes and the AI explains which one fits you and why, with your numbers.', c115_debt_empty: 'Add a pending debt first: the plan is built from your real debts and what you pay each month.', c115_paying_line: 'Paying {pay} a month in total:', c115_route_avalanche: 'Avalanche · highest interest first', c115_route_snowball: 'Snowball · smallest balance first', c115_free_when: 'Debt-free: {when} · {months}', c115_interest_total: 'Total interest: {amount}', c115_recommended: '★ The recommended one', c115_saves_line: 'You save {amount} in interest versus the other route.', c115_tie_line: 'Both routes cost about the same in interest: here motivation rules.', c115_route_blocked: 'With that total payment, this route does not bring the balance down.', c115_ai_btn: '✨ Have the AI explain it', c115_ai_working: 'The AI is comparing your routes…', c115_ai_none: 'The AI brought no explanation this time. The comparison above is still your plan.',
   c115_bill_title: '🤝 Bill negotiator with AI', c115_bill_note: 'Pick one of your fixed charges or subscriptions and the AI drafts a message, ready to copy and send, asking for a lower price. You send it: the app contacts no one for you.', c115_bill_empty: 'Once you have fixed payments or detected subscriptions, you can draft your discount message here.', c115_bill_btn: 'Draft message', c115_bill_working: 'Drafting your message…', c115_bill_none: 'The AI brought no message this time. Try again in a moment.', c115_bill_text_title: 'Your message, ready to send:', c115_copy: 'Copy text', c115_cat_internet: 'Internet', c115_cat_phone: 'Phone', c115_cat_insurance: 'Insurance', c115_cat_other: 'Other service', c115_monthly: '{amount}/mo',
@@ -3588,7 +3590,7 @@ it: {
   cloud_err_login: 'Non è stato possibile accedere. Controlla email e password.',
   cloud_err_exists: 'Questa email ha già un account. Usa «Accedi».',
   cloud_err_confirm: 'Account creato. Controlla la tua email e conferma l’account, poi accedi.',
-  cloud_err_generic: 'Qualcosa è andato storto con il cloud. Controlla la connessione e riprova.', back: '← Indietro', cloud_name: 'Il tuo nome', cloud_err_signup: 'Impossibile creare l’account. Controlla l’email e che la password abbia almeno 6 caratteri, poi riprova.', chat105_edited_line: 'Aperto nel modulo: controllalo e salvalo da lì.', c105_fab_label: '✨ Aggiungi / Chiedi', c105_add_expense_btn: '+ Aggiungi spesa', c105_new_btn: '+ Nuovo', c105_subs_btn: '🔁 Abbonamenti', c105_bud_income_hint: 'Senza banca collegata, scrivilo tu: è quanto guadagni al mese.', c105_bud_detect_btn: 'Rilevalo dalla mia banca', c105_zero_explain: 'Modalità base zero: assegni un compito a ogni euro del tuo reddito finché non resta nulla senza destinazione.', c105_env_explain: 'Busta con riporto: ciò che non spendi questo mese si somma al limite del mese prossimo.', c105_efund_note: 'Qualsiasi risparmio che registri conta per il tuo fondo.', c105_next_explain: 'Sono 3 passi per iniziare: il tuo budget, la tua prima spesa e il tuo conto.', c105_pro_line: '4,99 $ al mese · 14 giorni gratis · Sincronizzazione bancaria inclusa', c105_cloud_two_lines: '«Cancella i miei dati nel cloud» elimina solo la copia salvata nel cloud: il tuo account resta e i dati di questo telefono non si toccano. «Elimina il mio account» cancella TUTTO — account e dati — per sempre.', c105_cash_to_ph: 'Scegli il conto', c105_plaid_title: 'Collega la tua banca', c105_plaid_text: 'Collegare la tua banca è facoltativo e sicuro (Plaid). Ti chiederà la tua banca e le tue credenziali bancarie; non salviamo la tua password. Oppure crea un conto manuale.', c105_plaid_continue: 'Continua con Plaid', c105_plaid_manual: 'Crea un conto manuale', c105_plaid_opening: 'Apertura di Plaid…', c105_afford_ask_amount: 'Di quanto è l’acquisto? Scrivimi l’importo e ti dico se puoi permettertelo.', c105_delete_title: 'Elimina il mio account', c105_delete_text: 'Verranno cancellati il tuo account, i tuoi movimenti, i budget e gli obiettivi. Non si può annullare.', c105_delete_btn: 'Sì, elimina il mio account',
+  cloud_err_generic: 'Qualcosa è andato storto con il cloud. Controlla la connessione e riprova.', back: '← Indietro', cloud_name: 'Il tuo nome', cloud_err_signup: 'Impossibile creare l’account. Controlla l’email e che la password abbia almeno 6 caratteri, poi riprova.', chat105_edited_line: 'Aperto nel modulo: controllalo e salvalo da lì.', c105_fab_label: '✨ Aggiungi / Chiedi', c105_add_expense_btn: '+ Aggiungi spesa', c105_new_btn: '+ Nuovo', c105_subs_btn: '🔁 Abbonamenti', c105_bud_income_hint: 'Senza banca collegata, scrivilo tu: è quanto guadagni al mese.', c105_bud_detect_btn: 'Rilevalo dalla mia banca', c105_zero_explain: 'Modalità base zero: assegni un compito a ogni euro del tuo reddito finché non resta nulla senza destinazione.', c105_env_explain: 'Busta con riporto: ciò che non spendi questo mese si somma al limite del mese prossimo.', c105_efund_note: 'Qualsiasi risparmio che registri conta per il tuo fondo.', c105_next_explain: 'Sono 3 passi per iniziare: il tuo budget, la tua prima spesa e il tuo conto.', c105_pro_line: '39,99 $ all’anno (risparmia il 33%) o 4,99 $ al mese · 14 giorni gratis · Sincronizzazione bancaria inclusa in entrambi', c105_cloud_two_lines: '«Cancella i miei dati nel cloud» elimina solo la copia salvata nel cloud: il tuo account resta e i dati di questo telefono non si toccano. «Elimina il mio account» cancella TUTTO — account e dati — per sempre.', c105_cash_to_ph: 'Scegli il conto', c105_plaid_title: 'Collega la tua banca', c105_plaid_text: 'Collegare la tua banca è facoltativo e sicuro (Plaid). Ti chiederà la tua banca e le tue credenziali bancarie; non salviamo la tua password. Oppure crea un conto manuale.', c105_plaid_continue: 'Continua con Plaid', c105_plaid_manual: 'Crea un conto manuale', c105_plaid_opening: 'Apertura di Plaid…', c105_afford_ask_amount: 'Di quanto è l’acquisto? Scrivimi l’importo e ti dico se puoi permettertelo.', c105_delete_title: 'Elimina il mio account', c105_delete_text: 'Verranno cancellati il tuo account, i tuoi movimenti, i budget e gli obiettivi. Non si può annullare.', c105_delete_btn: 'Sì, elimina il mio account',
   cloud_conflict: 'Ci sono dati diversi nel cloud e su questo telefono. Vuoi scaricare quelli del cloud e sostituire quelli di questo telefono? (Annulla = carica quelli di questo telefono)',
   cloud_wipe_confirm: 'Eliminare TUTTI i tuoi dati dal cloud? Quelli di questo telefono restano come sono.',
   cloud_delete: 'Elimina il mio account',
@@ -3983,7 +3985,7 @@ it: {
   pro_status_waitlist: 'Sei nella lista d’attesa di PETO Pro.',
   pro_btn_see: 'Vedi PETO Pro',
   pro_wall_title: 'Questa è una funzione di PETO Pro ⭐',
-  pro_price_line: 'Solo $4.99 al mese',
+  pro_price_line: 'Solo $39.99 all’anno (risparmia il 33%) o $4.99 al mese',
   pro_benefit_cloud: '☁️ Cloud senza limiti per i tuoi dati',
   pro_benefit_report: '📊 Resoconto avanzato: confronta i mesi ed esporta in CSV',
   pro_benefit_shared: '🏠 Budget condiviso con la tua casa',
@@ -4005,6 +4007,7 @@ it: {
   pro_buy_pending: 'Il tuo pagamento è in attesa di approvazione. PETO Pro si attiverà appena lo store lo confermerà.',
   pro_restore_none: 'Non abbiamo trovato un abbonamento attivo da ripristinare.',
   pro_per_month: 'al mese',
+  pro_plan_mensual: 'Mensile', pro_plan_anual: 'Annuale', pro_per_year: 'all’anno', pro_save33: 'Risparmia il 33%', pro_plan_bank: 'Sincronizzazione bancaria inclusa', pro_renew_line_anual: 'Dopo, viene addebitato il prezzo indicato e l’abbonamento si rinnova ogni anno finché non lo annulli. Puoi annullarlo quando vuoi dalle impostazioni del tuo account dello store.', c114_sub_title_anual: 'PETO Pro annuale', c114_sub_period_anual: 'Abbonamento annuale', c123_tl_charge_anual: 'Giorno 14: primo addebito di $39.99 all’anno · Annulla quando vuoi',
   c114_sub_title: 'PETO Pro mensile', c114_sub_period: 'Abbonamento mensile', c114_eula_link: 'Termini di utilizzo (EULA)', c114_privacy_link: 'Informativa sulla privacy',
   c115_debt_title: '🏁 Il tuo piano per uscire dai debiti con l’IA', c115_debt_note: 'Con quello che già paghi ogni mese, l’app simula i due percorsi e l’IA ti spiega quale ti conviene e perché, con i tuoi numeri.', c115_debt_empty: 'Prima annota un debito in sospeso: il piano si costruisce con i tuoi debiti reali e con quanto paghi al mese.', c115_paying_line: 'Pagando {pay} al mese in totale:', c115_route_avalanche: 'Valanga · prima l’interesse più alto', c115_route_snowball: 'Palla di neve · prima il saldo più piccolo', c115_free_when: 'Senza debiti: {when} · {months}', c115_interest_total: 'Interessi totali: {amount}', c115_recommended: '★ La consigliata', c115_saves_line: 'Risparmi {amount} di interessi rispetto all’altro percorso.', c115_tie_line: 'I due percorsi costano quasi uguale in interessi: qui conta la motivazione.', c115_route_blocked: 'Con quel pagamento totale, questo percorso non fa scendere il saldo.', c115_ai_btn: '✨ Fatti spiegare dall’IA', c115_ai_working: 'L’IA sta confrontando i tuoi percorsi…', c115_ai_none: 'L’IA non ha portato la spiegazione questa volta. Il confronto qui sopra resta il tuo piano.',
   c115_bill_title: '🤝 Negozia bollette con l’IA', c115_bill_note: 'Scegli una delle tue spese fisse o abbonamenti e l’IA ti scrive un messaggio pronto da copiare e inviare per chiedere uno sconto. Lo invii tu: l’app non contatta nessuno per te.', c115_bill_empty: 'Quando avrai pagamenti fissi o abbonamenti rilevati, potrai scrivere qui il tuo messaggio di sconto.', c115_bill_btn: 'Scrivi il messaggio', c115_bill_working: 'Sto scrivendo il tuo messaggio…', c115_bill_none: 'L’IA non ha portato il messaggio questa volta. Riprova tra un momento.', c115_bill_text_title: 'Il tuo messaggio, pronto da inviare:', c115_copy: 'Copia il testo', c115_cat_internet: 'Internet', c115_cat_phone: 'Telefono', c115_cat_insurance: 'Assicurazione', c115_cat_other: 'Altro servizio', c115_monthly: '{amount}/mese',
@@ -4654,7 +4657,7 @@ pt: {
   cloud_err_login: 'Não foi possível entrar. Verifique seu e-mail e senha.',
   cloud_err_exists: 'Esse e-mail já tem uma conta. Use «Entrar».',
   cloud_err_confirm: 'Conta criada. Verifique seu e-mail para confirmar a conta e depois entre.',
-  cloud_err_generic: 'Algo falhou com a nuvem. Verifique sua internet e tente de novo.', back: '← Voltar', cloud_name: 'Seu nome', cloud_err_signup: 'Não foi possível criar a conta. Verifique o e-mail e se a senha tem pelo menos 6 caracteres e tente de novo.', chat105_edited_line: 'Aberto no formulário: revise e salve a partir dele.', c105_fab_label: '✨ Adicionar / Perguntar', c105_add_expense_btn: '+ Adicionar gasto', c105_new_btn: '+ Novo', c105_subs_btn: '🔁 Assinaturas', c105_bud_income_hint: 'Sem banco conectado, escreva você: é o que você ganha por mês.', c105_bud_detect_btn: 'Detectar do meu banco', c105_zero_explain: 'Modo base zero: você dá uma função a cada real da sua renda até não sobrar nada sem destino.', c105_env_explain: 'Envelope com transferência: o que você não gastar este mês soma ao limite do mês que vem.', c105_efund_note: 'Qualquer economia que você registrar conta para o seu fundo.', c105_next_explain: 'São 3 passos para começar: seu orçamento, seu primeiro gasto e sua conta.', c105_pro_line: 'US$ 4,99 por mês · 14 dias grátis · Sincronização bancária incluída', c105_cloud_two_lines: '“Apagar meus dados na nuvem” apaga só a cópia guardada na nuvem: sua conta continua e os dados deste telefone não são tocados. “Excluir minha conta” apaga TUDO — conta e dados — para sempre.', c105_cash_to_ph: 'Escolha a conta', c105_plaid_title: 'Conectar seu banco', c105_plaid_text: 'Conectar seu banco é opcional e seguro (Plaid). Ele pedirá seu banco e suas credenciais do banco; não guardamos sua senha. Ou crie uma conta manual.', c105_plaid_continue: 'Continuar com o Plaid', c105_plaid_manual: 'Criar uma conta manual', c105_plaid_opening: 'Abrindo o Plaid…', c105_afford_ask_amount: 'De quanto é a compra? Escreva o valor e eu digo se você pode pagar.', c105_delete_title: 'Excluir minha conta', c105_delete_text: 'Sua conta, seus movimentos, orçamentos e metas serão apagados. Não dá para desfazer.', c105_delete_btn: 'Sim, excluir minha conta',
+  cloud_err_generic: 'Algo falhou com a nuvem. Verifique sua internet e tente de novo.', back: '← Voltar', cloud_name: 'Seu nome', cloud_err_signup: 'Não foi possível criar a conta. Verifique o e-mail e se a senha tem pelo menos 6 caracteres e tente de novo.', chat105_edited_line: 'Aberto no formulário: revise e salve a partir dele.', c105_fab_label: '✨ Adicionar / Perguntar', c105_add_expense_btn: '+ Adicionar gasto', c105_new_btn: '+ Novo', c105_subs_btn: '🔁 Assinaturas', c105_bud_income_hint: 'Sem banco conectado, escreva você: é o que você ganha por mês.', c105_bud_detect_btn: 'Detectar do meu banco', c105_zero_explain: 'Modo base zero: você dá uma função a cada real da sua renda até não sobrar nada sem destino.', c105_env_explain: 'Envelope com transferência: o que você não gastar este mês soma ao limite do mês que vem.', c105_efund_note: 'Qualquer economia que você registrar conta para o seu fundo.', c105_next_explain: 'São 3 passos para começar: seu orçamento, seu primeiro gasto e sua conta.', c105_pro_line: 'US$ 39,99 por ano (economize 33%) ou US$ 4,99 por mês · 14 dias grátis · Sincronização bancária incluída nos dois', c105_cloud_two_lines: '“Apagar meus dados na nuvem” apaga só a cópia guardada na nuvem: sua conta continua e os dados deste telefone não são tocados. “Excluir minha conta” apaga TUDO — conta e dados — para sempre.', c105_cash_to_ph: 'Escolha a conta', c105_plaid_title: 'Conectar seu banco', c105_plaid_text: 'Conectar seu banco é opcional e seguro (Plaid). Ele pedirá seu banco e suas credenciais do banco; não guardamos sua senha. Ou crie uma conta manual.', c105_plaid_continue: 'Continuar com o Plaid', c105_plaid_manual: 'Criar uma conta manual', c105_plaid_opening: 'Abrindo o Plaid…', c105_afford_ask_amount: 'De quanto é a compra? Escreva o valor e eu digo se você pode pagar.', c105_delete_title: 'Excluir minha conta', c105_delete_text: 'Sua conta, seus movimentos, orçamentos e metas serão apagados. Não dá para desfazer.', c105_delete_btn: 'Sim, excluir minha conta',
   cloud_conflict: 'A nuvem e este telefone têm dados diferentes. Baixar os dados da nuvem e substituir os deste telefone? (Cancelar = enviar os dados deste telefone)',
   cloud_wipe_confirm: 'Excluir TODOS os seus dados da nuvem? O que está neste telefone fica como está.',
   cloud_delete: 'Excluir minha conta',
@@ -5048,7 +5051,7 @@ pt: {
   pro_status_waitlist: 'Você está na lista de espera do PETO Pro.',
   pro_btn_see: 'Ver PETO Pro',
   pro_wall_title: 'Isto é uma função do PETO Pro ⭐',
-  pro_price_line: 'Só $4.99 por mês',
+  pro_price_line: 'Só $39.99 por ano (economize 33%) ou $4.99 por mês',
   pro_benefit_cloud: '☁️ Nuvem ilimitada para seus dados',
   pro_benefit_report: '📊 Relatório avançado: compare meses e exporte CSV',
   pro_benefit_shared: '🏠 Orçamento compartilhado com sua casa',
@@ -5070,6 +5073,7 @@ pt: {
   pro_buy_pending: 'Seu pagamento ficou pendente de aprovação. O PETO Pro será ativado assim que a loja confirmar.',
   pro_restore_none: 'Não encontramos uma assinatura ativa para restaurar.',
   pro_per_month: 'por mês',
+  pro_plan_mensual: 'Mensal', pro_plan_anual: 'Anual', pro_per_year: 'por ano', pro_save33: 'Economize 33%', pro_plan_bank: 'Sincronização bancária incluída', pro_renew_line_anual: 'Depois, o preço indicado é cobrado e a assinatura se renova todo ano até você cancelar. Você pode cancelar quando quiser nas configurações da sua conta da loja.', c114_sub_title_anual: 'PETO Pro anual', c114_sub_period_anual: 'Assinatura anual', c123_tl_charge_anual: 'Dia 14: primeira cobrança de $39.99 por ano · Cancele quando quiser',
   c114_sub_title: 'PETO Pro mensal', c114_sub_period: 'Assinatura mensal', c114_eula_link: 'Termos de Uso (EULA)', c114_privacy_link: 'Política de Privacidade',
   c115_debt_title: '🏁 Seu plano para sair das dívidas com IA', c115_debt_note: 'Com o que você já paga por mês, o app simula as duas rotas e a IA explica qual combina com você e por quê, com os seus números.', c115_debt_empty: 'Anote primeiro uma dívida pendente: o plano é montado com suas dívidas reais e o que você paga por mês.', c115_paying_line: 'Pagando {pay} por mês no total:', c115_route_avalanche: 'Avalanche · maior juro primeiro', c115_route_snowball: 'Bola de neve · menor saldo primeiro', c115_free_when: 'Livre de dívidas: {when} · {months}', c115_interest_total: 'Juros totais: {amount}', c115_recommended: '★ A recomendada', c115_saves_line: 'Você economiza {amount} de juros em relação à outra rota.', c115_tie_line: 'As duas rotas custam quase o mesmo em juros: aqui manda a motivação.', c115_route_blocked: 'Com esse pagamento total, esta rota não faz o saldo baixar.', c115_ai_btn: '✨ Que a IA me explique', c115_ai_working: 'A IA está comparando suas rotas…', c115_ai_none: 'A IA não trouxe a explicação desta vez. A comparação acima continua sendo o seu plano.',
   c115_bill_title: '🤝 Negociador de contas com IA', c115_bill_note: 'Escolha uma das suas cobranças fixas ou assinaturas e a IA escreve uma mensagem pronta para copiar e enviar pedindo um desconto. Você envia: o app não contata ninguém por você.', c115_bill_empty: 'Quando você tiver pagamentos fixos ou assinaturas detectadas, poderá escrever sua mensagem de desconto aqui.', c115_bill_btn: 'Escrever mensagem', c115_bill_working: 'Escrevendo sua mensagem…', c115_bill_none: 'A IA não trouxe a mensagem desta vez. Tente de novo em um momento.', c115_bill_text_title: 'Sua mensagem, pronta para enviar:', c115_copy: 'Copiar texto', c115_cat_internet: 'Internet', c115_cat_phone: 'Telefone', c115_cat_insurance: 'Seguro', c115_cat_other: 'Outro serviço', c115_monthly: '{amount}/mês',
@@ -5720,7 +5724,7 @@ fr: {
   cloud_err_login: 'Connexion impossible. Vérifie ton e-mail et ton mot de passe.',
   cloud_err_exists: 'Cet e-mail a déjà un compte. Utilise « Se connecter ».',
   cloud_err_confirm: 'Compte créé. Vérifie ton e-mail pour confirmer ton compte, puis connecte-toi.',
-  cloud_err_generic: 'Quelque chose a échoué avec le cloud. Vérifie ta connexion et réessaie.', back: '← Retour', cloud_name: 'Votre nom', cloud_err_signup: 'Impossible de créer le compte. Vérifiez l’e-mail et que le mot de passe a au moins 6 caractères, puis réessayez.', chat105_edited_line: 'Ouvert dans le formulaire : vérifiez-le et enregistrez-le depuis là.', c105_fab_label: '✨ Ajouter / Demander', c105_add_expense_btn: '+ Ajouter une dépense', c105_new_btn: '+ Nouveau', c105_subs_btn: '🔁 Abonnements', c105_bud_income_hint: 'Sans banque connectée, écrivez-le vous-même : c’est ce que vous gagnez par mois.', c105_bud_detect_btn: 'Le détecter depuis ma banque', c105_zero_explain: 'Mode base zéro : vous donnez un rôle à chaque euro de vos revenus jusqu’à ce qu’il ne reste rien sans affectation.', c105_env_explain: 'Enveloppe avec report : ce que vous ne dépensez pas ce mois-ci s’ajoute à la limite du mois prochain.', c105_efund_note: 'Toute épargne que vous enregistrez compte pour votre fonds.', c105_next_explain: 'Il y a 3 étapes pour commencer : votre budget, votre première dépense et votre compte.', c105_pro_line: '4,99 $ par mois · 14 jours gratuits · Synchronisation bancaire incluse', c105_cloud_two_lines: '« Effacer mes données du cloud » supprime seulement la copie enregistrée dans le cloud : votre compte reste et les données de ce téléphone ne sont pas touchées. « Supprimer mon compte » efface TOUT — compte et données — pour toujours.', c105_cash_to_ph: 'Choisissez le compte', c105_plaid_title: 'Connecter votre banque', c105_plaid_text: 'Connecter votre banque est facultatif et sécurisé (Plaid). On vous demandera votre banque et vos identifiants bancaires ; nous ne gardons pas votre mot de passe. Ou créez un compte manuel.', c105_plaid_continue: 'Continuer avec Plaid', c105_plaid_manual: 'Créer un compte manuel', c105_plaid_opening: 'Ouverture de Plaid…', c105_afford_ask_amount: 'De combien est l’achat ? Écrivez-moi le montant et je vous dirai si vous pouvez vous le permettre.', c105_delete_title: 'Supprimer mon compte', c105_delete_text: 'Votre compte, vos mouvements, vos budgets et vos objectifs seront effacés. C’est irréversible.', c105_delete_btn: 'Oui, supprimer mon compte',
+  cloud_err_generic: 'Quelque chose a échoué avec le cloud. Vérifie ta connexion et réessaie.', back: '← Retour', cloud_name: 'Votre nom', cloud_err_signup: 'Impossible de créer le compte. Vérifiez l’e-mail et que le mot de passe a au moins 6 caractères, puis réessayez.', chat105_edited_line: 'Ouvert dans le formulaire : vérifiez-le et enregistrez-le depuis là.', c105_fab_label: '✨ Ajouter / Demander', c105_add_expense_btn: '+ Ajouter une dépense', c105_new_btn: '+ Nouveau', c105_subs_btn: '🔁 Abonnements', c105_bud_income_hint: 'Sans banque connectée, écrivez-le vous-même : c’est ce que vous gagnez par mois.', c105_bud_detect_btn: 'Le détecter depuis ma banque', c105_zero_explain: 'Mode base zéro : vous donnez un rôle à chaque euro de vos revenus jusqu’à ce qu’il ne reste rien sans affectation.', c105_env_explain: 'Enveloppe avec report : ce que vous ne dépensez pas ce mois-ci s’ajoute à la limite du mois prochain.', c105_efund_note: 'Toute épargne que vous enregistrez compte pour votre fonds.', c105_next_explain: 'Il y a 3 étapes pour commencer : votre budget, votre première dépense et votre compte.', c105_pro_line: '$39.99 par an (économise 33 %) ou $4.99 par mois · 14 jours gratuits · Synchronisation bancaire incluse dans les deux', c105_cloud_two_lines: '« Effacer mes données du cloud » supprime seulement la copie enregistrée dans le cloud : votre compte reste et les données de ce téléphone ne sont pas touchées. « Supprimer mon compte » efface TOUT — compte et données — pour toujours.', c105_cash_to_ph: 'Choisissez le compte', c105_plaid_title: 'Connecter votre banque', c105_plaid_text: 'Connecter votre banque est facultatif et sécurisé (Plaid). On vous demandera votre banque et vos identifiants bancaires ; nous ne gardons pas votre mot de passe. Ou créez un compte manuel.', c105_plaid_continue: 'Continuer avec Plaid', c105_plaid_manual: 'Créer un compte manuel', c105_plaid_opening: 'Ouverture de Plaid…', c105_afford_ask_amount: 'De combien est l’achat ? Écrivez-moi le montant et je vous dirai si vous pouvez vous le permettre.', c105_delete_title: 'Supprimer mon compte', c105_delete_text: 'Votre compte, vos mouvements, vos budgets et vos objectifs seront effacés. C’est irréversible.', c105_delete_btn: 'Oui, supprimer mon compte',
   cloud_conflict: 'Le cloud et ce téléphone contiennent des données différentes. Télécharger les données du cloud et remplacer celles de ce téléphone ? (Annuler = envoyer les données de ce téléphone)',
   cloud_wipe_confirm: 'Supprimer TOUTES tes données du cloud ? Ce qui est sur ce téléphone reste tel quel.',
   cloud_delete: 'Supprimer mon compte',
@@ -6114,7 +6118,7 @@ fr: {
   pro_status_waitlist: 'Tu es sur la liste d’attente de PETO Pro.',
   pro_btn_see: 'Voir PETO Pro',
   pro_wall_title: 'Ceci est une fonction PETO Pro ⭐',
-  pro_price_line: 'Seulement 4,99 $ par mois',
+  pro_price_line: 'Seulement $39.99 par an (économise 33 %) ou $4.99 par mois',
   pro_benefit_cloud: '☁️ Cloud illimité pour tes données',
   pro_benefit_report: '📊 Rapport avancé : compare les mois et exporte en CSV',
   pro_benefit_shared: '🏠 Budget partagé avec ton foyer',
@@ -6136,6 +6140,7 @@ fr: {
   pro_buy_pending: 'Ton paiement est en attente d’approbation. PETO Pro s’activera dès que la boutique le confirmera.',
   pro_restore_none: 'Nous n’avons trouvé aucun abonnement actif à restaurer.',
   pro_per_month: 'par mois',
+  pro_plan_mensual: 'Mensuel', pro_plan_anual: 'Annuel', pro_per_year: 'par an', pro_save33: 'Économise 33 %', pro_plan_bank: 'Synchronisation bancaire incluse', pro_renew_line_anual: 'Ensuite, le prix indiqué est prélevé et l’abonnement se renouvelle chaque année jusqu’à annulation. Tu peux l’annuler à tout moment dans les réglages de ton compte de la boutique.', c114_sub_title_anual: 'PETO Pro annuel', c114_sub_period_anual: 'Abonnement annuel', c123_tl_charge_anual: 'Jour 14 : premier prélèvement de $39.99 par an · Annule quand tu veux',
   c114_sub_title: 'PETO Pro mensuel', c114_sub_period: 'Abonnement mensuel', c114_eula_link: 'Conditions d’utilisation (EULA)', c114_privacy_link: 'Politique de confidentialité',
   c115_debt_title: '🏁 Ton plan de sortie de dettes avec l’IA', c115_debt_note: 'Avec ce que tu paies déjà chaque mois, l’appli simule les deux routes et l’IA t’explique laquelle te convient et pourquoi, avec tes chiffres.', c115_debt_empty: 'Note d’abord une dette en attente : le plan se construit avec tes dettes réelles et ce que tu paies par mois.', c115_paying_line: 'En payant {pay} par mois au total :', c115_route_avalanche: 'Avalanche · l’intérêt le plus élevé d’abord', c115_route_snowball: 'Boule de neige · le plus petit solde d’abord', c115_free_when: 'Sans dettes : {when} · {months}', c115_interest_total: 'Intérêts totaux : {amount}', c115_recommended: '★ La recommandée', c115_saves_line: 'Tu économises {amount} d’intérêts par rapport à l’autre route.', c115_tie_line: 'Les deux routes coûtent presque pareil en intérêts : ici, c’est la motivation qui compte.', c115_route_blocked: 'Avec ce paiement total, cette route ne fait pas baisser le solde.', c115_ai_btn: '✨ Que l’IA m’explique', c115_ai_working: 'L’IA compare tes routes…', c115_ai_none: 'L’IA n’a pas apporté l’explication cette fois. La comparaison ci-dessus reste ton plan.',
   c115_bill_title: '🤝 Négociateur de factures avec l’IA', c115_bill_note: 'Choisis un de tes frais fixes ou abonnements et l’IA te rédige un message prêt à copier et à envoyer pour demander une réduction. C’est toi qui l’envoies : l’appli ne contacte personne pour toi.', c115_bill_empty: 'Quand tu auras des paiements fixes ou des abonnements détectés, tu pourras rédiger ton message de réduction ici.', c115_bill_btn: 'Rédiger le message', c115_bill_working: 'Rédaction de ton message…', c115_bill_none: 'L’IA n’a pas apporté le message cette fois. Réessaie dans un moment.', c115_bill_text_title: 'Ton message, prêt à envoyer :', c115_copy: 'Copier le texte', c115_cat_internet: 'Internet', c115_cat_phone: 'Téléphone', c115_cat_insurance: 'Assurance', c115_cat_other: 'Autre service', c115_monthly: '{amount}/mois',
@@ -6786,7 +6791,7 @@ de: {
   cloud_err_login: 'Anmeldung nicht möglich. Prüfe deine E-Mail und dein Passwort.',
   cloud_err_exists: 'Für diese E-Mail gibt es bereits ein Konto. Nutze „Anmelden“.',
   cloud_err_confirm: 'Konto erstellt. Prüfe deine E-Mail, um dein Konto zu bestätigen, und melde dich dann an.',
-  cloud_err_generic: 'Mit der Cloud ist etwas fehlgeschlagen. Prüfe deine Internetverbindung und versuche es erneut.', back: '← Zurück', cloud_name: 'Dein Name', cloud_err_signup: 'Das Konto konnte nicht erstellt werden. Prüfe die E-Mail und ob das Passwort mindestens 6 Zeichen hat, und versuche es erneut.', chat105_edited_line: 'Im Formular geöffnet: Prüfe es und speichere es dort.', c105_fab_label: '✨ Hinzufügen / Fragen', c105_add_expense_btn: '+ Ausgabe hinzufügen', c105_new_btn: '+ Neu', c105_subs_btn: '🔁 Abos', c105_bud_income_hint: 'Ohne verbundene Bank schreibst du es selbst: Es ist dein Monatsverdienst.', c105_bud_detect_btn: 'Von meiner Bank erkennen', c105_zero_explain: 'Nullbasis-Modus: Du gibst jedem Euro deines Einkommens eine Aufgabe, bis nichts mehr ohne Zuordnung ist.', c105_env_explain: 'Umschlag mit Übertrag: Was du diesen Monat nicht ausgibst, erhöht das Limit im nächsten Monat.', c105_efund_note: 'Jede Ersparnis, die du einträgst, zählt für deinen Fonds.', c105_next_explain: 'Es sind 3 Schritte zum Start: dein Budget, deine erste Ausgabe und dein Konto.', c105_pro_line: '4,99 $ im Monat · 14 Tage gratis · Bankabgleich inklusive', c105_cloud_two_lines: '„Meine Cloud-Daten löschen“ löscht nur die in der Cloud gespeicherte Kopie: Dein Konto bleibt und die Daten auf diesem Telefon bleiben unberührt. „Mein Konto löschen“ löscht ALLES — Konto und Daten — für immer.', c105_cash_to_ph: 'Konto wählen', c105_plaid_title: 'Verbinde deine Bank', c105_plaid_text: 'Deine Bank zu verbinden ist optional und sicher (Plaid). Du wirst nach deiner Bank und deinen Bank-Zugangsdaten gefragt; wir speichern dein Passwort nicht. Oder erstelle ein manuelles Konto.', c105_plaid_continue: 'Weiter mit Plaid', c105_plaid_manual: 'Manuelles Konto erstellen', c105_plaid_opening: 'Plaid wird geöffnet…', c105_afford_ask_amount: 'Wie hoch ist der Kauf? Schreib mir den Betrag und ich sage dir, ob du es dir leisten kannst.', c105_delete_title: 'Mein Konto löschen', c105_delete_text: 'Dein Konto, deine Bewegungen, Budgets und Ziele werden gelöscht. Das lässt sich nicht rückgängig machen.', c105_delete_btn: 'Ja, mein Konto löschen',
+  cloud_err_generic: 'Mit der Cloud ist etwas fehlgeschlagen. Prüfe deine Internetverbindung und versuche es erneut.', back: '← Zurück', cloud_name: 'Dein Name', cloud_err_signup: 'Das Konto konnte nicht erstellt werden. Prüfe die E-Mail und ob das Passwort mindestens 6 Zeichen hat, und versuche es erneut.', chat105_edited_line: 'Im Formular geöffnet: Prüfe es und speichere es dort.', c105_fab_label: '✨ Hinzufügen / Fragen', c105_add_expense_btn: '+ Ausgabe hinzufügen', c105_new_btn: '+ Neu', c105_subs_btn: '🔁 Abos', c105_bud_income_hint: 'Ohne verbundene Bank schreibst du es selbst: Es ist dein Monatsverdienst.', c105_bud_detect_btn: 'Von meiner Bank erkennen', c105_zero_explain: 'Nullbasis-Modus: Du gibst jedem Euro deines Einkommens eine Aufgabe, bis nichts mehr ohne Zuordnung ist.', c105_env_explain: 'Umschlag mit Übertrag: Was du diesen Monat nicht ausgibst, erhöht das Limit im nächsten Monat.', c105_efund_note: 'Jede Ersparnis, die du einträgst, zählt für deinen Fonds.', c105_next_explain: 'Es sind 3 Schritte zum Start: dein Budget, deine erste Ausgabe und dein Konto.', c105_pro_line: '$39.99 pro Jahr (spare 33 %) oder $4.99 pro Monat · 14 Tage gratis · Banksynchronisierung in beiden inklusive', c105_cloud_two_lines: '„Meine Cloud-Daten löschen“ löscht nur die in der Cloud gespeicherte Kopie: Dein Konto bleibt und die Daten auf diesem Telefon bleiben unberührt. „Mein Konto löschen“ löscht ALLES — Konto und Daten — für immer.', c105_cash_to_ph: 'Konto wählen', c105_plaid_title: 'Verbinde deine Bank', c105_plaid_text: 'Deine Bank zu verbinden ist optional und sicher (Plaid). Du wirst nach deiner Bank und deinen Bank-Zugangsdaten gefragt; wir speichern dein Passwort nicht. Oder erstelle ein manuelles Konto.', c105_plaid_continue: 'Weiter mit Plaid', c105_plaid_manual: 'Manuelles Konto erstellen', c105_plaid_opening: 'Plaid wird geöffnet…', c105_afford_ask_amount: 'Wie hoch ist der Kauf? Schreib mir den Betrag und ich sage dir, ob du es dir leisten kannst.', c105_delete_title: 'Mein Konto löschen', c105_delete_text: 'Dein Konto, deine Bewegungen, Budgets und Ziele werden gelöscht. Das lässt sich nicht rückgängig machen.', c105_delete_btn: 'Ja, mein Konto löschen',
   cloud_conflict: 'Die Cloud und dieses Telefon enthalten unterschiedliche Daten. Die Cloud-Daten herunterladen und die Daten auf diesem Telefon ersetzen? (Abbrechen = Daten dieses Telefons hochladen)',
   cloud_wipe_confirm: 'ALLE deine Daten in der Cloud löschen? Was auf diesem Telefon ist, bleibt, wie es ist.',
   cloud_delete: 'Mein Konto löschen',
@@ -7180,7 +7185,7 @@ de: {
   pro_status_waitlist: 'Du bist auf der Warteliste von PETO Pro.',
   pro_btn_see: 'PETO Pro ansehen',
   pro_wall_title: 'Das ist eine PETO-Pro-Funktion ⭐',
-  pro_price_line: 'Nur 4,99 $ pro Monat',
+  pro_price_line: 'Nur $39.99 pro Jahr (spare 33 %) oder $4.99 pro Monat',
   pro_benefit_cloud: '☁️ Unbegrenzte Cloud für deine Daten',
   pro_benefit_report: '📊 Erweiterter Bericht: Monate vergleichen und CSV exportieren',
   pro_benefit_shared: '🏠 Gemeinsames Budget mit deinem Haushalt',
@@ -7202,6 +7207,7 @@ de: {
   pro_buy_pending: 'Deine Zahlung wartet auf Genehmigung. PETO Pro wird aktiviert, sobald der Store sie bestätigt.',
   pro_restore_none: 'Wir konnten kein aktives Abo zum Wiederherstellen finden.',
   pro_per_month: 'pro Monat',
+  pro_plan_mensual: 'Monatlich', pro_plan_anual: 'Jährlich', pro_per_year: 'pro Jahr', pro_save33: 'Spare 33 %', pro_plan_bank: 'Banksynchronisierung inklusive', pro_renew_line_anual: 'Danach wird der angezeigte Preis berechnet und das Abo verlängert sich jedes Jahr, bis du kündigst. Du kannst jederzeit in den Einstellungen deines Store-Kontos kündigen.', c114_sub_title_anual: 'PETO Pro jährlich', c114_sub_period_anual: 'Jährliches Abo', c123_tl_charge_anual: 'Tag 14: erste Abbuchung von $39.99 pro Jahr · Jederzeit kündbar',
   c114_sub_title: 'PETO Pro monatlich', c114_sub_period: 'Monatsabo', c114_eula_link: 'Nutzungsbedingungen (EULA)', c114_privacy_link: 'Datenschutzrichtlinie',
   c115_debt_title: '🏁 Dein Schulden-Ausstiegsplan mit KI', c115_debt_note: 'Mit dem, was du schon jeden Monat zahlst, simuliert die App beide Wege und die KI erklärt dir, welcher zu dir passt und warum – mit deinen Zahlen.', c115_debt_empty: 'Trage zuerst eine offene Schuld ein: Der Plan entsteht aus deinen echten Schulden und dem, was du monatlich zahlst.', c115_paying_line: 'Bei insgesamt {pay} pro Monat:', c115_route_avalanche: 'Lawine · höchste Zinsen zuerst', c115_route_snowball: 'Schneeball · kleinster Saldo zuerst', c115_free_when: 'Schuldenfrei: {when} · {months}', c115_interest_total: 'Zinsen gesamt: {amount}', c115_recommended: '★ Die empfohlene', c115_saves_line: 'Du sparst {amount} Zinsen gegenüber dem anderen Weg.', c115_tie_line: 'Beide Wege kosten fast gleich viel Zinsen: Hier zählt die Motivation.', c115_route_blocked: 'Mit dieser Gesamtzahlung lässt dieser Weg den Saldo nicht sinken.', c115_ai_btn: '✨ Von der KI erklären lassen', c115_ai_working: 'Die KI vergleicht deine Wege…', c115_ai_none: 'Die KI hat diesmal keine Erklärung gebracht. Der Vergleich oben bleibt dein Plan.',
   c115_bill_title: '🤝 Rechnungs-Verhandler mit KI', c115_bill_note: 'Wähle eine deiner festen Kosten oder Abos und die KI schreibt dir eine Nachricht, fertig zum Kopieren und Senden, um einen Rabatt zu bitten. Du sendest sie: Die App kontaktiert niemanden für dich.', c115_bill_empty: 'Sobald du feste Zahlungen oder erkannte Abos hast, kannst du hier deine Rabatt-Nachricht schreiben lassen.', c115_bill_btn: 'Nachricht schreiben', c115_bill_working: 'Deine Nachricht wird geschrieben…', c115_bill_none: 'Die KI hat diesmal keine Nachricht gebracht. Versuche es gleich noch einmal.', c115_bill_text_title: 'Deine Nachricht, bereit zum Senden:', c115_copy: 'Text kopieren', c115_cat_internet: 'Internet', c115_cat_phone: 'Telefon', c115_cat_insurance: 'Versicherung', c115_cat_other: 'Anderer Dienst', c115_monthly: '{amount}/Monat',
@@ -7852,7 +7858,7 @@ zh: {
   cloud_err_login: '无法登录。请检查你的邮箱和密码。',
   cloud_err_exists: '该邮箱已有账户。请使用「登录」。',
   cloud_err_confirm: '账户已创建。请查收邮件确认你的账户，然后登录。',
-  cloud_err_generic: '云端出错了。请检查网络后重试。', back: '← 返回', cloud_name: '你的名字', cloud_err_signup: '无法创建账户。请检查邮箱，并确认密码至少有 6 个字符，然后重试。', chat105_edited_line: '已在表单中打开：请检查后在那里保存。', c105_fab_label: '✨ 添加 / 提问', c105_add_expense_btn: '+ 添加支出', c105_new_btn: '+ 新建', c105_subs_btn: '🔁 订阅', c105_bud_income_hint: '没有连接银行时，请自己填写：这是你每月的收入。', c105_bud_detect_btn: '从我的银行检测', c105_zero_explain: '零基模式：让你收入的每一块钱都有去处，直到没有未分配的钱。', c105_env_explain: '信封结转：本月没花完的钱会加到下个月的上限里。', c105_efund_note: '你记录的任何储蓄都会计入你的基金。', c105_next_explain: '开始只需 3 步：你的预算、你的第一笔支出和你的账户。', c105_pro_line: '每月 $4.99 · 免费 14 天 · 包含银行同步', c105_cloud_two_lines: '“清除我的云端数据”只删除保存在云端的副本：你的账户仍然存在，本手机的数据不会动。“删除我的账户”会永久删除一切——账户和数据。', c105_cash_to_ph: '选择账户', c105_plaid_title: '连接你的银行', c105_plaid_text: '连接银行是可选的，而且安全（Plaid）。它会要求你选择银行并输入银行凭据；我们不会保存你的密码。或者创建一个手动账户。', c105_plaid_continue: '继续使用 Plaid', c105_plaid_manual: '创建手动账户', c105_plaid_opening: '正在打开 Plaid…', c105_afford_ask_amount: '这笔购买多少钱？告诉我金额，我来告诉你是否负担得起。', c105_delete_title: '删除我的账户', c105_delete_text: '你的账户、流水、预算和目标将被删除。此操作无法撤销。', c105_delete_btn: '是的，删除我的账户',
+  cloud_err_generic: '云端出错了。请检查网络后重试。', back: '← 返回', cloud_name: '你的名字', cloud_err_signup: '无法创建账户。请检查邮箱，并确认密码至少有 6 个字符，然后重试。', chat105_edited_line: '已在表单中打开：请检查后在那里保存。', c105_fab_label: '✨ 添加 / 提问', c105_add_expense_btn: '+ 添加支出', c105_new_btn: '+ 新建', c105_subs_btn: '🔁 订阅', c105_bud_income_hint: '没有连接银行时，请自己填写：这是你每月的收入。', c105_bud_detect_btn: '从我的银行检测', c105_zero_explain: '零基模式：让你收入的每一块钱都有去处，直到没有未分配的钱。', c105_env_explain: '信封结转：本月没花完的钱会加到下个月的上限里。', c105_efund_note: '你记录的任何储蓄都会计入你的基金。', c105_next_explain: '开始只需 3 步：你的预算、你的第一笔支出和你的账户。', c105_pro_line: '$39.99/年（省 33%）或 $4.99/月 · 14 天免费 · 两者均包含银行同步', c105_cloud_two_lines: '“清除我的云端数据”只删除保存在云端的副本：你的账户仍然存在，本手机的数据不会动。“删除我的账户”会永久删除一切——账户和数据。', c105_cash_to_ph: '选择账户', c105_plaid_title: '连接你的银行', c105_plaid_text: '连接银行是可选的，而且安全（Plaid）。它会要求你选择银行并输入银行凭据；我们不会保存你的密码。或者创建一个手动账户。', c105_plaid_continue: '继续使用 Plaid', c105_plaid_manual: '创建手动账户', c105_plaid_opening: '正在打开 Plaid…', c105_afford_ask_amount: '这笔购买多少钱？告诉我金额，我来告诉你是否负担得起。', c105_delete_title: '删除我的账户', c105_delete_text: '你的账户、流水、预算和目标将被删除。此操作无法撤销。', c105_delete_btn: '是的，删除我的账户',
   cloud_conflict: '云端和这部手机的数据不同。下载云端数据并替换这部手机的数据吗？（取消 = 上传这部手机的数据）',
   cloud_wipe_confirm: '删除你在云端的全部数据？这部手机上的数据保持不变。',
   cloud_delete: '删除我的账户',
@@ -8246,7 +8252,7 @@ zh: {
   pro_status_waitlist: '你在 PETO Pro 等候名单上。',
   pro_btn_see: '查看 PETO Pro',
   pro_wall_title: '这是 PETO Pro 功能 ⭐',
-  pro_price_line: '每月仅 $4.99',
+  pro_price_line: '每年仅 $39.99（省 33%），或每月 $4.99',
   pro_benefit_cloud: '☁️ 为你的数据提供无限云存储',
   pro_benefit_report: '📊 高级报告：比较月份并导出 CSV',
   pro_benefit_shared: '🏠 与你的家庭共享预算',
@@ -8268,6 +8274,7 @@ zh: {
   pro_buy_pending: '你的付款正在等待批准。商店确认后，PETO Pro 将自动启用。',
   pro_restore_none: '未找到可恢复的有效订阅。',
   pro_per_month: '每月',
+  pro_plan_mensual: '按月', pro_plan_anual: '按年', pro_per_year: '每年', pro_save33: '省 33%', pro_plan_bank: '包含银行同步', pro_renew_line_anual: '之后将按所示价格收费，订阅每年自动续订，直到你取消。你可以随时在商店账户设置中取消。', c114_sub_title_anual: 'PETO Pro 年付', c114_sub_period_anual: '年度订阅', c123_tl_charge_anual: '第 14 天：首次收费 $39.99/年 · 随时取消',
   c114_sub_title: 'PETO Pro 月度版', c114_sub_period: '每月订阅', c114_eula_link: '使用条款 (EULA)', c114_privacy_link: '隐私政策',
   c115_debt_title: '🏁 AI 债务脱困计划', c115_debt_note: '根据你每月已经在还的金额，应用会模拟两条路线，AI 会用你的数字向你解释哪条更适合你、为什么。', c115_debt_empty: '先记下一笔待还债务：计划会根据你的真实债务和每月还款额来制定。', c115_paying_line: '每月总共还款 {pay}：', c115_route_avalanche: '雪崩法 · 先还利息最高的', c115_route_snowball: '滚雪球法 · 先还余额最小的', c115_free_when: '还清债务：{when} · {months}', c115_interest_total: '总利息：{amount}', c115_recommended: '★ 推荐路线', c115_saves_line: '与另一条路线相比，你能省下 {amount} 利息。', c115_tie_line: '两条路线的利息差不多：这时动力更重要。', c115_route_blocked: '以这个总还款额，这条路线无法让余额下降。', c115_ai_btn: '✨ 让 AI 解释一下', c115_ai_working: 'AI 正在比较你的两条路线…', c115_ai_none: 'AI 这次没有给出解释。上面的比较仍然是你的计划。',
   c115_bill_title: '🤝 AI 账单谈判助手', c115_bill_note: '从你的固定支出或订阅中选一项，AI 会为你写好一条可直接复制发送的消息，向对方申请降价。由你来发送：应用不会替你联系任何人。', c115_bill_empty: '当你有了固定付款或检测到的订阅，就可以在这里起草你的降价消息。', c115_bill_btn: '起草消息', c115_bill_working: '正在起草你的消息…', c115_bill_none: 'AI 这次没有写出消息。请稍后再试。', c115_bill_text_title: '你的消息，已可发送：', c115_copy: '复制文本', c115_cat_internet: '互联网', c115_cat_phone: '电话', c115_cat_insurance: '保险', c115_cat_other: '其他服务', c115_monthly: '{amount}/月',
@@ -8918,7 +8925,7 @@ ja: {
   cloud_err_login: 'ログインできませんでした。メールアドレスとパスワードを確認してください。',
   cloud_err_exists: 'そのメールアドレスには既にアカウントがあります。「ログイン」を使ってください。',
   cloud_err_confirm: 'アカウントが作成されました。メールを確認してアカウントを確定し、ログインしてください。',
-  cloud_err_generic: 'クラウドで問題が発生しました。インターネット接続を確認して、もう一度お試しください。', back: '← 戻る', cloud_name: 'あなたの名前', cloud_err_signup: 'アカウントを作成できませんでした。メールアドレスと、パスワードが6文字以上かを確認して、もう一度お試しください。', chat105_edited_line: 'フォームで開きました：確認して、そこから保存してください。', c105_fab_label: '✨ 追加 / 質問', c105_add_expense_btn: '+ 支出を追加', c105_new_btn: '+ 新規', c105_subs_btn: '🔁 サブスク', c105_bud_income_hint: '銀行が未接続の場合は自分で入力してください：あなたの月収です。', c105_bud_detect_btn: '銀行から検出', c105_zero_explain: 'ゼロベースモード：収入のすべてのお金に役割を与え、未割り当てをゼロにします。', c105_env_explain: '繰り越し封筒：今月使わなかった分が来月の上限に加算されます。', c105_efund_note: '記録した貯金はすべてこの基金に加算されます。', c105_next_explain: '開始は3ステップ：予算、最初の支出、アカウントです。', c105_pro_line: '月額 $4.99 · 14日間無料 · 銀行同期込み', c105_cloud_two_lines: '「クラウドデータを消去」はクラウドに保存されたコピーだけを削除します：アカウントは残り、このスマホのデータには触れません。「アカウントを削除」はアカウントとデータをすべて永久に削除します。', c105_cash_to_ph: 'アカウントを選択', c105_plaid_title: '銀行を接続', c105_plaid_text: '銀行の接続は任意で安全です（Plaid）。銀行と銀行の認証情報を求められますが、パスワードは保存しません。または手動アカウントを作成してください。', c105_plaid_continue: 'Plaidで続行', c105_plaid_manual: '手動アカウントを作成', c105_plaid_opening: 'Plaidを開いています…', c105_afford_ask_amount: '購入額はいくらですか？金額を教えてください。買えるかどうかお答えします。', c105_delete_title: 'アカウントを削除', c105_delete_text: 'アカウント、履歴、予算、目標が削除されます。元に戻すことはできません。', c105_delete_btn: 'はい、アカウントを削除します',
+  cloud_err_generic: 'クラウドで問題が発生しました。インターネット接続を確認して、もう一度お試しください。', back: '← 戻る', cloud_name: 'あなたの名前', cloud_err_signup: 'アカウントを作成できませんでした。メールアドレスと、パスワードが6文字以上かを確認して、もう一度お試しください。', chat105_edited_line: 'フォームで開きました：確認して、そこから保存してください。', c105_fab_label: '✨ 追加 / 質問', c105_add_expense_btn: '+ 支出を追加', c105_new_btn: '+ 新規', c105_subs_btn: '🔁 サブスク', c105_bud_income_hint: '銀行が未接続の場合は自分で入力してください：あなたの月収です。', c105_bud_detect_btn: '銀行から検出', c105_zero_explain: 'ゼロベースモード：収入のすべてのお金に役割を与え、未割り当てをゼロにします。', c105_env_explain: '繰り越し封筒：今月使わなかった分が来月の上限に加算されます。', c105_efund_note: '記録した貯金はすべてこの基金に加算されます。', c105_next_explain: '開始は3ステップ：予算、最初の支出、アカウントです。', c105_pro_line: '年額 $39.99（33%お得）または月額 $4.99 · 14日間無料 · どちらも銀行同期を含む', c105_cloud_two_lines: '「クラウドデータを消去」はクラウドに保存されたコピーだけを削除します：アカウントは残り、このスマホのデータには触れません。「アカウントを削除」はアカウントとデータをすべて永久に削除します。', c105_cash_to_ph: 'アカウントを選択', c105_plaid_title: '銀行を接続', c105_plaid_text: '銀行の接続は任意で安全です（Plaid）。銀行と銀行の認証情報を求められますが、パスワードは保存しません。または手動アカウントを作成してください。', c105_plaid_continue: 'Plaidで続行', c105_plaid_manual: '手動アカウントを作成', c105_plaid_opening: 'Plaidを開いています…', c105_afford_ask_amount: '購入額はいくらですか？金額を教えてください。買えるかどうかお答えします。', c105_delete_title: 'アカウントを削除', c105_delete_text: 'アカウント、履歴、予算、目標が削除されます。元に戻すことはできません。', c105_delete_btn: 'はい、アカウントを削除します',
   cloud_conflict: 'クラウドとこのスマートフォンでデータが異なります。クラウドのデータをダウンロードして、このスマートフォンのデータと置き換えますか？（キャンセル＝このスマートフォンのデータをアップロード）',
   cloud_wipe_confirm: 'クラウド上のあなたのデータをすべて削除しますか？このスマートフォン上のデータはそのままです。',
   cloud_delete: '私のアカウントを削除',
@@ -9312,7 +9319,7 @@ ja: {
   pro_status_waitlist: 'PETO Proの待機リストに登録されています。',
   pro_btn_see: 'PETO Proを見る',
   pro_wall_title: 'これはPETO Proの機能です ⭐',
-  pro_price_line: '月額わずか4.99ドル',
+  pro_price_line: '年額 $39.99（33%お得）または月額 $4.99',
   pro_benefit_cloud: '☁️ データの無制限クラウド',
   pro_benefit_report: '📊 高度なレポート：月を比較しCSVで書き出し',
   pro_benefit_shared: '🏠 世帯との共有予算',
@@ -9334,6 +9341,7 @@ ja: {
   pro_buy_pending: '支払いは承認待ちです。ストアが確認するとPETO Proが有効になります。',
   pro_restore_none: '復元できる有効な購読が見つかりませんでした。',
   pro_per_month: '月額',
+  pro_plan_mensual: '月額プラン', pro_plan_anual: '年額プラン', pro_per_year: '年額', pro_save33: '33%お得', pro_plan_bank: '銀行同期を含む', pro_renew_line_anual: 'その後は表示価格が請求され、解約するまで毎年自動更新されます。ストアのアカウント設定からいつでも解約できます。', c114_sub_title_anual: 'PETO Pro 年額', c114_sub_period_anual: '年額サブスクリプション', c123_tl_charge_anual: '14日目：初回請求 $39.99/年 · いつでも解約可能',
   c114_sub_title: 'PETO Pro 月額プラン', c114_sub_period: '月額サブスクリプション', c114_eula_link: '利用規約 (EULA)', c114_privacy_link: 'プライバシーポリシー',
   c115_debt_title: '🏁 AI借金完済プラン', c115_debt_note: '毎月すでに支払っている金額で、アプリが2つのルートをシミュレーションし、AIがあなたの数字を使って、どちらが合っているか、その理由を説明します。', c115_debt_empty: 'まず未払いの借金を1つ記録してください：プランはあなたの実際の借金と毎月の支払額から作られます。', c115_paying_line: '毎月合計 {pay} を支払う場合：', c115_route_avalanche: 'アバランチ · 金利の高い順', c115_route_snowball: 'スノーボール · 残高の小さい順', c115_free_when: '完済時期：{when} · {months}', c115_interest_total: '利息の合計：{amount}', c115_recommended: '★ おすすめ', c115_saves_line: 'もう一方のルートより利息が {amount} 節約できます。', c115_tie_line: '2つのルートの利息はほぼ同じ：ここではモチベーションが大事です。', c115_route_blocked: 'その合計支払額では、このルートでは残高が減りません。', c115_ai_btn: '✨ AIに説明してもらう', c115_ai_working: 'AIがあなたのルートを比較しています…', c115_ai_none: '今回はAIの説明が届きませんでした。上の比較があなたのプランです。',
   c115_bill_title: '🤝 AI請求交渉アシスタント', c115_bill_note: '固定費やサブスクの中から1つ選ぶと、AIが値下げをお願いするメッセージを、コピーしてそのまま送れる形で書きます。送信するのはあなたです：アプリが代わりに連絡することはありません。', c115_bill_empty: '固定支払いや検出されたサブスクがあれば、ここで値下げメッセージを作成できます。', c115_bill_btn: 'メッセージを作成', c115_bill_working: 'メッセージを作成しています…', c115_bill_none: '今回はAIのメッセージが届きませんでした。少ししてからもう一度お試しください。', c115_bill_text_title: 'あなたのメッセージ、送信準備完了：', c115_copy: 'テキストをコピー', c115_cat_internet: 'インターネット', c115_cat_phone: '電話', c115_cat_insurance: '保険', c115_cat_other: 'その他のサービス', c115_monthly: '{amount}/月',
@@ -9984,7 +9992,7 @@ ko: {
   cloud_err_login: '로그인할 수 없습니다. 이메일과 비밀번호를 확인하세요.',
   cloud_err_exists: '그 이메일에는 이미 계정이 있습니다. \'로그인\'을 사용하세요.',
   cloud_err_confirm: '계정이 만들어졌습니다. 이메일에서 계정을 확인한 뒤 로그인하세요.',
-  cloud_err_generic: '클라우드에 문제가 생겼습니다. 인터넷을 확인하고 다시 시도하세요.', back: '← 뒤로', cloud_name: '이름', cloud_err_signup: '계정을 만들 수 없습니다. 이메일과 비밀번호가 6자 이상인지 확인한 뒤 다시 시도하세요.', chat105_edited_line: '양식에서 열었습니다: 확인하고 거기서 저장하세요.', c105_fab_label: '✨ 추가 / 질문', c105_add_expense_btn: '+ 지출 추가', c105_new_btn: '+ 새로', c105_subs_btn: '🔁 구독', c105_bud_income_hint: '은행이 연결되지 않았다면 직접 입력하세요: 한 달 수입입니다.', c105_bud_detect_btn: '내 은행에서 감지', c105_zero_explain: '제로 베이스 모드: 수입의 모든 돈에 역할을 부여해 미배정 금액이 없게 합니다.', c105_env_explain: '이월 봉투: 이번 달에 쓰지 않은 금액이 다음 달 한도에 더해집니다.', c105_efund_note: '기록하는 모든 저축이 이 기금에 더해집니다.', c105_next_explain: '시작은 3단계입니다: 예산, 첫 지출, 계정.', c105_pro_line: '월 $4.99 · 14일 무료 · 은행 동기화 포함', c105_cloud_two_lines: '“클라우드 데이터 지우기”는 클라우드에 저장된 복사본만 삭제합니다: 계정은 유지되고 이 휴대폰의 데이터는 건드리지 않습니다. “계정 삭제”는 계정과 데이터를 모두 영원히 삭제합니다.', c105_cash_to_ph: '계정 선택', c105_plaid_title: '은행 연결', c105_plaid_text: '은행 연결은 선택 사항이며 안전합니다(Plaid). 은행과 은행 자격 증명을 요청하지만 비밀번호는 저장하지 않습니다. 또는 수동 계정을 만드세요.', c105_plaid_continue: 'Plaid로 계속', c105_plaid_manual: '수동 계정 만들기', c105_plaid_opening: 'Plaid 여는 중…', c105_afford_ask_amount: '구매 금액이 얼마인가요? 금액을 알려주시면 감당할 수 있는지 알려드립니다.', c105_delete_title: '계정 삭제', c105_delete_text: '계정, 내역, 예산, 목표가 삭제됩니다. 되돌릴 수 없습니다.', c105_delete_btn: '네, 계정을 삭제합니다',
+  cloud_err_generic: '클라우드에 문제가 생겼습니다. 인터넷을 확인하고 다시 시도하세요.', back: '← 뒤로', cloud_name: '이름', cloud_err_signup: '계정을 만들 수 없습니다. 이메일과 비밀번호가 6자 이상인지 확인한 뒤 다시 시도하세요.', chat105_edited_line: '양식에서 열었습니다: 확인하고 거기서 저장하세요.', c105_fab_label: '✨ 추가 / 질문', c105_add_expense_btn: '+ 지출 추가', c105_new_btn: '+ 새로', c105_subs_btn: '🔁 구독', c105_bud_income_hint: '은행이 연결되지 않았다면 직접 입력하세요: 한 달 수입입니다.', c105_bud_detect_btn: '내 은행에서 감지', c105_zero_explain: '제로 베이스 모드: 수입의 모든 돈에 역할을 부여해 미배정 금액이 없게 합니다.', c105_env_explain: '이월 봉투: 이번 달에 쓰지 않은 금액이 다음 달 한도에 더해집니다.', c105_efund_note: '기록하는 모든 저축이 이 기금에 더해집니다.', c105_next_explain: '시작은 3단계입니다: 예산, 첫 지출, 계정.', c105_pro_line: '연 $39.99(33% 절약) 또는 월 $4.99 · 14일 무료 · 둘 다 은행 동기화 포함', c105_cloud_two_lines: '“클라우드 데이터 지우기”는 클라우드에 저장된 복사본만 삭제합니다: 계정은 유지되고 이 휴대폰의 데이터는 건드리지 않습니다. “계정 삭제”는 계정과 데이터를 모두 영원히 삭제합니다.', c105_cash_to_ph: '계정 선택', c105_plaid_title: '은행 연결', c105_plaid_text: '은행 연결은 선택 사항이며 안전합니다(Plaid). 은행과 은행 자격 증명을 요청하지만 비밀번호는 저장하지 않습니다. 또는 수동 계정을 만드세요.', c105_plaid_continue: 'Plaid로 계속', c105_plaid_manual: '수동 계정 만들기', c105_plaid_opening: 'Plaid 여는 중…', c105_afford_ask_amount: '구매 금액이 얼마인가요? 금액을 알려주시면 감당할 수 있는지 알려드립니다.', c105_delete_title: '계정 삭제', c105_delete_text: '계정, 내역, 예산, 목표가 삭제됩니다. 되돌릴 수 없습니다.', c105_delete_btn: '네, 계정을 삭제합니다',
   cloud_conflict: '클라우드와 이 휴대전화의 데이터가 다릅니다. 클라우드 데이터를 내려받아 이 휴대전화의 데이터를 바꿀까요?(취소 = 이 휴대전화의 데이터 올리기)',
   cloud_wipe_confirm: '클라우드에 있는 모든 데이터를 삭제할까요? 이 휴대전화에 있는 것은 그대로 둡니다.',
   cloud_delete: '내 계정 삭제',
@@ -10378,7 +10386,7 @@ ko: {
   pro_status_waitlist: 'PETO Pro 대기자 명단에 있습니다.',
   pro_btn_see: 'PETO Pro 보기',
   pro_wall_title: '이것은 PETO Pro 기능입니다 ⭐',
-  pro_price_line: '월 $4.99에 불과',
+  pro_price_line: '연 $39.99(33% 절약) 또는 월 $4.99',
   pro_benefit_cloud: '☁️ 데이터를 위한 무제한 클라우드',
   pro_benefit_report: '📊 고급 보고서: 월 비교와 CSV 내보내기',
   pro_benefit_shared: '🏠 가구와의 공유 예산',
@@ -10400,6 +10408,7 @@ ko: {
   pro_buy_pending: '결제가 승인 대기 중입니다. 스토어가 확인하면 PETO Pro가 켜집니다.',
   pro_restore_none: '복원할 활성 구독을 찾을 수 없습니다.',
   pro_per_month: '월',
+  pro_plan_mensual: '월간', pro_plan_anual: '연간', pro_per_year: '연', pro_save33: '33% 절약', pro_plan_bank: '은행 동기화 포함', pro_renew_line_anual: '이후에는 표시된 가격이 청구되고 취소할 때까지 매년 자동 갱신됩니다. 스토어 계정 설정에서 언제든지 취소할 수 있습니다.', c114_sub_title_anual: 'PETO Pro 연간', c114_sub_period_anual: '연간 구독', c123_tl_charge_anual: '14일째: 첫 결제 연 $39.99 · 언제든 취소 가능',
   c114_sub_title: 'PETO Pro 월간', c114_sub_period: '월간 구독', c114_eula_link: '이용 약관 (EULA)', c114_privacy_link: '개인정보 처리방침',
   c115_debt_title: '🏁 AI 빚 탈출 플랜', c115_debt_note: '매달 이미 갚고 있는 금액으로 앱이 두 가지 경로를 시뮬레이션하고, AI가 당신의 숫자로 어떤 경로가 맞는지, 왜 그런지 설명합니다.', c115_debt_empty: '먼저 미결제 빚을 하나 기록하세요: 플랜은 당신의 실제 빚과 매월 갚는 금액으로 만들어집니다.', c115_paying_line: '매달 총 {pay}를 갚을 때:', c115_route_avalanche: '눈사태 · 이자 높은 순', c115_route_snowball: '눈덩이 · 잔액 작은 순', c115_free_when: '빚 청산: {when} · {months}', c115_interest_total: '총 이자: {amount}', c115_recommended: '★ 추천 경로', c115_saves_line: '다른 경로보다 이자를 {amount} 절약합니다.', c115_tie_line: '두 경로의 이자가 거의 같습니다: 여기서는 동기가 중요합니다.', c115_route_blocked: '그 총 상환액으로는 이 경로에서 잔액이 줄지 않습니다.', c115_ai_btn: '✨ AI에게 설명 듣기', c115_ai_working: 'AI가 당신의 경로를 비교하고 있습니다…', c115_ai_none: '이번에는 AI 설명이 오지 않았습니다. 위의 비교가 여전히 당신의 플랜입니다.',
   c115_bill_title: '🤝 AI 요금 협상 도우미', c115_bill_note: '고정 지출이나 구독 중 하나를 고르면 AI가 할인을 요청하는 메시지를 복사해서 바로 보낼 수 있게 작성합니다. 보내는 것은 당신입니다: 앱이 대신 연락하지 않습니다.', c115_bill_empty: '고정 결제나 감지된 구독이 생기면 여기에서 할인 메시지를 작성할 수 있습니다.', c115_bill_btn: '메시지 작성', c115_bill_working: '메시지를 작성하고 있습니다…', c115_bill_none: '이번에는 AI 메시지가 오지 않았습니다. 잠시 후 다시 시도하세요.', c115_bill_text_title: '보낼 준비가 된 메시지:', c115_copy: '텍스트 복사', c115_cat_internet: '인터넷', c115_cat_phone: '전화', c115_cat_insurance: '보험', c115_cat_other: '기타 서비스', c115_monthly: '{amount}/월',
@@ -11050,7 +11059,7 @@ ru: {
   cloud_err_login: 'Не удалось войти. Проверьте почту и пароль.',
   cloud_err_exists: 'На эту почту уже есть аккаунт. Используйте «Войти».',
   cloud_err_confirm: 'Аккаунт создан. Проверьте почту, чтобы подтвердить аккаунт, а затем войдите.',
-  cloud_err_generic: 'Что-то пошло не так с облаком. Проверьте интернет и попробуйте снова.', back: '← Назад', cloud_name: 'Ваше имя', cloud_err_signup: 'Не удалось создать аккаунт. Проверьте почту и что пароль не короче 6 символов, и попробуйте снова.', chat105_edited_line: 'Открыто в форме: проверьте и сохраните оттуда.', c105_fab_label: '✨ Добавить / Спросить', c105_add_expense_btn: '+ Добавить расход', c105_new_btn: '+ Новый', c105_subs_btn: '🔁 Подписки', c105_bud_income_hint: 'Без подключённого банка впишите сами: это ваш доход за месяц.', c105_bud_detect_btn: 'Определить из моего банка', c105_zero_explain: 'Режим нулевой базы: вы даёте каждому рублю дохода задачу, пока не останется ничего без назначения.', c105_env_explain: 'Конверт с переносом: то, что вы не потратили в этом месяце, добавляется к лимиту следующего.', c105_efund_note: 'Любые сбережения, которые вы записываете, идут в ваш фонд.', c105_next_explain: 'Для начала нужно 3 шага: ваш бюджет, ваш первый расход и ваш счёт.', c105_pro_line: '$4.99 в месяц · 14 дней бесплатно · Синхронизация с банком включена', c105_cloud_two_lines: '«Стереть мои данные в облаке» удаляет только копию в облаке: ваш аккаунт остаётся, а данные на этом телефоне не трогаются. «Удалить мой аккаунт» стирает ВСЁ — аккаунт и данные — навсегда.', c105_cash_to_ph: 'Выберите счёт', c105_plaid_title: 'Подключить ваш банк', c105_plaid_text: 'Подключение банка необязательно и безопасно (Plaid). Вас попросят выбрать банк и ввести его данные; мы не храним ваш пароль. Или создайте счёт вручную.', c105_plaid_continue: 'Продолжить с Plaid', c105_plaid_manual: 'Создать счёт вручную', c105_plaid_opening: 'Открываю Plaid…', c105_afford_ask_amount: 'На какую сумму покупка? Напишите сумму, и я скажу, можете ли вы себе это позволить.', c105_delete_title: 'Удалить мой аккаунт', c105_delete_text: 'Ваш аккаунт, ваши движения, бюджеты и цели будут удалены. Это действие нельзя отменить.', c105_delete_btn: 'Да, удалить мой аккаунт',
+  cloud_err_generic: 'Что-то пошло не так с облаком. Проверьте интернет и попробуйте снова.', back: '← Назад', cloud_name: 'Ваше имя', cloud_err_signup: 'Не удалось создать аккаунт. Проверьте почту и что пароль не короче 6 символов, и попробуйте снова.', chat105_edited_line: 'Открыто в форме: проверьте и сохраните оттуда.', c105_fab_label: '✨ Добавить / Спросить', c105_add_expense_btn: '+ Добавить расход', c105_new_btn: '+ Новый', c105_subs_btn: '🔁 Подписки', c105_bud_income_hint: 'Без подключённого банка впишите сами: это ваш доход за месяц.', c105_bud_detect_btn: 'Определить из моего банка', c105_zero_explain: 'Режим нулевой базы: вы даёте каждому рублю дохода задачу, пока не останется ничего без назначения.', c105_env_explain: 'Конверт с переносом: то, что вы не потратили в этом месяце, добавляется к лимиту следующего.', c105_efund_note: 'Любые сбережения, которые вы записываете, идут в ваш фонд.', c105_next_explain: 'Для начала нужно 3 шага: ваш бюджет, ваш первый расход и ваш счёт.', c105_pro_line: '$39.99 в год (экономия 33%) или $4.99 в месяц · 14 дней бесплатно · Синхронизация с банком включена в обоих', c105_cloud_two_lines: '«Стереть мои данные в облаке» удаляет только копию в облаке: ваш аккаунт остаётся, а данные на этом телефоне не трогаются. «Удалить мой аккаунт» стирает ВСЁ — аккаунт и данные — навсегда.', c105_cash_to_ph: 'Выберите счёт', c105_plaid_title: 'Подключить ваш банк', c105_plaid_text: 'Подключение банка необязательно и безопасно (Plaid). Вас попросят выбрать банк и ввести его данные; мы не храним ваш пароль. Или создайте счёт вручную.', c105_plaid_continue: 'Продолжить с Plaid', c105_plaid_manual: 'Создать счёт вручную', c105_plaid_opening: 'Открываю Plaid…', c105_afford_ask_amount: 'На какую сумму покупка? Напишите сумму, и я скажу, можете ли вы себе это позволить.', c105_delete_title: 'Удалить мой аккаунт', c105_delete_text: 'Ваш аккаунт, ваши движения, бюджеты и цели будут удалены. Это действие нельзя отменить.', c105_delete_btn: 'Да, удалить мой аккаунт',
   cloud_conflict: 'В облаке и на этом телефоне разные данные. Загрузить данные из облака и заменить те, что на этом телефоне? (Отмена = загрузить данные этого телефона)',
   cloud_wipe_confirm: 'Удалить ВСЕ ваши данные из облака? То, что на этом телефоне, останется как есть.',
   cloud_delete: 'Удалить мой аккаунт',
@@ -11444,7 +11453,7 @@ ru: {
   pro_status_waitlist: 'Вы в списке ожидания PETO Pro.',
   pro_btn_see: 'Смотреть PETO Pro',
   pro_wall_title: 'Это функция PETO Pro ⭐',
-  pro_price_line: 'Всего $4,99 в месяц',
+  pro_price_line: 'Всего $39.99 в год (экономия 33%) или $4.99 в месяц',
   pro_benefit_cloud: '☁️ Безлимитное облако для ваших данных',
   pro_benefit_report: '📊 Расширенный отчёт: сравнение месяцев и экспорт в CSV',
   pro_benefit_shared: '🏠 Общий бюджет с вашим домохозяйством',
@@ -11466,6 +11475,7 @@ ru: {
   pro_buy_pending: 'Ваш платёж ожидает одобрения. PETO Pro включится, как только магазин его подтвердит.',
   pro_restore_none: 'Мы не нашли активную подписку для восстановления.',
   pro_per_month: 'в месяц',
+  pro_plan_mensual: 'Ежемесячный', pro_plan_anual: 'Ежегодный', pro_per_year: 'в год', pro_save33: 'Экономия 33%', pro_plan_bank: 'Синхронизация с банком включена', pro_renew_line_anual: 'Затем списывается указанная цена, и подписка продлевается каждый год, пока вы её не отмените. Отменить можно в любой момент в настройках вашего аккаунта магазина.', c114_sub_title_anual: 'PETO Pro ежегодный', c114_sub_period_anual: 'Ежегодная подписка', c123_tl_charge_anual: 'День 14: первое списание $39.99 в год · Отмена в любой момент',
   c114_sub_title: 'PETO Pro на месяц', c114_sub_period: 'Ежемесячная подписка', c114_eula_link: 'Условия использования (EULA)', c114_privacy_link: 'Политика конфиденциальности',
   c115_debt_title: '🏁 Твой план выхода из долгов с ИИ', c115_debt_note: 'На основе того, что ты уже платишь каждый месяц, приложение моделирует оба пути, а ИИ объясняет простыми словами, какой тебе подходит и почему, — с твоими цифрами.', c115_debt_empty: 'Сначала запиши один непогашенный долг: план строится на твоих реальных долгах и на том, сколько ты платишь в месяц.', c115_paying_line: 'При платеже {pay} в месяц в общей сложности:', c115_route_avalanche: 'Лавина · сначала самый высокий процент', c115_route_snowball: 'Снежный ком · сначала самый маленький остаток', c115_free_when: 'Без долгов: {when} · {months}', c115_interest_total: 'Всего процентов: {amount}', c115_recommended: '★ Рекомендуемый', c115_saves_line: 'Ты экономишь {amount} на процентах по сравнению с другим путём.', c115_tie_line: 'Оба пути стоят почти одинаково по процентам: здесь решает мотивация.', c115_route_blocked: 'При таком общем платеже этот путь не уменьшает остаток.', c115_ai_btn: '✨ Пусть ИИ объяснит', c115_ai_working: 'ИИ сравнивает твои пути…', c115_ai_none: 'В этот раз ИИ не принёс объяснение. Сравнение выше остаётся твоим планом.',
   c115_bill_title: '🤝 Переговорщик по счетам с ИИ', c115_bill_note: 'Выбери один из своих фиксированных платежей или подписок, и ИИ составит сообщение, готовое к копированию и отправке, с просьбой о скидке. Отправляешь ты: приложение ни с кем за тебя не связывается.', c115_bill_empty: 'Когда у тебя будут фиксированные платежи или найденные подписки, здесь можно будет составить сообщение о скидке.', c115_bill_btn: 'Составить сообщение', c115_bill_working: 'Составляю твоё сообщение…', c115_bill_none: 'В этот раз ИИ не принёс сообщение. Попробуй ещё раз через минуту.', c115_bill_text_title: 'Твоё сообщение, готово к отправке:', c115_copy: 'Копировать текст', c115_cat_internet: 'Интернет', c115_cat_phone: 'Телефон', c115_cat_insurance: 'Страховка', c115_cat_other: 'Другая услуга', c115_monthly: '{amount}/мес.',
@@ -12116,7 +12126,7 @@ hi: {
   cloud_err_login: 'साइन इन नहीं हो सका। अपना ईमेल और पासवर्ड जाँचें।',
   cloud_err_exists: 'उस ईमेल पर पहले से खाता है। «साइन इन» का उपयोग करें।',
   cloud_err_confirm: 'खाता बन गया। अपना खाता पुष्ट करने के लिए ईमेल देखें, फिर साइन इन करें।',
-  cloud_err_generic: 'क्लाउड में कुछ गड़बड़ हुई। अपना इंटरनेट जाँचकर फिर कोशिश करें।', back: '← वापस', cloud_name: 'आपका नाम', cloud_err_signup: 'खाता नहीं बन पाया। ईमेल जाँचें और सुनिश्चित करें कि पासवर्ड कम से कम 6 अक्षरों का हो, फिर फिर से कोशिश करें।', chat105_edited_line: 'फ़ॉर्म में खोल दिया: उसे जाँचकर वहीं से सहेजें।', c105_fab_label: '✨ जोड़ें / पूछें', c105_add_expense_btn: '+ खर्च जोड़ें', c105_new_btn: '+ नया', c105_subs_btn: '🔁 सदस्यताएँ', c105_bud_income_hint: 'बैंक जुड़ा न हो तो खुद लिखें: यह आपकी महीने की कमाई है।', c105_bud_detect_btn: 'मेरे बैंक से पता लगाएँ', c105_zero_explain: 'शून्य-आधार मोड: अपनी आय के हर रुपये को एक काम दें, जब तक कुछ भी बिना बँटे न रहे।', c105_env_explain: 'रोलओवर लिफ़ाफ़ा: इस महीने जो न खर्च हो, वह अगले महीने की सीमा में जुड़ जाता है।', c105_efund_note: 'आप जो भी बचत दर्ज करते हैं, वह आपके फ़ंड में जुड़ती है।', c105_next_explain: 'शुरू करने के 3 चरण हैं: आपका बजट, आपका पहला खर्च और आपका खाता।', c105_pro_line: '$4.99 प्रति माह · 14 दिन मुफ़्त · बैंक सिंक शामिल', c105_cloud_two_lines: '“मेरे क्लाउड डेटा को मिटाएँ” केवल क्लाउड में सहेजी प्रति मिटाता है: आपका खाता बना रहता है और इस फ़ोन का डेटा नहीं छूता। “मेरा खाता हटाएँ” सब कुछ — खाता और डेटा — हमेशा के लिए मिटा देता है।', c105_cash_to_ph: 'खाता चुनें', c105_plaid_title: 'अपना बैंक जोड़ें', c105_plaid_text: 'अपना बैंक जोड़ना वैकल्पिक और सुरक्षित है (Plaid)। यह आपका बैंक और बैंक क्रेडेंशियल माँगेगा; हम आपका पासवर्ड सहेजते नहीं। या मैन्युअल खाता बनाएँ।', c105_plaid_continue: 'Plaid के साथ जारी रखें', c105_plaid_manual: 'मैन्युअल खाता बनाएँ', c105_plaid_opening: 'Plaid खोला जा रहा है…', c105_afford_ask_amount: 'खरीद कितने की है? राशि लिखें, मैं बताऊँगा कि आप इसे वहन कर सकते हैं या नहीं।', c105_delete_title: 'मेरा खाता हटाएँ', c105_delete_text: 'आपका खाता, आपके लेन-देन, बजट और लक्ष्य मिट जाएँगे। यह वापस नहीं होगा।', c105_delete_btn: 'हाँ, मेरा खाता हटाएँ',
+  cloud_err_generic: 'क्लाउड में कुछ गड़बड़ हुई। अपना इंटरनेट जाँचकर फिर कोशिश करें।', back: '← वापस', cloud_name: 'आपका नाम', cloud_err_signup: 'खाता नहीं बन पाया। ईमेल जाँचें और सुनिश्चित करें कि पासवर्ड कम से कम 6 अक्षरों का हो, फिर फिर से कोशिश करें।', chat105_edited_line: 'फ़ॉर्म में खोल दिया: उसे जाँचकर वहीं से सहेजें।', c105_fab_label: '✨ जोड़ें / पूछें', c105_add_expense_btn: '+ खर्च जोड़ें', c105_new_btn: '+ नया', c105_subs_btn: '🔁 सदस्यताएँ', c105_bud_income_hint: 'बैंक जुड़ा न हो तो खुद लिखें: यह आपकी महीने की कमाई है।', c105_bud_detect_btn: 'मेरे बैंक से पता लगाएँ', c105_zero_explain: 'शून्य-आधार मोड: अपनी आय के हर रुपये को एक काम दें, जब तक कुछ भी बिना बँटे न रहे।', c105_env_explain: 'रोलओवर लिफ़ाफ़ा: इस महीने जो न खर्च हो, वह अगले महीने की सीमा में जुड़ जाता है।', c105_efund_note: 'आप जो भी बचत दर्ज करते हैं, वह आपके फ़ंड में जुड़ती है।', c105_next_explain: 'शुरू करने के 3 चरण हैं: आपका बजट, आपका पहला खर्च और आपका खाता।', c105_pro_line: '$39.99 प्रति वर्ष (33% बचाएँ) या $4.99 प्रति माह · 14 दिन मुफ़्त · दोनों में बैंक सिंक शामिल', c105_cloud_two_lines: '“मेरे क्लाउड डेटा को मिटाएँ” केवल क्लाउड में सहेजी प्रति मिटाता है: आपका खाता बना रहता है और इस फ़ोन का डेटा नहीं छूता। “मेरा खाता हटाएँ” सब कुछ — खाता और डेटा — हमेशा के लिए मिटा देता है।', c105_cash_to_ph: 'खाता चुनें', c105_plaid_title: 'अपना बैंक जोड़ें', c105_plaid_text: 'अपना बैंक जोड़ना वैकल्पिक और सुरक्षित है (Plaid)। यह आपका बैंक और बैंक क्रेडेंशियल माँगेगा; हम आपका पासवर्ड सहेजते नहीं। या मैन्युअल खाता बनाएँ।', c105_plaid_continue: 'Plaid के साथ जारी रखें', c105_plaid_manual: 'मैन्युअल खाता बनाएँ', c105_plaid_opening: 'Plaid खोला जा रहा है…', c105_afford_ask_amount: 'खरीद कितने की है? राशि लिखें, मैं बताऊँगा कि आप इसे वहन कर सकते हैं या नहीं।', c105_delete_title: 'मेरा खाता हटाएँ', c105_delete_text: 'आपका खाता, आपके लेन-देन, बजट और लक्ष्य मिट जाएँगे। यह वापस नहीं होगा।', c105_delete_btn: 'हाँ, मेरा खाता हटाएँ',
   cloud_conflict: 'क्लाउड और इस फ़ोन में अलग-अलग डेटा है। क्लाउड का डेटा डाउनलोड करके इस फ़ोन के डेटा से बदलें? (रद्द = इस फ़ोन का डेटा अपलोड करें)',
   cloud_wipe_confirm: 'क्लाउड में आपका सारा डेटा हटाएँ? इस फ़ोन पर जो है, वह वैसा ही रहेगा।',
   cloud_delete: 'मेरा खाता हटाएँ',
@@ -12510,7 +12520,7 @@ hi: {
   pro_status_waitlist: 'आप PETO Pro की प्रतीक्षा सूची में हैं।',
   pro_btn_see: 'PETO Pro देखें',
   pro_wall_title: 'यह PETO Pro की सुविधा है ⭐',
-  pro_price_line: 'केवल $4.99 प्रति माह',
+  pro_price_line: 'केवल $39.99 प्रति वर्ष (33% बचाएँ) या $4.99 प्रति माह',
   pro_benefit_cloud: '☁️ आपके डेटा के लिए असीमित क्लाउड',
   pro_benefit_report: '📊 उन्नत रिपोर्ट: माहों की तुलना और CSV निर्यात',
   pro_benefit_shared: '🏠 अपने घर के साथ साझा बजट',
@@ -12532,6 +12542,7 @@ hi: {
   pro_buy_pending: 'आपका भुगतान मंज़ूरी के इंतज़ार में है। स्टोर की पुष्टि होते ही PETO Pro चालू हो जाएगा।',
   pro_restore_none: 'बहाल करने के लिए कोई सक्रिय सदस्यता नहीं मिली।',
   pro_per_month: 'प्रति माह',
+  pro_plan_mensual: 'मासिक', pro_plan_anual: 'वार्षिक', pro_per_year: 'प्रति वर्ष', pro_save33: '33% बचाएँ', pro_plan_bank: 'बैंक सिंक शामिल', pro_renew_line_anual: 'उसके बाद दिखाई गई कीमत ली जाएगी और सदस्यता हर साल अपने आप नवीनीकृत होगी, जब तक आप रद्द न करें। आप अपने स्टोर खाता सेटिंग से कभी भी रद्द कर सकते हैं।', c114_sub_title_anual: 'PETO Pro वार्षिक', c114_sub_period_anual: 'वार्षिक सदस्यता', c123_tl_charge_anual: 'दिन 14: पहला शुल्क $39.99 प्रति वर्ष · कभी भी रद्द करें',
   c114_sub_title: 'PETO Pro मासिक', c114_sub_period: 'मासिक सदस्यता', c114_eula_link: 'उपयोग की शर्तें (EULA)', c114_privacy_link: 'गोपनीयता नीति',
   c115_debt_title: '🏁 AI के साथ कर्ज़ से बाहर निकलने का प्लान', c115_debt_note: 'आप हर महीने जो पहले से चुका रहे हैं, उससे ऐप दोनों रास्ते चलाकर देखता है और AI आसान शब्दों में बताता है कि कौन-सा रास्ता आपके लिए सही है और क्यों — आपके ही आंकड़ों के साथ।', c115_debt_empty: 'पहले एक बकाया कर्ज़ दर्ज करें: प्लान आपके असली कर्ज़ों और हर महीने की चुकौती से बनता है।', c115_paying_line: 'कुल {pay} हर महीने चुकाने पर:', c115_route_avalanche: 'एवलांच · सबसे ज़्यादा ब्याज पहले', c115_route_snowball: 'स्नोबॉल · सबसे छोटा बकाया पहले', c115_free_when: 'कर्ज़-मुक्त: {when} · {months}', c115_interest_total: 'कुल ब्याज: {amount}', c115_recommended: '★ सुझाया गया रास्ता', c115_saves_line: 'दूसरे रास्ते के मुकाबले आप {amount} ब्याज बचाते हैं।', c115_tie_line: 'दोनों रास्तों का ब्याज लगभग बराबर है: यहाँ हौसला मायने रखता है।', c115_route_blocked: 'इस कुल भुगतान से इस रास्ते में बकाया कम नहीं होगा।', c115_ai_btn: '✨ AI से समझाओ', c115_ai_working: 'AI आपके रास्तों की तुलना कर रहा है…', c115_ai_none: 'इस बार AI की व्याख्या नहीं आई। ऊपर की तुलना ही आपका प्लान है।',
   c115_bill_title: '🤝 AI बिल मोलभाव सहायक', c115_bill_note: 'अपने तय खर्चों या सब्सक्रिप्शन में से एक चुनें और AI छूट माँगने का संदेश तैयार लिख देगा — कॉपी करके भेजने के लिए। भेजना आपको है: ऐप आपकी ओर से किसी से संपर्क नहीं करता।', c115_bill_empty: 'जब आपके तय भुगतान या पहचाने गए सब्सक्रिप्शन होंगे, तो आप यहाँ अपना छूट संदेश बनवा सकेंगे।', c115_bill_btn: 'संदेश लिखो', c115_bill_working: 'आपका संदेश लिखा जा रहा है…', c115_bill_none: 'इस बार AI का संदेश नहीं आया। थोड़ी देर में फिर कोशिश करें।', c115_bill_text_title: 'आपका संदेश, भेजने के लिए तैयार:', c115_copy: 'टेक्स्ट कॉपी करें', c115_cat_internet: 'इंटरनेट', c115_cat_phone: 'फ़ोन', c115_cat_insurance: 'बीमा', c115_cat_other: 'अन्य सेवा', c115_monthly: '{amount}/माह',
@@ -13182,7 +13193,7 @@ ar: {
   cloud_err_login: 'تعذّر تسجيل الدخول. تحقق من بريدك وكلمة المرور.',
   cloud_err_exists: 'ذلك البريد له حساب بالفعل. استخدم «تسجيل الدخول».',
   cloud_err_confirm: 'تم إنشاء الحساب. تحقق من بريدك لتأكيد حسابك ثم سجّل الدخول.',
-  cloud_err_generic: 'حدث خطأ ما مع السحابة. تحقق من اتصالك بالإنترنت وحاول مجددًا.', back: '← رجوع', cloud_name: 'اسمك', cloud_err_signup: 'تعذر إنشاء الحساب. تحقق من البريد الإلكتروني ومن أن كلمة المرور 6 أحرف على الأقل، ثم حاول مرة أخرى.', chat105_edited_line: 'تم فتحه في النموذج: راجعه واحفظه من هناك.', c105_fab_label: '✨ إضافة / اسأل', c105_add_expense_btn: '+ إضافة مصروف', c105_new_btn: '+ جديد', c105_subs_btn: '🔁 الاشتراكات', c105_bud_income_hint: 'بدون بنك متصل، اكتبه بنفسك: هو ما تكسبه كل شهر.', c105_bud_detect_btn: 'اكتشفه من بنكي', c105_zero_explain: 'وضع الأساس الصفري: تعطي كل دولار من دخلك مهمة حتى لا يبقى شيء دون تخصيص.', c105_env_explain: 'ظرف مع ترحيل: ما لا تنفقه هذا الشهر يُضاف إلى حد الشهر القادم.', c105_efund_note: 'أي مبلغ تدخره وتسجله يُحتسب في صندوقك.', c105_next_explain: 'هناك 3 خطوات للبدء: ميزانيتك، وأول مصروف لك، وحسابك.', c105_pro_line: '4.99$ شهريًا · 14 يومًا مجانًا · مزامنة البنك مشمولة', c105_cloud_two_lines: '«مسح بياناتي في السحابة» يحذف فقط النسخة المحفوظة في السحابة: يبقى حسابك ولا تُمس بيانات هذا الهاتف. «حذف حسابي» يمحو كل شيء — الحساب والبيانات — إلى الأبد.', c105_cash_to_ph: 'اختر الحساب', c105_plaid_title: 'ربط بنكك', c105_plaid_text: 'ربط بنكك اختياري وآمن (Plaid). سيطلب منك بنكك وبيانات اعتماد بنكك؛ نحن لا نحفظ كلمة مرورك. أو أنشئ حسابًا يدويًا.', c105_plaid_continue: 'المتابعة مع Plaid', c105_plaid_manual: 'إنشاء حساب يدوي', c105_plaid_opening: 'جارٍ فتح Plaid…', c105_afford_ask_amount: 'كم ثمن الشراء؟ اكتب لي المبلغ وسأخبرك إن كان بإمكانك تحمله.', c105_delete_title: 'حذف حسابي', c105_delete_text: 'سيتم مسح حسابك وحركاتك وميزانياتك وأهدافك. لا يمكن التراجع عن هذا.', c105_delete_btn: 'نعم، احذف حسابي',
+  cloud_err_generic: 'حدث خطأ ما مع السحابة. تحقق من اتصالك بالإنترنت وحاول مجددًا.', back: '← رجوع', cloud_name: 'اسمك', cloud_err_signup: 'تعذر إنشاء الحساب. تحقق من البريد الإلكتروني ومن أن كلمة المرور 6 أحرف على الأقل، ثم حاول مرة أخرى.', chat105_edited_line: 'تم فتحه في النموذج: راجعه واحفظه من هناك.', c105_fab_label: '✨ إضافة / اسأل', c105_add_expense_btn: '+ إضافة مصروف', c105_new_btn: '+ جديد', c105_subs_btn: '🔁 الاشتراكات', c105_bud_income_hint: 'بدون بنك متصل، اكتبه بنفسك: هو ما تكسبه كل شهر.', c105_bud_detect_btn: 'اكتشفه من بنكي', c105_zero_explain: 'وضع الأساس الصفري: تعطي كل دولار من دخلك مهمة حتى لا يبقى شيء دون تخصيص.', c105_env_explain: 'ظرف مع ترحيل: ما لا تنفقه هذا الشهر يُضاف إلى حد الشهر القادم.', c105_efund_note: 'أي مبلغ تدخره وتسجله يُحتسب في صندوقك.', c105_next_explain: 'هناك 3 خطوات للبدء: ميزانيتك، وأول مصروف لك، وحسابك.', c105_pro_line: '$39.99 سنويًا (وفّر 33%) أو $4.99 شهريًا · 14 يومًا مجانًا · مزامنة البنك مشمولة في كليهما', c105_cloud_two_lines: '«مسح بياناتي في السحابة» يحذف فقط النسخة المحفوظة في السحابة: يبقى حسابك ولا تُمس بيانات هذا الهاتف. «حذف حسابي» يمحو كل شيء — الحساب والبيانات — إلى الأبد.', c105_cash_to_ph: 'اختر الحساب', c105_plaid_title: 'ربط بنكك', c105_plaid_text: 'ربط بنكك اختياري وآمن (Plaid). سيطلب منك بنكك وبيانات اعتماد بنكك؛ نحن لا نحفظ كلمة مرورك. أو أنشئ حسابًا يدويًا.', c105_plaid_continue: 'المتابعة مع Plaid', c105_plaid_manual: 'إنشاء حساب يدوي', c105_plaid_opening: 'جارٍ فتح Plaid…', c105_afford_ask_amount: 'كم ثمن الشراء؟ اكتب لي المبلغ وسأخبرك إن كان بإمكانك تحمله.', c105_delete_title: 'حذف حسابي', c105_delete_text: 'سيتم مسح حسابك وحركاتك وميزانياتك وأهدافك. لا يمكن التراجع عن هذا.', c105_delete_btn: 'نعم، احذف حسابي',
   cloud_conflict: 'السحابة وهذا الهاتف فيهما بيانات مختلفة. تنزيل بيانات السحابة واستبدال ما في هذا الهاتف؟ (إلغاء = رفع بيانات هذا الهاتف)',
   cloud_wipe_confirm: 'حذف كل بياناتك من السحابة؟ ما في هذا الهاتف يبقى كما هو.',
   cloud_delete: 'حذف حسابي',
@@ -13576,7 +13587,7 @@ ar: {
   pro_status_waitlist: 'أنت على قائمة انتظار PETO Pro.',
   pro_btn_see: 'عرض PETO Pro',
   pro_wall_title: 'هذه ميزة من PETO Pro ⭐',
-  pro_price_line: 'فقط $4.99 شهريًا',
+  pro_price_line: 'فقط $39.99 سنويًا (وفّر 33%) أو $4.99 شهريًا',
   pro_benefit_cloud: '☁️ سحابة غير محدودة لبياناتك',
   pro_benefit_report: '📊 التقرير المتقدّم: قارن الأشهر وصدّر CSV',
   pro_benefit_shared: '🏠 ميزانية مشتركة مع منزلك',
@@ -13598,6 +13609,7 @@ ar: {
   pro_buy_pending: 'دفعتك بانتظار الموافقة. سيُفعَّل PETO Pro بمجرد تأكيد المتجر.',
   pro_restore_none: 'لم نجد اشتراكًا نشطًا لاستعادته.',
   pro_per_month: 'شهريًا',
+  pro_plan_mensual: 'شهري', pro_plan_anual: 'سنوي', pro_per_year: 'سنويًا', pro_save33: 'وفّر 33%', pro_plan_bank: 'مزامنة البنك مشمولة', pro_renew_line_anual: 'بعد ذلك يُخصم السعر الموضّح ويتجدد الاشتراك كل سنة حتى تلغيه. يمكنك الإلغاء في أي وقت من إعدادات حسابك في المتجر.', c114_sub_title_anual: 'PETO Pro السنوي', c114_sub_period_anual: 'اشتراك سنوي', c123_tl_charge_anual: 'اليوم 14: أول خصم $39.99 سنويًا · ألغِ في أي وقت',
   c114_sub_title: 'PETO Pro الشهري', c114_sub_period: 'اشتراك شهري', c114_eula_link: 'شروط الاستخدام (EULA)', c114_privacy_link: 'سياسة الخصوصية',
   c115_debt_title: '🏁 خطتك للخروج من الديون مع الذكاء الاصطناعي', c115_debt_note: 'بالمبلغ الذي تدفعه كل شهر بالفعل، يحاكي التطبيق الطريقتين ويشرح لك الذكاء الاصطناعي أيّهما يناسبك ولماذا، بأرقامك الخاصة.', c115_debt_empty: 'سجّل أولًا دينًا مستحقًا: تُبنى الخطة على ديونك الحقيقية وما تدفعه شهريًا.', c115_paying_line: 'عند دفع {pay} شهريًا في المجموع:', c115_route_avalanche: 'الانهيار · الفائدة الأعلى أولًا', c115_route_snowball: 'كرة الثلج · الرصيد الأصغر أولًا', c115_free_when: 'خالٍ من الديون: {when} · {months}', c115_interest_total: 'إجمالي الفائدة: {amount}', c115_recommended: '★ المُوصى به', c115_saves_line: 'توفّر {amount} من الفائدة مقارنة بالطريق الآخر.', c115_tie_line: 'تكلفة الطريقين بالفائدة متقاربة جدًا: هنا يهمّ الحافز.', c115_route_blocked: 'بهذا المبلغ الإجمالي، هذا الطريق لا يخفّض الرصيد.', c115_ai_btn: '✨ دع الذكاء الاصطناعي يشرح', c115_ai_working: 'يقارن الذكاء الاصطناعي بين طريقيك…', c115_ai_none: 'لم يصل شرح الذكاء الاصطناعي هذه المرة. المقارنة أعلاه تبقى خطتك.',
   c115_bill_title: '🤝 مفاوض الفواتير مع الذكاء الاصطناعي', c115_bill_note: 'اختر إحدى مصاريفك الثابتة أو اشتراكاتك، وسيكتب لك الذكاء الاصطناعي رسالة جاهزة للنسخ والإرسال تطلب فيها تخفيضًا. أنت من يرسلها: التطبيق لا يتواصل مع أحد نيابة عنك.', c115_bill_empty: 'عندما تكون لديك مدفوعات ثابتة أو اشتراكات مكتشفة، ستتمكن من كتابة رسالة التخفيض هنا.', c115_bill_btn: 'اكتب الرسالة', c115_bill_working: 'جارٍ كتابة رسالتك…', c115_bill_none: 'لم تصل رسالة الذكاء الاصطناعي هذه المرة. حاول بعد قليل.', c115_bill_text_title: 'رسالتك، جاهزة للإرسال:', c115_copy: 'نسخ النص', c115_cat_internet: 'الإنترنت', c115_cat_phone: 'الهاتف', c115_cat_insurance: 'التأمين', c115_cat_other: 'خدمة أخرى', c115_monthly: '{amount}/شهر',
@@ -14142,6 +14154,13 @@ function setAdsSuppressed(on) {
   adsSuppressCount = Math.max(0, adsSuppressCount + (on ? 1 : -1));
   updateBottomNav();
 }
+/* 18-dic-2026 (decisión de Sterlin, prueba de 60 días hasta
+   ~16-feb-2027): banner del nivel gratis APAGADO, mismo mecanismo
+   reversible que el intersticial (PETO_INTERSTITIALS_ENABLED):
+   volver a true lo reactiva tal cual. Pro sigue sin anuncios
+   siempre y el recompensado opt-in NO se toca (se sigue
+   precargando para quien lo pide). Revisar al cerrar la prueba. */
+const PETO_BANNER_ENABLED = false;
 function syncAds(navVisible) {
   const ads = capPlugin('PetoAds');
   if (!ads) { document.body.classList.remove('has-ads'); return; }
@@ -14158,13 +14177,13 @@ function syncAds(navVisible) {
   const proActive = !!(db && db.settings && db.settings.pro === true);
   let show = false;
   if (db && !proActive) {
-    try { show = !!navVisible && adsSuppressCount === 0; } catch (e) { show = false; }
+    try { show = PETO_BANNER_ENABLED && !!navVisible && adsSuppressCount === 0; } catch (e) { show = false; }
   }
   document.body.classList.toggle('has-ads', show);
   /* Compilación 86 (formatos): con el banner visible para un
      usuario gratis, se precargan en segundo plano el intersticial
      y el recompensado (con Pro, adsPreloadFormats86 no pide nada). */
-  if (show) adsPreloadFormats86();
+  if (db && !proActive && navVisible && adsSuppressCount === 0) adsPreloadFormats86(); /* recompensado opt-in intacto aunque el banner esté apagado (18-dic-2026) */
   /* Compilación 110: si el plugin de anuncios devuelve un error
      (la promesa rechazada o una excepción al llamarlo), el fallo
      queda registrado en la consola en vez de tragarse en silencio:
@@ -14251,8 +14270,9 @@ function syncAdsForModals() {
 let petoInterShown86 = false;
 /* 18-dic-2026 (plan de apps aprobado por Sterlin): intersticiales
    APAGADOS en gratis durante la prueba de 60 días. Flag reversible:
-   volver a true los reactiva tal cual. El banner y el recompensado
-   opt-in NO se tocan (decisión pendiente de Sterlin); Pro ya era
+   volver a true los reactiva tal cual. El banner también quedó
+   apagado el mismo 18-dic-2026 (PETO_BANNER_ENABLED, prueba hasta
+   ~16-feb-2027); el recompensado opt-in NO se toca. Pro ya era
    sin anuncios en todo formato. Revisar al cerrar la prueba. */
 const PETO_INTERSTITIALS_ENABLED = false;
 function petoProPaid86() { return !!(db && db.settings && db.settings.pro === true); }
@@ -30516,6 +30536,22 @@ function answerReview() {
    a false SOLO en la copia que compilan, nunca en el código. */
 const PRO_PRICE_TEXT = '$4.99';
 const PRO_PRODUCT_ID = 'peto_pro_mensual';
+/* 18-dic-2026 (decisión de Sterlin): plan ANUAL $39.99 junto al
+   mensual $4.99 (ahorra 33 % frente a 12 × $4.99). Mismo grupo de
+   suscripción en las dos tiendas, prueba de 14 días y
+   sincronización bancaria incluida en AMBOS planes. Si el producto
+   anual aún no existe en la tienda, el muro degrada con gracia y
+   muestra solo el mensual (productsInfo devuelve anual: null). */
+const PRO_ANNUAL_PRODUCT_ID = 'peto_pro_anual';
+const PRO_ANNUAL_PRICE_TEXT = '$39.99';
+/* Patrón AYUNA proProducts(): la lista de productos Pro que la
+   tienda debe conocer. owned = CUALQUIERA de los dos. */
+function proProducts() {
+  return [
+    { id: PRO_PRODUCT_ID, plan: 'mensual', refPrice: PRO_PRICE_TEXT },
+    { id: PRO_ANNUAL_PRODUCT_ID, plan: 'anual', refPrice: PRO_ANNUAL_PRICE_TEXT }
+  ];
+}
 /* PRUEBA CERRADA: Pro abierto para Sterlin y los testers en la
    fuente. Las builds de tienda la compilan en false (parche de los
    workflows de Android release e iOS sobre la copia sincronizada).
@@ -30583,8 +30619,13 @@ const PetoBilling = {
   _sync() {
     const C = window.CdvPurchase;
     if (!C || !db) return false;
-    const product = C.store.get(PRO_PRODUCT_ID, this._platform(C));
-    const ownedNow = product ? !!C.store.owned(product) : false;
+    const platformSync = this._platform(C);
+    const ownedNow = proProducts().some((p) => {
+      try {
+        const prod = C.store.get(p.id, platformSync);
+        return !!(prod && C.store.owned(prod));
+      } catch (e) { return false; }
+    });
     const wasPro86 = !!db.settings.pro;
     if (wasPro86 !== ownedNow) {
       db.settings.pro = ownedNow;
@@ -30630,11 +30671,11 @@ const PetoBilling = {
         try {
           const platform = this._platform(C);
           this._listen(C);
-          C.store.register([{
-            id: PRO_PRODUCT_ID,
+          C.store.register(proProducts().map((p) => ({
+            id: p.id,
             type: C.ProductType.PAID_SUBSCRIPTION,
             platform
-          }]);
+          })));
           const errors = await C.store.initialize([platform]);
           if (errors && errors.length) { this.available = false; return false; }
           this.available = true;
@@ -30660,18 +30701,27 @@ const PetoBilling = {
      periódico), no el de la prueba gratis: si la tienda ofrece prueba,
      su fase viene marcada con paymentMode «FreeTrial» y aquí se salta
      para el precio y se anota en hasTrial. */
-  async productInfo() {
+  async productInfo(productId) {
+    const wanted = proProducts().find((p) => p.id === productId) || proProducts()[0];
     if (!(await this._ensureInit())) return null;
     const C = window.CdvPurchase;
-    const product = C.store.get(PRO_PRODUCT_ID, this._platform(C));
+    const product = C.store.get(wanted.id, this._platform(C));
     if (!product) return null;
+    /* Degradación con gracia: un producto que la tienda aún no
+       vende (p. ej. el anual sin crear) no trae oferta comprable;
+       se trata como no disponible y el muro muestra el otro plan. */
+    try {
+      if (typeof product.getOffer === 'function' && !product.getOffer()) return null;
+    } catch (e) { return null; }
     const phases = (product.pricing && product.pricing.phases) || [];
     const trialMode = (C.PaymentMode && C.PaymentMode.FREE_TRIAL) || 'FreeTrial';
     const isTrialPhase = (p) => !!p && (p.paymentMode === trialMode || p.paymentMode === 'FREE_TRIAL');
     const trialPhase = phases.find(isTrialPhase) || null;
     const paidPhase = phases.find((p) => p && !isTrialPhase(p) && p.price) || phases[phases.length - 1] || null;
+    if (!paidPhase || !paidPhase.price) return null;
     return {
       id: product.id,
+      plan: wanted.plan,
       title: product.title || '',
       priceText: paidPhase ? (paidPhase.price || '') : '',
       currency: paidPhase ? (paidPhase.currency || '') : '',
@@ -30679,11 +30729,24 @@ const PetoBilling = {
     };
   },
 
-  async purchase() {
+  /* Los dos planes tal como los cargue la tienda: { mensual, anual },
+     cada uno info o null si ese producto no está disponible. */
+  async productsInfo() {
+    const out = { mensual: null, anual: null };
+    for (const p of proProducts()) {
+      let info = null;
+      try { info = await this.productInfo(p.id); } catch (e) { info = null; }
+      if (info && info.id === p.id) out[p.plan] = info;
+    }
+    return out;
+  },
+
+  async purchase(productId) {
     if (!(await this._ensureInit())) return { ok: false, reason: 'billing_no_disponible' };
     const C = window.CdvPurchase;
     const store = C.store;
-    const product = store.get(PRO_PRODUCT_ID, this._platform(C));
+    const wantedBuy = proProducts().find((p) => p.id === productId) || proProducts()[0];
+    const product = store.get(wantedBuy.id, this._platform(C));
     if (!product) return { ok: false, reason: 'producto_no_disponible' };
     if (store.owned(product)) { this._sync(); return { ok: true, already: true }; }
     const offer = product.getOffer();
@@ -30999,7 +31062,63 @@ function onProCancel86() {
    sin producto). Sin respuesta todavía, el muro se pinta «comprobando»
    y al llegar la respuesta se repinta con la variante que toque. */
 let proWallInfo = null;
+let proWallInfos = { mensual: null, anual: null };
+let proSelectedPlan = 'anual'; /* 18-dic-2026: anual preseleccionado */
 let proWallChecked = false;
+/* Plan efectivo: el elegido si la tienda lo cargó; si el anual aún
+   no existe en la tienda, el muro degrada al mensual solo. */
+function proWallEffectivePlan() {
+  if (proWallInfos[proSelectedPlan]) return proSelectedPlan;
+  if (proWallInfos.mensual) return 'mensual';
+  if (proWallInfos.anual) return 'anual';
+  return null;
+}
+function proWallSelectedInfo() {
+  const plan = proWallEffectivePlan();
+  return plan ? proWallInfos[plan] : null;
+}
+function proWallSelectPlan(plan) {
+  if (!proWallInfos[plan]) return;
+  proSelectedPlan = plan;
+  renderProPaywall();
+}
+/* Selector de planes del muro: una tarjeta por plan que la tienda
+   haya cargado (anual preseleccionado, «ahorra 33 %», sincronización
+   bancaria incluida en ambos). Con un solo plan cargado se muestra
+   solo ese. Se crea el contenedor si el HTML no lo trae. */
+function renderProPlanPicker() {
+  const buyBox = document.getElementById('pro-buy-box');
+  if (!buyBox) return;
+  let picker = document.getElementById('pro-plan-picker');
+  if (!picker) {
+    picker = document.createElement('div');
+    picker.id = 'pro-plan-picker';
+    picker.className = 'pro-plan-picker';
+    picker.setAttribute('role', 'radiogroup');
+    buyBox.insertBefore(picker, buyBox.firstChild);
+  }
+  clearNode(picker);
+  const effective = proWallEffectivePlan();
+  for (const def of proProducts()) {
+    const info = proWallInfos[def.plan];
+    if (!info) continue;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pro-plan-option' + (def.plan === effective ? ' selected' : '');
+    btn.setAttribute('role', 'radio');
+    btn.setAttribute('aria-checked', def.plan === effective ? 'true' : 'false');
+    btn.setAttribute('data-plan', def.plan);
+    const name = el('span', 'pro-plan-name', t(def.plan === 'anual' ? 'pro_plan_anual' : 'pro_plan_mensual'));
+    if (def.plan === 'anual') name.appendChild(el('span', 'pro-plan-badge', t('pro_save33')));
+    btn.appendChild(name);
+    btn.appendChild(el('span', 'pro-plan-price',
+      (info.priceText || def.refPrice) + ' ' + t(def.plan === 'anual' ? 'pro_per_year' : 'pro_per_month')));
+    btn.appendChild(el('span', 'pro-plan-bank', '🏦 ' + t('pro_plan_bank')));
+    btn.addEventListener('click', () => proWallSelectPlan(def.plan));
+    picker.appendChild(btn);
+  }
+  picker.hidden = !effective;
+}
 
 /* Plataforma actual ('ios' | 'android' | 'web') para los textos del
    muro: en iOS jamás se nombra a Google Play (Apple lo rechaza). */
@@ -31016,10 +31135,12 @@ function proComingTextKey() {
 }
 
 function renderProPaywall() {
+  const selInfo = proWallSelectedInfo();
+  const selPlan = proWallEffectivePlan();
   const price = document.getElementById('pro-price-line');
   if (price) {
-    price.textContent = (proWallInfo && proWallInfo.priceText)
-      ? proWallInfo.priceText + ' ' + t('pro_per_month')
+    price.textContent = (selInfo && selInfo.priceText)
+      ? selInfo.priceText + ' ' + t(selPlan === 'anual' ? 'pro_per_year' : 'pro_per_month')
       : t('pro_price_line');
   }
   /* Compilación 105 (punto 11): LA línea de Pro, idéntica en
@@ -31031,13 +31152,23 @@ function renderProPaywall() {
      en el muro junto al precio (la línea de arriba) y la prueba
      (los términos de la caja de compra), en el idioma de la app. */
   const sub114 = document.getElementById('pro-sub114');
-  if (sub114) sub114.textContent = t('c114_sub_title') + ' · ' + t('c114_sub_period');
+  if (sub114) {
+    sub114.textContent = selPlan === 'anual'
+      ? t('c114_sub_title_anual') + ' · ' + t('c114_sub_period_anual')
+      : t('c114_sub_title') + ' · ' + t('c114_sub_period');
+  }
+  /* Línea de tiempo de la prueba: el primer cobro dice el precio y
+     el periodo del plan elegido (Apple 3.1.2). */
+  const tlItems = document.querySelectorAll('#pro-timeline123 li');
+  if (tlItems && tlItems[2]) {
+    tlItems[2].textContent = t(selPlan === 'anual' ? 'c123_tl_charge_anual' : 'c123_tl_charge');
+  }
   const uni105 = document.getElementById('pro-unified105');
   if (uni105) uni105.textContent = t('c105_pro_line');
   const ul = document.getElementById('pro-benefits');
   if (ul) {
     clearNode(ul);
-    for (const k of ['pro_benefit_cloud', 'pro_benefit_report', 'pro_benefit_shared', 'pro_benefit_org', 'pro_benefit_ai', 'ai2_benefit']) {
+    for (const k of ['pro_plan_bank', 'pro_benefit_cloud', 'pro_benefit_report', 'pro_benefit_shared', 'pro_benefit_org', 'pro_benefit_ai', 'ai2_benefit']) {
       ul.appendChild(el('li', 'item', t(k)));
     }
   }
@@ -31065,16 +31196,21 @@ function paintProWallVariant() {
   const terms = document.getElementById('pro-buy-terms');
   const restoreBtn = document.getElementById('pro-restore-btn');
   if (!buyBox || !waitBox) return;
-  if (proWallInfo) {
+  const selInfo2 = proWallSelectedInfo();
+  renderProPlanPicker();
+  if (selInfo2) {
     buyBox.hidden = false;
     waitBox.hidden = true;
     if (buyBtn) {
       buyBtn.disabled = false;
-      buyBtn.textContent = proWallInfo.hasTrial ? t('pro_trial_btn') : t('pro_buy_btn');
+      buyBtn.textContent = selInfo2.hasTrial ? t('pro_trial_btn') : t('pro_buy_btn');
     }
     if (terms) {
       terms.hidden = false;
-      terms.textContent = (proWallInfo.hasTrial ? t('pro_trial_line') + ' ' : '') + t('pro_renew_line');
+      /* Renovación por plan (Apple 3.1.2): mensual renueva cada mes,
+         anual cada año; la prueba de 14 días va delante si la hay. */
+      terms.textContent = (selInfo2.hasTrial ? t('pro_trial_line') + ' ' : '')
+        + t(proWallEffectivePlan() === 'anual' ? 'pro_renew_line_anual' : 'pro_renew_line');
     }
     if (restoreBtn) { restoreBtn.hidden = false; restoreBtn.disabled = false; }
   } else if (!proWallChecked) {
@@ -31096,9 +31232,10 @@ function paintProWallVariant() {
    abierto. Sin puente (web) productInfo() devuelve null y el muro
    cae en la lista de espera, que es su respaldo genuino. */
 async function refreshProWall() {
-  let info = null;
-  try { info = await PetoBilling.productInfo(); } catch (e) { info = null; }
-  proWallInfo = info;
+  let infos = { mensual: null, anual: null };
+  try { infos = await PetoBilling.productsInfo(); } catch (e) { infos = { mensual: null, anual: null }; }
+  proWallInfos = infos || { mensual: null, anual: null };
+  proWallInfo = proWallSelectedInfo();
   proWallChecked = true;
   if (typeof document === 'undefined' || !document) return;
   const o = document.getElementById('pro-paywall');
@@ -31106,6 +31243,7 @@ async function refreshProWall() {
 }
 
 function showProPaywall() {
+  proSelectedPlan = 'anual'; /* preseleccionado; degrada solo si no carga */
   renderProPaywall();
   const o = document.getElementById('pro-paywall');
   if (o) o.hidden = false;
@@ -31186,7 +31324,7 @@ async function onProBuy() {
   const msg0 = document.getElementById('pro-buy-msg');
   if (msg0) msg0.hidden = true;
   let r = null;
-  try { r = await PetoBilling.purchase(); } catch (e) { r = { ok: false, reason: 'error' }; }
+  try { r = await PetoBilling.purchase((proWallSelectedInfo() || {}).id); } catch (e) { r = { ok: false, reason: 'error' }; }
   if (r && r.ok && !r.pending) { renderProCard(); hideProPaywall(); showView('home'); return r; } /* Comp. 86 (orden 22:05): tras pagar, a Inicio */
   renderProPaywall();
   if (r && r.pending) proWallMsg('pro_buy_pending');

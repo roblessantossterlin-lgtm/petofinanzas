@@ -2115,3 +2115,13 @@ html[data-accent="verde"] .chat-action93{color:#1A1A3E}
 #setup-wizard > *{width:100%;max-width:430px;margin-left:auto;margin-right:auto;box-sizing:border-box}
 body.setup-open126 #bottom-nav,
 body.setup-open126 #fab-universal{display:none !important}
+
+/* 18-dic-2026 · Selector de planes Pro (mensual $4.99 / anual
+   $39.99 preseleccionado, «ahorra 33 %»). */
+.pro-plan-picker{display:flex;gap:.6rem;margin:.6rem 0}
+.pro-plan-option{flex:1 1 0;display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;text-align:left;padding:.7rem .8rem;border-radius:14px;border:1px solid var(--line,#34346B);background:var(--card,#26265A);color:var(--ink,#fff);cursor:pointer;font:inherit}
+.pro-plan-option.selected{border-color:var(--accent,#F5A623);background:var(--accent-soft,#2E2A5C);box-shadow:0 0 0 1px var(--accent,#F5A623)}
+.pro-plan-name{font-weight:700;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.pro-plan-badge{font-size:.72rem;font-weight:700;padding:.1rem .45rem;border-radius:999px;background:var(--accent,#F5A623);color:#1A1A3E}
+.pro-plan-price{font-weight:600}
+.pro-plan-bank{font-size:.8rem;color:var(--muted,#B9B9D9)}
