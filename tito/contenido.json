@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-12-18",
+  "actualizado": "2026-12-19",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -436,6 +436,20 @@
       "titulo": "La canción de los abuelos",
       "archivo": "assets/cancion-2026-12-18-abuelos.mp3",
       "fecha": "2026-12-18"
+    },
+    {
+      "id": "dibujo-2026-12-19-leon",
+      "tipo": "dibujo",
+      "titulo": "Tito y el león",
+      "archivo": "assets/dibujo-2026-12-19-leon.png",
+      "fecha": "2026-12-19"
+    },
+    {
+      "id": "cancion-2026-12-19-buenasnoches",
+      "tipo": "cancion",
+      "titulo": "La canción de las buenas noches",
+      "archivo": "assets/cancion-2026-12-19-buenasnoches.mp3",
+      "fecha": "2026-12-19"
     }
   ]
 }
