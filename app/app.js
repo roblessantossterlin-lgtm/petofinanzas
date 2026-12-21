@@ -36,8 +36,8 @@ applyPlatformClass();
 
 /* ---------------- Constantes ---------------- */
 const DB_KEY = 'cgastos.db.v1';
-const BUILD_LABEL = 'Compilación 127';
-const BUILD_NUM = 127;
+const BUILD_LABEL = 'Compilación 128';
+const BUILD_NUM = 128;
 /* Compilación 58 (informe de testers, día 6): la etiqueta visible se
    lee en el idioma activo — en inglés el pie ya no termina en la
    palabra española «Compilación». BUILD_LABEL queda como forma
@@ -161,6 +161,7 @@ const SECTION_DEFS = [
   { id: 'buscar',      group: 'daily',    icon: 'search' },
   { id: 'resumen',     group: 'plan',     icon: 'chart' },
   { id: 'presupuesto', group: 'plan',     icon: 'target' },
+  { id: 'ataque',      group: 'plan',     icon: 'flame' },
   { id: 'pagos',       group: 'plan',     icon: 'calendar' },
   { id: 'cuentas',     group: 'accounts', icon: 'landmark' },
   { id: 'deudas',      group: 'accounts', icon: 'trendDown' },
@@ -356,7 +357,7 @@ function defaultData() {
          botón), los cálculos de la sugerencia usan ESTE, como antes;
          lo editado nunca se pierde. */
       splitValid: { ahorro: 25, negocio: 10, gastos: 55, familia: 10 },
-      sections: { gastos: true, ingresos: true, ahorros: true, buscar: true, resumen: true, presupuesto: true, pagos: true, cuentas: true, deudas: true, san: true, podcast: true },
+      sections: { gastos: true, ingresos: true, ahorros: true, buscar: true, resumen: true, presupuesto: true, ataque: true, pagos: true, cuentas: true, deudas: true, san: true, podcast: true },
       pinSalt: null,
       pinHash: null,
       lastExpCategory: null,
@@ -414,7 +415,10 @@ function defaultData() {
     cardInfo: {},
     /* Compilación 76: sobres con arrastre opt-in por categoría
        (clave = categoría, valor true). */
-    envelopes: {}
+    envelopes: {},
+    /* Compilación 128: Plan de ataque (año semana a semana).
+       null = todavía sin plan; la forma la sanea cleanAttack128. */
+    attack128: null
   };
 }
 
@@ -883,6 +887,44 @@ function cleanHomeAi101(v) {
   }
   return (out.afford || out.flow) ? out : null;
 }
+/* Compilación 128 · Plan de ataque: un plan por año, 12 meses ×
+   4 semanas de cheque. Cada renglón vive en su semana (month 0-11,
+   week 0-3) con tipo gasto/ahorro/deuda, monto en centavos, fecha
+   de resuelto (doneDate, null = pendiente), enlace opcional a una
+   deuda de «Mis deudas» (debtId) y marca de ya registrado en los
+   movimientos (registered) para no duplicar al «registrar también».
+   Todo se sanea aquí: cargar, importar y sincronizar pasan por
+   esta puerta, igual que el resto de los datos. */
+const ATTACK128_KINDS = ['gasto', 'ahorro', 'deuda'];
+function cleanAttack128(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const year = Math.trunc(Number(raw.year));
+  if (!Number.isFinite(year) || year < 2000 || year > 2100) return null;
+  const income = cleanCents(raw.weeklyIncomeCents, false);
+  if (income <= 0) return null;
+  const items = (Array.isArray(raw.items) ? raw.items : [])
+    .filter((x) => x && typeof x === 'object')
+    .map((x) => {
+      const month = Math.trunc(Number(x.month));
+      const week = Math.trunc(Number(x.week));
+      return {
+        id: cleanId(x.id),
+        month: Number.isFinite(month) ? Math.max(0, Math.min(11, month)) : 0,
+        week: Number.isFinite(week) ? Math.max(0, Math.min(3, week)) : 0,
+        kind: ATTACK128_KINDS.includes(x.kind) ? x.kind : 'gasto',
+        name: cleanText(x.name, 60) || '—',
+        amountCents: cleanCents(x.amountCents, false),
+        doneDate: (typeof x.doneDate === 'string' && cleanDate(x.doneDate) === x.doneDate) ? x.doneDate : null,
+        debtId: (typeof x.debtId === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(x.debtId)) ? x.debtId : null,
+        registered: x.registered === true
+      };
+    })
+    .filter((x) => x.amountCents > 0)
+    .slice(0, 4000);
+  if (!items.length) return null;
+  return { year: year, weeklyIncomeCents: income, items: items };
+}
+
 function validateData(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
   const d = defaultData();
@@ -1424,6 +1466,14 @@ function validateData(raw) {
       if (!d.settings.bizMode) foldBizSplit(d.settings);
     }
   }
+  /* Compilación 128: el Plan de ataque sobrevive a cargar,
+     importar y sincronizar, saneado; un debtId que ya no existe
+     pierde el enlace (el renglón se queda, como siempre). */
+  d.attack128 = cleanAttack128(raw.attack128);
+  if (d.attack128) {
+    const debtIds128 = new Set(d.debts.map((x) => x.id));
+    for (const it of d.attack128.items) if (it.debtId && !debtIds128.has(it.debtId)) it.debtId = null;
+  }
   return d;
 }
 
@@ -1492,6 +1542,51 @@ const LANGS = ['es', 'en', 'it', 'pt', 'fr', 'de', 'zh', 'ja', 'ko', 'ru', 'hi',
 const LOCALES = { es: 'es', en: 'en-US', it: 'it-IT', pt: 'pt', fr: 'fr-FR', de: 'de-DE', zh: 'zh-CN', ja: 'ja-JP', ko: 'ko-KR', ru: 'ru-RU', hi: 'hi-IN', ar: 'ar-EG' };
 const I18N = {
 es: {
+  sec_ataque: "Plan de ataque",
+  c109_secdesc_ataque: "Tu año semana a semana: gastos, ahorro y deudas",
+  atk128_home_btn: "🎯 Plan de ataque",
+  atk128_sub: "Cada cheque tiene su misión: marca lo resuelto cada semana y el total del año se suma solo.",
+  atk128_setup_title: "Crea tu plan de ataque",
+  atk128_year: "Año del plan",
+  atk128_income: "Ingreso semanal ($)",
+  atk128_kind_gasto: "Gastos",
+  atk128_kind_ahorro: "Ahorro",
+  atk128_kind_deuda: "Deudas",
+  atk128_add_row: "＋ Agregar renglón",
+  atk128_diff_ok: "✓ Cuadra perfecto: gastos + ahorro + deudas = tu ingreso.",
+  atk128_diff_missing: "Te faltan asignar {amount} para cuadrar con tu ingreso.",
+  atk128_diff_over: "Te pasaste por {amount}: baja algún renglón.",
+  atk128_create: "Crear mi plan del año",
+  atk128_example_note: "Ejemplo editable: ajusta cada renglón a tu vida. Las deudas salen de «Mis deudas» si ya las tienes anotadas.",
+  atk128_week: "Semana {n}",
+  atk128_done_on: "Resuelto el {date}",
+  atk128_add_week_row: "＋ Renglón en esta semana",
+  atk128_edit_title: "Editar renglón",
+  atk128_new_title: "Nuevo renglón",
+  atk128_register_also: "Registrar también",
+  atk128_registered: "Registrado ✓",
+  atk128_register_confirm: "¿Registrar también «{name}» por {amount} en tus movimientos? Solo una vez, para no duplicar.",
+  atk128_total_year: "Total del año",
+  atk128_total_done: "Sumado: {done} de {goal} ({pct}%)",
+  atk128_total_left: "Te falta: {amount}",
+  atk128_month_line: "{month}: {done} · acumulado {accum}",
+  atk128_delete_plan: "Borrar este plan",
+  atk128_delete_confirm: "¿Borrar tu plan de ataque completo? Lo ya registrado en tus movimientos se queda.",
+  atk128_extra_week: "5.º cheque este mes: semana extra / bono 🎉",
+  atk128_key: "{pct}% del año resuelto",
+  atk128_key_none: "Arma tu plan semana a semana",
+  atk128_created: "¡Plan creado! A atacar semana a semana 🎯",
+  atk128_empty_week: "Sin renglones en esta semana.",
+  atk128_fondo: "Deudas / fondo",
+  atk128_p_seguro: "Seguro",
+  atk128_p_telefono: "Teléfono",
+  atk128_p_inversion: "Inversión",
+  atk128_p_vacaciones: "Vacaciones",
+  atk128_progress_line: "{name}: {done} de {goal} ({pct}%)",
+  atk128_week_total: "Semana: {done} de {goal}",
+  atk128_kind_total: "{kind}: {done} de {goal}",
+  atk128_p_renta: "Renta",
+  atk128_p_comida: "Comida",
   cat_Transferencias: 'Transferencias',
   c99_key_net_month: 'Neto del mes: {amount}',
   c99_daily_btn: '✨ Mi frase del día',
@@ -2326,6 +2421,51 @@ es: {
   ob_signin_btn: 'Ya tengo cuenta · Iniciar sesión', ob_signin_help: 'Entra con tu correo y tus datos bajan solos.', ob_signin_back: 'Volver', ob_exp_amount_ph: 'Cantidad (ej. 25.00)', ob_exp_add: 'Anotar mi primer gasto', ob_exp_done: '✓ ¡Anotado! Así de fácil es registrar un gasto.', ob_fix_title: 'Tus pagos fijos y tu presupuesto', ob_fix_text: 'Agrega los pagos que se repiten cada mes (renta, teléfono, suscripciones). Con ellos, PETO Finanzas arma tu presupuesto y calcula cuánto puedes gastar hoy. Puedes agregar más cuando quieras.', ob_fix_name_ph: 'Nombre (ej. Renta)', ob_fix_day_ph: 'Día (1-31)', ob_fix_add: '＋ Agregar pago fijo', ob_fix_added: '✓ Pago fijo agregado. Agrega otro o sigue.', ob_goal_title: 'Tu meta de ahorro', ob_goal_text: 'Ponle nombre y cantidad a tu primera meta (por ejemplo, tu fondo de emergencia). Ahorrar con una meta clara es mucho más fácil.', ob_goal_name_ph: 'Nombre (ej. Fondo de emergencia)', ob_goal_target_ph: 'Cantidad meta (ej. 1,000)', ob_goal_add: 'Crear mi meta', ob_goal_added: '✓ ¡Meta creada! La verás en Ahorros.', ob_san_title: 'El san: ahorra en grupo', ob_san_text: 'El san (tanda, cundina, susu) es el círculo de ahorro en grupo de toda la vida: todos aportan cada semana y cada uno recibe el pote en su turno. PETO Finanzas lleva el orden, los turnos y los recibos sin cuadernos.', ob_san_btn: 'Crear mi san al terminar', ob_bank_title: 'Conecta tu banco', ob_bank_text: 'Si quieres, conecta tu banco para que tus movimientos entren solos y tus saldos estén siempre al día. Es opcional: puedes hacerlo al terminar la bienvenida o más tarde en Ajustes.', ob_bank_btn: 'Quiero conectar mi banco', ob_pod_title: 'Aprende con el podcast', ob_pod_text: '«Finanzas Personales», el podcast de PETO Finanzas: episodios en español con Lucía y Marco, con ejemplos y pasos concretos para tu dinero. Escúchalo dentro de la app.', ob_pod_btn: 'Ver el podcast al terminar', ob_bell_title: 'Activa tus recordatorios', ob_bell_text: 'Recibe avisos cuando un pago fijo esté por vencer y tu resumen del día. Así nada se te pasa.', ob_bell_btn: 'Activar recordatorios', ob_bell_done: '✓ Recordatorios activados.', ob_cloud_btn: 'Crear mi cuenta al terminar', ob_pending_ok: '✓ ¡Listo! Al terminar la bienvenida te llevo directo ahí.', ob_pending_btn: '✓ Se abre al terminar', spend_ctx_below: 'Vas {amount} por debajo de tu ritmo del mes pasado', spend_ctx_above: 'Vas {amount} por encima de tu ritmo del mes pasado', spend_ctx_bank: 'Banco conectado', sec_card_title: 'Seguridad', sec_card_read: 'Conexión bancaria de solo lectura: nunca podemos mover tu dinero', sec_card_enc: 'Tus datos viajan y se guardan cifrados', sec_card_lock: 'Bloqueo con PIN y huella', sec_card_lock_faceid: 'Bloqueo con PIN y Face ID', sec_card_lock_generic: 'Bloqueo con PIN y datos biométricos', bud_per_semana: 'por semana', bud_per_quincena: 'por quincena', bud_per_mes: 'por mes', spend_left_periods: 'Te quedan {amount} entre todos tus períodos.', spend_x_periods: 'Cada categoría se reparte según su propio período:', spend_x_cat: '{cat} ({per}): quedan {left} ÷ {days} días = {daily} hoy', bud_period_aria: 'Período del límite de {cat}', nav_gastos: 'Gastos', nav_presupuesto: 'Presupuesto', nav_ajustes: 'Ajustes', ob_bio_label: 'Entrar con huella (si creo un PIN)', ob_bio_label_faceid: 'Entrar con Face ID (si creo un PIN)', ob_bio_label_generic: 'Entrar con datos biométricos (si creo un PIN)', panel_vs_title: '📊 Este mes vs. el mes pasado', panel_vs_empty: 'Aún no hay datos del mes pasado para comparar.', panel_vs_cur: 'Este mes', panel_vs_prev: 'Mes pasado', panel_week: 'Sem. {n}', panel_vs_up: '⬆ Llevas {amount} más que en el mismo tramo del mes pasado ({pct}%)', panel_vs_down: '⬇ Llevas {amount} menos que en el mismo tramo del mes pasado ({pct}%)', panel_vs_same: 'Vas igual que en el mismo tramo del mes pasado.', panel_top_title: '🏆 Categorías con más gasto del mes', panel_top_empty: 'Este mes todavía no hay gastos.', panel_flow_title: '💵 Flujo de caja', panel_flow_empty: 'Cuando tengas movimientos de varios meses, aquí verás cómo entra y sale tu dinero.', panel_flow_in: 'Ingresos', panel_flow_out: 'Gastos', panel_flow_net: 'Neto: {amount}', panel_bc_title: '🎯 Avance de tus topes', panel_bc_budget: 'Presupuesto', panel_bc_spent: 'Gastado', panel_bc_left: 'Queda', panel_bc_empty: 'Aún no tienes topes por categoría: escribe uno en la lista y aquí verás su avance.'
 },
 en: {
+  sec_ataque: "Attack plan",
+  c109_secdesc_ataque: "Your year week by week: expenses, savings and debts",
+  atk128_home_btn: "🎯 Attack plan",
+  atk128_sub: "Every paycheck has a mission: check off what you solved each week and the year total adds itself up.",
+  atk128_setup_title: "Create your attack plan",
+  atk128_year: "Plan year",
+  atk128_income: "Weekly income ($)",
+  atk128_kind_gasto: "Expenses",
+  atk128_kind_ahorro: "Savings",
+  atk128_kind_deuda: "Debts",
+  atk128_add_row: "＋ Add row",
+  atk128_diff_ok: "✓ Perfect balance: expenses + savings + debts = your income.",
+  atk128_diff_missing: "You still need to assign {amount} to match your income.",
+  atk128_diff_over: "You are over by {amount}: lower a row.",
+  atk128_create: "Create my year plan",
+  atk128_example_note: "Editable example: adjust every row to your life. Debts come from “My debts” if you already listed them.",
+  atk128_week: "Week {n}",
+  atk128_done_on: "Done on {date}",
+  atk128_add_week_row: "＋ Row in this week",
+  atk128_edit_title: "Edit row",
+  atk128_new_title: "New row",
+  atk128_register_also: "Also record it",
+  atk128_registered: "Recorded ✓",
+  atk128_register_confirm: "Also record “{name}” for {amount} in your movements? Only once, to avoid duplicates.",
+  atk128_total_year: "Year total",
+  atk128_total_done: "Added up: {done} of {goal} ({pct}%)",
+  atk128_total_left: "Still to go: {amount}",
+  atk128_month_line: "{month}: {done} · running total {accum}",
+  atk128_delete_plan: "Delete this plan",
+  atk128_delete_confirm: "Delete your whole attack plan? Anything already recorded in your movements stays.",
+  atk128_extra_week: "5th paycheck this month: extra week / bonus 🎉",
+  atk128_key: "{pct}% of the year done",
+  atk128_key_none: "Build your week-by-week plan",
+  atk128_created: "Plan created! Attack it week by week 🎯",
+  atk128_empty_week: "No rows this week.",
+  atk128_fondo: "Debts / fund",
+  atk128_p_seguro: "Insurance",
+  atk128_p_telefono: "Phone",
+  atk128_p_inversion: "Investing",
+  atk128_p_vacaciones: "Vacation",
+  atk128_progress_line: "{name}: {done} of {goal} ({pct}%)",
+  atk128_week_total: "Week: {done} of {goal}",
+  atk128_kind_total: "{kind}: {done} of {goal}",
+  atk128_p_renta: "Rent",
+  atk128_p_comida: "Food",
   cat_Transferencias: 'Transfers',
   c99_key_net_month: 'Net this month: {amount}',
   c99_daily_btn: '✨ My phrase of the day',
@@ -3160,6 +3300,51 @@ en: {
   ob_signin_btn: 'I already have an account · Sign in', ob_signin_help: 'Sign in with your email and your data comes down on its own.', ob_signin_back: 'Back', ob_exp_amount_ph: 'Amount (e.g. 25.00)', ob_exp_add: 'Log my first expense', ob_exp_done: '✓ Logged! That is how easy it is to record an expense.', ob_fix_title: 'Your fixed payments and your budget', ob_fix_text: 'Add the payments that repeat every month (rent, phone, subscriptions). With them, PETO Finanzas builds your budget and works out how much you can spend today. You can add more any time.', ob_fix_name_ph: 'Name (e.g. Rent)', ob_fix_day_ph: 'Day (1-31)', ob_fix_add: '＋ Add fixed payment', ob_fix_added: '✓ Fixed payment added. Add another or keep going.', ob_goal_title: 'Your savings goal', ob_goal_text: 'Give your first goal a name and an amount (for example, your emergency fund). Saving toward a clear goal is much easier.', ob_goal_name_ph: 'Name (e.g. Emergency fund)', ob_goal_target_ph: 'Goal amount (e.g. 1,000)', ob_goal_add: 'Create my goal', ob_goal_added: '✓ Goal created! You will find it under Savings.', ob_san_title: 'The san: save as a group', ob_san_text: 'The san (tanda, cundina, susu) is the classic group savings circle: everyone chips in every week and each person takes the pot on their turn. PETO Finanzas keeps the order, the turns and the receipts with no notebooks.', ob_san_btn: 'Create my san when I finish', ob_bank_title: 'Connect your bank', ob_bank_text: 'If you like, connect your bank so your transactions come in on their own and your balances are always up to date. It is optional: do it when you finish the welcome, or later in Settings.', ob_bank_btn: 'I want to connect my bank', ob_pod_title: 'Learn with the podcast', ob_pod_text: '“Personal Finance”, the PETO Finanzas podcast: episodes in Spanish with Lucía and Marco, with examples and concrete steps for your money. Listen inside the app.', ob_pod_btn: 'See the podcast when I finish', ob_bell_title: 'Turn on your reminders', ob_bell_text: 'Get a heads-up when a fixed payment is about to be due, plus your daily summary. Nothing slips by.', ob_bell_btn: 'Turn on reminders', ob_bell_done: '✓ Reminders turned on.', ob_cloud_btn: 'Create my account when I finish', ob_pending_ok: '✓ Done! When you finish the welcome, I will take you straight there.', ob_pending_btn: '✓ Opens when you finish', spend_ctx_below: 'You are {amount} below last month’s pace', spend_ctx_above: 'You are {amount} above last month’s pace', spend_ctx_bank: 'Bank connected', sec_card_title: 'Security', sec_card_read: 'Read-only bank connection: we can never move your money', sec_card_enc: 'Your data travels and is stored encrypted', sec_card_lock: 'PIN and fingerprint lock', sec_card_lock_faceid: 'PIN and Face ID lock', sec_card_lock_generic: 'PIN and biometric lock', bud_per_semana: 'per week', bud_per_quincena: 'per two weeks', bud_per_mes: 'per month', spend_left_periods: 'You have {amount} left across all your periods.', spend_x_periods: 'Each category is spread over its own period:', spend_x_cat: '{cat} ({per}): {left} left ÷ {days} days = {daily} today', bud_period_aria: 'Limit period for {cat}', nav_gastos: 'Expenses', nav_presupuesto: 'Budget', nav_ajustes: 'Settings', ob_bio_label: 'Unlock with fingerprint (if I create a PIN)', ob_bio_label_faceid: 'Get in with Face ID (if I create a PIN)', ob_bio_label_generic: 'Get in with biometrics (if I create a PIN)', panel_vs_title: '📊 This month vs. last month', panel_vs_empty: 'There is no data from last month to compare yet.', panel_vs_cur: 'This month', panel_vs_prev: 'Last month', panel_week: 'Wk {n}', panel_vs_up: '⬆ You are {amount} above the same stretch of last month ({pct}%)', panel_vs_down: '⬇ You are {amount} below the same stretch of last month ({pct}%)', panel_vs_same: 'You are even with the same stretch of last month.', panel_top_title: '🏆 Top spending categories this month', panel_top_empty: 'No expenses yet this month.', panel_flow_title: '💵 Cash flow', panel_flow_empty: 'Once you have transactions across several months, here you will see how your money comes and goes.', panel_flow_in: 'Income', panel_flow_out: 'Expenses', panel_flow_net: 'Net: {amount}', panel_bc_title: '🎯 Your limits at a glance', panel_bc_budget: 'Budget', panel_bc_spent: 'Spent', panel_bc_left: 'Left', panel_bc_empty: 'You have no per-category limits yet: set one in the list and its progress will show here.'
 },
 it: {
+  sec_ataque: "Piano d'attacco",
+  c109_secdesc_ataque: "Il tuo anno settimana per settimana: spese, risparmi e debiti",
+  atk128_home_btn: "🎯 Piano d'attacco",
+  atk128_sub: "Ogni stipendio ha una missione: segna ciò che hai risolto ogni settimana e il totale dell'anno si somma da solo.",
+  atk128_setup_title: "Crea il tuo piano d'attacco",
+  atk128_year: "Anno del piano",
+  atk128_income: "Entrata settimanale ($)",
+  atk128_kind_gasto: "Spese",
+  atk128_kind_ahorro: "Risparmi",
+  atk128_kind_deuda: "Debiti",
+  atk128_add_row: "＋ Aggiungi riga",
+  atk128_diff_ok: "✓ Perfetto: spese + risparmi + debiti = la tua entrata.",
+  atk128_diff_missing: "Ti mancano {amount} da assegnare per quadrare.",
+  atk128_diff_over: "Hai superato di {amount}: abbassa una riga.",
+  atk128_create: "Crea il mio piano dell'anno",
+  atk128_example_note: "Esempio modificabile: adatta ogni riga alla tua vita. I debiti vengono da «I miei debiti» se li hai già annotati.",
+  atk128_week: "Settimana {n}",
+  atk128_done_on: "Fatto il {date}",
+  atk128_add_week_row: "＋ Riga in questa settimana",
+  atk128_edit_title: "Modifica riga",
+  atk128_new_title: "Nuova riga",
+  atk128_register_also: "Registra anche",
+  atk128_registered: "Registrato ✓",
+  atk128_register_confirm: "Registrare anche «{name}» per {amount} nei tuoi movimenti? Solo una volta, per non duplicare.",
+  atk128_total_year: "Totale dell'anno",
+  atk128_total_done: "Somma: {done} di {goal} ({pct}%)",
+  atk128_total_left: "Ti manca: {amount}",
+  atk128_month_line: "{month}: {done} · accumulato {accum}",
+  atk128_delete_plan: "Elimina questo piano",
+  atk128_delete_confirm: "Eliminare tutto il piano d'attacco? Ciò che è già registrato nei movimenti resta.",
+  atk128_extra_week: "5° stipendio questo mese: settimana extra / bonus 🎉",
+  atk128_key: "{pct}% dell'anno fatto",
+  atk128_key_none: "Crea il tuo piano settimanale",
+  atk128_created: "Piano creato! Attaccalo settimana per settimana 🎯",
+  atk128_empty_week: "Nessuna riga questa settimana.",
+  atk128_fondo: "Debiti / fondo",
+  atk128_p_seguro: "Assicurazione",
+  atk128_p_telefono: "Telefono",
+  atk128_p_inversion: "Investimenti",
+  atk128_p_vacaciones: "Vacanze",
+  atk128_progress_line: "{name}: {done} di {goal} ({pct}%)",
+  atk128_week_total: "Settimana: {done} di {goal}",
+  atk128_kind_total: "{kind}: {done} di {goal}",
+  atk128_p_renta: "Affitto",
+  atk128_p_comida: "Cibo",
   cat_Transferencias: 'Trasferimenti',
   c99_key_net_month: 'Netto del mese: {amount}',
   c99_daily_btn: '✨ La mia frase del giorno',
@@ -4237,6 +4422,51 @@ it: {
   ob_signin_btn: 'Ho già un account · Accedi', ob_signin_help: 'Entra con la tua email e i tuoi dati scendono da soli.', ob_signin_back: 'Indietro', ob_exp_amount_ph: 'Importo (es. 25,00)', ob_exp_add: 'Registra la mia prima spesa', ob_exp_done: '✓ Registrata! Registrare una spesa è così facile.', ob_fix_title: 'I tuoi pagamenti fissi e il tuo budget', ob_fix_text: 'Aggiungi i pagamenti che si ripetono ogni mese (affitto, telefono, abbonamenti). Con essi, PETO Finanzas crea il tuo budget e calcola quanto puoi spendere oggi. Puoi aggiungerne altri quando vuoi.', ob_fix_name_ph: 'Nome (es. Affitto)', ob_fix_day_ph: 'Giorno (1-31)', ob_fix_add: '＋ Aggiungi pagamento fisso', ob_fix_added: '✓ Pagamento fisso aggiunto. Aggiungine un altro o continua.', ob_goal_title: 'Il tuo obiettivo di risparmio', ob_goal_text: 'Dai un nome e un importo al tuo primo obiettivo (per esempio, il tuo fondo di emergenza). Risparmiare con un obiettivo chiaro è molto più facile.', ob_goal_name_ph: 'Nome (es. Fondo di emergenza)', ob_goal_target_ph: 'Importo obiettivo (es. 1.000)', ob_goal_add: 'Crea il mio obiettivo', ob_goal_added: '✓ Obiettivo creato! Lo trovi in Risparmi.', ob_san_title: 'Il san: risparmia in gruppo', ob_san_text: 'Il san (tanda, cundina, susu) è il classico cerchio di risparmio di gruppo: tutti contribuiscono ogni settimana e ognuno riceve il fondo al suo turno. PETO Finanzas gestisce ordine, turni e ricevute senza quaderni.', ob_san_btn: 'Crea il mio san alla fine', ob_bank_title: 'Collega la tua banca', ob_bank_text: 'Se vuoi, collega la tua banca così i movimenti entrano da soli e i saldi sono sempre aggiornati. È facoltativo: fallo alla fine del benvenuto o più tardi in Impostazioni.', ob_bank_btn: 'Voglio collegare la mia banca', ob_pod_title: 'Impara con il podcast', ob_pod_text: '«Finanze Personali», il podcast di PETO Finanzas: episodi in spagnolo con Lucía e Marco, con esempi e passi concreti per i tuoi soldi. Ascoltalo dentro l’app.', ob_pod_btn: 'Vedi il podcast alla fine', ob_bell_title: 'Attiva i promemoria', ob_bell_text: 'Ricevi un avviso quando un pagamento fisso sta per scadere e il riepilogo della giornata. Così non ti sfugge nulla.', ob_bell_btn: 'Attiva i promemoria', ob_bell_done: '✓ Promemoria attivati.', ob_cloud_btn: 'Crea il mio account alla fine', ob_pending_ok: '✓ Fatto! Alla fine del benvenuto ti porto subito lì.', ob_pending_btn: '✓ Si apre alla fine', spend_ctx_below: 'Sei {amount} sotto il ritmo del mese scorso', spend_ctx_above: 'Sei {amount} sopra il ritmo del mese scorso', spend_ctx_bank: 'Banca collegata', sec_card_title: 'Sicurezza', sec_card_read: 'Connessione bancaria in sola lettura: non possiamo mai muovere i tuoi soldi', sec_card_enc: 'I tuoi dati viaggiano e sono salvati cifrati', sec_card_lock: 'Blocco con PIN e impronta', sec_card_lock_faceid: 'Blocco con PIN e Face ID', sec_card_lock_generic: 'Blocco con PIN e dati biometrici', bud_per_semana: 'a settimana', bud_per_quincena: 'ogni due settimane', bud_per_mes: 'al mese', spend_left_periods: 'Ti restano {amount} tra tutti i tuoi periodi.', spend_x_periods: 'Ogni categoria si distribuisce sul suo periodo:', spend_x_cat: '{cat} ({per}): restano {left} ÷ {days} giorni = {daily} oggi', bud_period_aria: 'Periodo del limite per {cat}', nav_gastos: 'Spese', nav_presupuesto: 'Budget', nav_ajustes: 'Impostazioni', ob_bio_label: 'Accedi con l’impronta (se creo un PIN)', ob_bio_label_faceid: 'Entra con Face ID (se creo un PIN)', ob_bio_label_generic: 'Entra con i dati biometrici (se creo un PIN)', panel_vs_title: '📊 Questo mese vs. il mese scorso', panel_vs_empty: 'Non ci sono ancora dati del mese scorso da confrontare.', panel_vs_cur: 'Questo mese', panel_vs_prev: 'Mese scorso', panel_week: 'Sett. {n}', panel_vs_up: '⬆ Sei {amount} sopra lo stesso tratto del mese scorso ({pct}%)', panel_vs_down: '⬇ Sei {amount} sotto lo stesso tratto del mese scorso ({pct}%)', panel_vs_same: 'Sei in pari con lo stesso tratto del mese scorso.', panel_top_title: '🏆 Categorie con più spese del mese', panel_top_empty: 'Questo mese non ci sono ancora spese.', panel_flow_title: '💵 Flusso di cassa', panel_flow_empty: 'Quando avrai movimenti di più mesi, qui vedrai come entra ed esce il tuo denaro.', panel_flow_in: 'Entrate', panel_flow_out: 'Spese', panel_flow_net: 'Netto: {amount}', panel_bc_title: '🎯 Avanzamento dei tuoi tetti', panel_bc_budget: 'Budget', panel_bc_spent: 'Speso', panel_bc_left: 'Resta', panel_bc_empty: 'Non hai ancora tetti per categoria: scrivine uno nella lista e qui vedrai il suo avanzamento.'
 },
 pt: {
+  sec_ataque: "Plano de ataque",
+  c109_secdesc_ataque: "Seu ano semana a semana: gastos, poupança e dívidas",
+  atk128_home_btn: "🎯 Plano de ataque",
+  atk128_sub: "Cada pagamento tem uma missão: marque o que resolveu cada semana e o total do ano soma sozinho.",
+  atk128_setup_title: "Crie seu plano de ataque",
+  atk128_year: "Ano do plano",
+  atk128_income: "Renda semanal ($)",
+  atk128_kind_gasto: "Gastos",
+  atk128_kind_ahorro: "Poupança",
+  atk128_kind_deuda: "Dívidas",
+  atk128_add_row: "＋ Adicionar linha",
+  atk128_diff_ok: "✓ Fecha perfeito: gastos + poupança + dívidas = sua renda.",
+  atk128_diff_missing: "Faltam atribuir {amount} para fechar com sua renda.",
+  atk128_diff_over: "Passou {amount}: baixe alguma linha.",
+  atk128_create: "Criar meu plano do ano",
+  atk128_example_note: "Exemplo editável: ajuste cada linha à sua vida. As dívidas vêm de «Minhas dívidas» se já as anotou.",
+  atk128_week: "Semana {n}",
+  atk128_done_on: "Resolvido em {date}",
+  atk128_add_week_row: "＋ Linha nesta semana",
+  atk128_edit_title: "Editar linha",
+  atk128_new_title: "Nova linha",
+  atk128_register_also: "Registrar também",
+  atk128_registered: "Registrado ✓",
+  atk128_register_confirm: "Registrar também «{name}» por {amount} nos seus movimentos? Só uma vez, para não duplicar.",
+  atk128_total_year: "Total do ano",
+  atk128_total_done: "Somado: {done} de {goal} ({pct}%)",
+  atk128_total_left: "Falta: {amount}",
+  atk128_month_line: "{month}: {done} · acumulado {accum}",
+  atk128_delete_plan: "Apagar este plano",
+  atk128_delete_confirm: "Apagar todo o plano de ataque? O que já foi registrado nos movimentos fica.",
+  atk128_extra_week: "5.º pagamento neste mês: semana extra / bônus 🎉",
+  atk128_key: "{pct}% do ano resolvido",
+  atk128_key_none: "Monte seu plano semana a semana",
+  atk128_created: "Plano criado! Ataque semana a semana 🎯",
+  atk128_empty_week: "Sem linhas nesta semana.",
+  atk128_fondo: "Dívidas / fundo",
+  atk128_p_seguro: "Seguro",
+  atk128_p_telefono: "Telefone",
+  atk128_p_inversion: "Investimento",
+  atk128_p_vacaciones: "Férias",
+  atk128_progress_line: "{name}: {done} de {goal} ({pct}%)",
+  atk128_week_total: "Semana: {done} de {goal}",
+  atk128_kind_total: "{kind}: {done} de {goal}",
+  atk128_p_renta: "Aluguel",
+  atk128_p_comida: "Comida",
   cat_Transferencias: 'Transferências',
   c99_key_net_month: 'Líquido do mês: {amount}',
   c99_daily_btn: '✨ Minha frase do dia',
@@ -5314,6 +5544,51 @@ pt: {
   ob_signin_btn: 'Já tenho conta · Entrar', ob_signin_help: 'Entre com seu e-mail e seus dados descem sozinhos.', ob_signin_back: 'Voltar', ob_exp_amount_ph: 'Valor (ex. 25,00)', ob_exp_add: 'Registrar minha primeira despesa', ob_exp_done: '✓ Registrado! É assim de fácil registrar uma despesa.', ob_fix_title: 'Seus pagamentos fixos e seu orçamento', ob_fix_text: 'Adicione os pagamentos que se repetem todo mês (aluguel, telefone, assinaturas). Com eles, o PETO Finanzas monta seu orçamento e calcula quanto você pode gastar hoje. Você pode adicionar mais quando quiser.', ob_fix_name_ph: 'Nome (ex. Aluguel)', ob_fix_day_ph: 'Dia (1-31)', ob_fix_add: '＋ Adicionar pagamento fixo', ob_fix_added: '✓ Pagamento fixo adicionado. Adicione outro ou continue.', ob_goal_title: 'Sua meta de economia', ob_goal_text: 'Dê um nome e um valor à sua primeira meta (por exemplo, sua reserva de emergência). Economizar com uma meta clara é muito mais fácil.', ob_goal_name_ph: 'Nome (ex. Reserva de emergência)', ob_goal_target_ph: 'Valor da meta (ex. 1.000)', ob_goal_add: 'Criar minha meta', ob_goal_added: '✓ Meta criada! Você a verá em Economias.', ob_san_title: 'O san: economize em grupo', ob_san_text: 'O san (tanda, cundina, susu) é o círculo de economia em grupo de sempre: todos contribuem toda semana e cada um recebe o pote na sua vez. O PETO Finanzas cuida da ordem, das vezes e dos recibos, sem cadernos.', ob_san_btn: 'Criar meu san ao terminar', ob_bank_title: 'Conecte seu banco', ob_bank_text: 'Se quiser, conecte seu banco para que suas movimentações entrem sozinhas e seus saldos estejam sempre atualizados. É opcional: faça ao terminar as boas-vindas ou depois em Ajustes.', ob_bank_btn: 'Quero conectar meu banco', ob_pod_title: 'Aprenda com o podcast', ob_pod_text: '«Finanças Pessoais», o podcast do PETO Finanzas: episódios em espanhol com Lucía e Marco, com exemplos e passos concretos para o seu dinheiro. Ouça dentro do app.', ob_pod_btn: 'Ver o podcast ao terminar', ob_bell_title: 'Ative seus lembretes', ob_bell_text: 'Receba avisos quando um pagamento fixo estiver para vencer e o resumo do seu dia. Assim nada passa batido.', ob_bell_btn: 'Ativar lembretes', ob_bell_done: '✓ Lembretes ativados.', ob_cloud_btn: 'Criar minha conta ao terminar', ob_pending_ok: '✓ Pronto! Ao terminar as boas-vindas, levo você direto para lá.', ob_pending_btn: '✓ Abre ao terminar', spend_ctx_below: 'Você está {amount} abaixo do ritmo do mês passado', spend_ctx_above: 'Você está {amount} acima do ritmo do mês passado', spend_ctx_bank: 'Banco conectado', sec_card_title: 'Segurança', sec_card_read: 'Conexão bancária somente leitura: nunca podemos mover seu dinheiro', sec_card_enc: 'Seus dados viajam e são guardados criptografados', sec_card_lock: 'Bloqueio com PIN e impressão digital', sec_card_lock_faceid: 'Bloqueio com PIN e Face ID', sec_card_lock_generic: 'Bloqueio com PIN e dados biométricos', bud_per_semana: 'por semana', bud_per_quincena: 'por quinzena', bud_per_mes: 'por mês', spend_left_periods: 'Restam {amount} entre todos os seus períodos.', spend_x_periods: 'Cada categoria é dividida conforme seu próprio período:', spend_x_cat: '{cat} ({per}): restam {left} ÷ {days} dias = {daily} hoje', bud_period_aria: 'Período do limite de {cat}', nav_gastos: 'Gastos', nav_presupuesto: 'Orçamento', nav_ajustes: 'Ajustes', ob_bio_label: 'Entrar com digital (se eu criar um PIN)', ob_bio_label_faceid: 'Entrar com Face ID (se eu criar um PIN)', ob_bio_label_generic: 'Entrar com dados biométricos (se eu criar um PIN)', panel_vs_title: '📊 Este mês vs. o mês passado', panel_vs_empty: 'Ainda não há dados do mês passado para comparar.', panel_vs_cur: 'Este mês', panel_vs_prev: 'Mês passado', panel_week: 'Sem. {n}', panel_vs_up: '⬆ Você está {amount} acima do mesmo trecho do mês passado ({pct}%)', panel_vs_down: '⬇ Você está {amount} abaixo do mesmo trecho do mês passado ({pct}%)', panel_vs_same: 'Você está igual ao mesmo trecho do mês passado.', panel_top_title: '🏆 Categorias com mais gastos do mês', panel_top_empty: 'Este mês ainda não há gastos.', panel_flow_title: '💵 Fluxo de caixa', panel_flow_empty: 'Quando você tiver movimentações de vários meses, aqui verá como seu dinheiro entra e sai.', panel_flow_in: 'Receitas', panel_flow_out: 'Gastos', panel_flow_net: 'Líquido: {amount}', panel_bc_title: '🎯 Progresso dos seus limites', panel_bc_budget: 'Orçamento', panel_bc_spent: 'Gasto', panel_bc_left: 'Resta', panel_bc_empty: 'Você ainda não tem limites por categoria: defina um na lista e o progresso aparecerá aqui.'
 },
 fr: {
+  sec_ataque: "Plan d'attaque",
+  c109_secdesc_ataque: "Votre année semaine par semaine : dépenses, épargne et dettes",
+  atk128_home_btn: "🎯 Plan d'attaque",
+  atk128_sub: "Chaque paie a une mission : cochez ce que vous avez réglé chaque semaine et le total de l'année s'additionne tout seul.",
+  atk128_setup_title: "Créez votre plan d'attaque",
+  atk128_year: "Année du plan",
+  atk128_income: "Revenu hebdomadaire ($)",
+  atk128_kind_gasto: "Dépenses",
+  atk128_kind_ahorro: "Épargne",
+  atk128_kind_deuda: "Dettes",
+  atk128_add_row: "＋ Ajouter une ligne",
+  atk128_diff_ok: "✓ Parfait : dépenses + épargne + dettes = votre revenu.",
+  atk128_diff_missing: "Il reste {amount} à répartir pour équilibrer.",
+  atk128_diff_over: "Vous dépassez de {amount} : baissez une ligne.",
+  atk128_create: "Créer mon plan de l'année",
+  atk128_example_note: "Exemple modifiable : adaptez chaque ligne à votre vie. Les dettes viennent de « Mes dettes » si vous les avez déjà notées.",
+  atk128_week: "Semaine {n}",
+  atk128_done_on: "Fait le {date}",
+  atk128_add_week_row: "＋ Ligne cette semaine",
+  atk128_edit_title: "Modifier la ligne",
+  atk128_new_title: "Nouvelle ligne",
+  atk128_register_also: "Enregistrer aussi",
+  atk128_registered: "Enregistré ✓",
+  atk128_register_confirm: "Enregistrer aussi « {name} » pour {amount} dans vos mouvements ? Une seule fois, pour éviter les doublons.",
+  atk128_total_year: "Total de l'année",
+  atk128_total_done: "Additionné : {done} sur {goal} ({pct} %)",
+  atk128_total_left: "Il reste : {amount}",
+  atk128_month_line: "{month} : {done} · cumul {accum}",
+  atk128_delete_plan: "Supprimer ce plan",
+  atk128_delete_confirm: "Supprimer tout votre plan d'attaque ? Ce qui est déjà enregistré dans vos mouvements reste.",
+  atk128_extra_week: "5e paie ce mois-ci : semaine extra / bonus 🎉",
+  atk128_key: "{pct} % de l'année réglé",
+  atk128_key_none: "Créez votre plan semaine par semaine",
+  atk128_created: "Plan créé ! Attaquez semaine par semaine 🎯",
+  atk128_empty_week: "Aucune ligne cette semaine.",
+  atk128_fondo: "Dettes / fonds",
+  atk128_p_seguro: "Assurance",
+  atk128_p_telefono: "Téléphone",
+  atk128_p_inversion: "Investissement",
+  atk128_p_vacaciones: "Vacances",
+  atk128_progress_line: "{name} : {done} sur {goal} ({pct} %)",
+  atk128_week_total: "Semaine : {done} sur {goal}",
+  atk128_kind_total: "{kind} : {done} sur {goal}",
+  atk128_p_renta: "Loyer",
+  atk128_p_comida: "Nourriture",
   cat_Transferencias: 'Virements',
   c99_key_net_month: 'Net du mois : {amount}',
   c99_daily_btn: '✨ Ma phrase du jour',
@@ -6391,6 +6666,51 @@ fr: {
   ob_signin_btn: 'J’ai déjà un compte · Se connecter', ob_signin_help: 'Connecte-toi avec ton e-mail et tes données descendent toutes seules.', ob_signin_back: 'Retour', ob_exp_amount_ph: 'Montant (ex. 25,00)', ob_exp_add: 'Noter ma première dépense', ob_exp_done: '✓ Notée ! Enregistrer une dépense, c’est aussi simple que ça.', ob_fix_title: 'Vos paiements fixes et votre budget', ob_fix_text: 'Ajoutez les paiements qui se répètent chaque mois (loyer, téléphone, abonnements). Avec eux, PETO Finanzas construit votre budget et calcule ce que vous pouvez dépenser aujourd’hui. Vous pourrez en ajouter d’autres quand vous voulez.', ob_fix_name_ph: 'Nom (ex. Loyer)', ob_fix_day_ph: 'Jour (1-31)', ob_fix_add: '＋ Ajouter un paiement fixe', ob_fix_added: '✓ Paiement fixe ajouté. Ajoutez-en un autre ou continuez.', ob_goal_title: 'Votre objectif d’épargne', ob_goal_text: 'Donnez un nom et un montant à votre premier objectif (par exemple, votre fonds d’urgence). Épargner avec un objectif clair est bien plus facile.', ob_goal_name_ph: 'Nom (ex. Fonds d’urgence)', ob_goal_target_ph: 'Montant visé (ex. 1 000)', ob_goal_add: 'Créer mon objectif', ob_goal_added: '✓ Objectif créé ! Vous le trouverez dans Épargne.', ob_san_title: 'Le san : épargner en groupe', ob_san_text: 'Le san (tanda, cundina, susu) est le cercle d’épargne en groupe de toujours : tout le monde cotise chaque semaine et chacun reçoit le pot à son tour. PETO Finanzas garde l’ordre, les tours et les reçus sans cahiers.', ob_san_btn: 'Créer mon san à la fin', ob_bank_title: 'Connectez votre banque', ob_bank_text: 'Si vous voulez, connectez votre banque pour que vos opérations arrivent toutes seules et que vos soldes soient toujours à jour. C’est facultatif : à la fin de l’accueil ou plus tard dans Réglages.', ob_bank_btn: 'Je veux connecter ma banque', ob_pod_title: 'Apprenez avec le podcast', ob_pod_text: '« Finances personnelles », le podcast de PETO Finanzas : des épisodes en espagnol avec Lucía et Marco, des exemples et des étapes concrètes pour votre argent. Écoutez-le dans l’app.', ob_pod_btn: 'Voir le podcast à la fin', ob_bell_title: 'Activez vos rappels', ob_bell_text: 'Recevez un avis quand un paiement fixe approche de son échéance, plus votre résumé du jour. Rien ne vous échappe.', ob_bell_btn: 'Activer les rappels', ob_bell_done: '✓ Rappels activés.', ob_cloud_btn: 'Créer mon compte à la fin', ob_pending_ok: '✓ C’est noté ! À la fin de l’accueil, je vous y emmène directement.', ob_pending_btn: '✓ S’ouvre à la fin', spend_ctx_below: 'Vous êtes {amount} sous le rythme du mois dernier', spend_ctx_above: 'Vous êtes {amount} au-dessus du rythme du mois dernier', spend_ctx_bank: 'Banque connectée', sec_card_title: 'Sécurité', sec_card_read: 'Connexion bancaire en lecture seule : nous ne pouvons jamais déplacer votre argent', sec_card_enc: 'Vos données voyagent et sont stockées chiffrées', sec_card_lock: 'Verrouillage par code PIN et empreinte', sec_card_lock_faceid: 'Verrouillage par code PIN et Face ID', sec_card_lock_generic: 'Verrouillage par code PIN et données biométriques', bud_per_semana: 'par semaine', bud_per_quincena: 'par quinzaine', bud_per_mes: 'par mois', spend_left_periods: 'Il vous reste {amount} sur toutes vos périodes.', spend_x_periods: 'Chaque catégorie se répartit sur sa propre période :', spend_x_cat: '{cat} ({per}) : {left} restants ÷ {days} jours = {daily} aujourd’hui', bud_period_aria: 'Période de la limite pour {cat}', nav_gastos: 'Dépenses', nav_presupuesto: 'Budget', nav_ajustes: 'Réglages', ob_bio_label: 'Entrer par empreinte (si je crée un PIN)', ob_bio_label_faceid: 'Entrer avec Face ID (si je crée un PIN)', ob_bio_label_generic: 'Entrer avec vos données biométriques (si je crée un PIN)', panel_vs_title: '📊 Ce mois-ci vs le mois dernier', panel_vs_empty: 'Il n’y a pas encore de données du mois dernier à comparer.', panel_vs_cur: 'Ce mois-ci', panel_vs_prev: 'Mois dernier', panel_week: 'Sem. {n}', panel_vs_up: '⬆ Vous êtes {amount} au-dessus de la même période du mois dernier ({pct}%)', panel_vs_down: '⬇ Vous êtes {amount} au-dessous de la même période du mois dernier ({pct}%)', panel_vs_same: 'Vous êtes au même niveau que la même période du mois dernier.', panel_top_title: '🏆 Catégories les plus dépensières du mois', panel_top_empty: 'Aucune dépense ce mois-ci pour le moment.', panel_flow_title: '💵 Flux de trésorerie', panel_flow_empty: 'Quand vous aurez des mouvements sur plusieurs mois, vous verrez ici comment votre argent entre et sort.', panel_flow_in: 'Revenus', panel_flow_out: 'Dépenses', panel_flow_net: 'Net : {amount}', panel_bc_title: '🎯 Avancement de vos plafonds', panel_bc_budget: 'Budget', panel_bc_spent: 'Dépensé', panel_bc_left: 'Reste', panel_bc_empty: 'Vous n’avez pas encore de plafond par catégorie : définissez-en un dans la liste et son avancement s’affichera ici.'
 },
 de: {
+  sec_ataque: "Angriffsplan",
+  c109_secdesc_ataque: "Dein Jahr Woche für Woche: Ausgaben, Sparen und Schulden",
+  atk128_home_btn: "🎯 Angriffsplan",
+  atk128_sub: "Jeder Lohn hat eine Mission: Hake ab, was du jede Woche geschafft hast, und die Jahressumme zählt sich selbst.",
+  atk128_setup_title: "Erstelle deinen Angriffsplan",
+  atk128_year: "Planjahr",
+  atk128_income: "Wöchentliches Einkommen ($)",
+  atk128_kind_gasto: "Ausgaben",
+  atk128_kind_ahorro: "Sparen",
+  atk128_kind_deuda: "Schulden",
+  atk128_add_row: "＋ Zeile hinzufügen",
+  atk128_diff_ok: "✓ Perfekt: Ausgaben + Sparen + Schulden = dein Einkommen.",
+  atk128_diff_missing: "Es fehlen noch {amount} zu verteilen.",
+  atk128_diff_over: "Du bist {amount} drüber: Senke eine Zeile.",
+  atk128_create: "Meinen Jahresplan erstellen",
+  atk128_example_note: "Bearbeitbares Beispiel: Passe jede Zeile an dein Leben an. Schulden kommen aus «Meine Schulden», wenn du sie schon notiert hast.",
+  atk128_week: "Woche {n}",
+  atk128_done_on: "Erledigt am {date}",
+  atk128_add_week_row: "＋ Zeile in dieser Woche",
+  atk128_edit_title: "Zeile bearbeiten",
+  atk128_new_title: "Neue Zeile",
+  atk128_register_also: "Auch eintragen",
+  atk128_registered: "Eingetragen ✓",
+  atk128_register_confirm: "«{name}» für {amount} auch in deinen Bewegungen eintragen? Nur einmal, um Duplikate zu vermeiden.",
+  atk128_total_year: "Jahressumme",
+  atk128_total_done: "Summiert: {done} von {goal} ({pct}%)",
+  atk128_total_left: "Noch offen: {amount}",
+  atk128_month_line: "{month}: {done} · kumuliert {accum}",
+  atk128_delete_plan: "Diesen Plan löschen",
+  atk128_delete_confirm: "Deinen ganzen Angriffsplan löschen? Was schon in deinen Bewegungen steht, bleibt.",
+  atk128_extra_week: "5. Lohn in diesem Monat: Extra-Woche / Bonus 🎉",
+  atk128_key: "{pct}% des Jahres erledigt",
+  atk128_key_none: "Baue deinen Wochenplan",
+  atk128_created: "Plan erstellt! Woche für Woche angreifen 🎯",
+  atk128_empty_week: "Keine Zeilen in dieser Woche.",
+  atk128_fondo: "Schulden / Fonds",
+  atk128_p_seguro: "Versicherung",
+  atk128_p_telefono: "Telefon",
+  atk128_p_inversion: "Investieren",
+  atk128_p_vacaciones: "Urlaub",
+  atk128_progress_line: "{name}: {done} von {goal} ({pct}%)",
+  atk128_week_total: "Woche: {done} von {goal}",
+  atk128_kind_total: "{kind}: {done} von {goal}",
+  atk128_p_renta: "Miete",
+  atk128_p_comida: "Essen",
   cat_Transferencias: 'Überweisungen',
   c99_key_net_month: 'Netto diesen Monat: {amount}',
   c99_daily_btn: '✨ Mein Satz des Tages',
@@ -7468,6 +7788,51 @@ de: {
   ob_signin_btn: 'Ich habe schon ein Konto · Anmelden', ob_signin_help: 'Melde dich mit deiner E-Mail an, deine Daten kommen von allein.', ob_signin_back: 'Zurück', ob_exp_amount_ph: 'Betrag (z. B. 25,00)', ob_exp_add: 'Meine erste Ausgabe eintragen', ob_exp_done: '✓ Eingetragen! So einfach geht eine Ausgabe.', ob_fix_title: 'Deine Fixkosten und dein Budget', ob_fix_text: 'Füge die Zahlungen hinzu, die sich jeden Monat wiederholen (Miete, Telefon, Abos). Daraus baut PETO Finanzas dein Budget und berechnet, wie viel du heute ausgeben kannst. Mehr geht jederzeit später.', ob_fix_name_ph: 'Name (z. B. Miete)', ob_fix_day_ph: 'Tag (1-31)', ob_fix_add: '＋ Fixkosten hinzufügen', ob_fix_added: '✓ Fixkosten hinzugefügt. Weitere hinzufügen oder weiter.', ob_goal_title: 'Dein Sparziel', ob_goal_text: 'Gib deinem ersten Ziel einen Namen und einen Betrag (zum Beispiel deinen Notgroschen). Mit einem klaren Ziel spart es sich viel leichter.', ob_goal_name_ph: 'Name (z. B. Notgroschen)', ob_goal_target_ph: 'Zielbetrag (z. B. 1.000)', ob_goal_add: 'Mein Ziel erstellen', ob_goal_added: '✓ Ziel erstellt! Du findest es unter Sparen.', ob_san_title: 'Der San: gemeinsam sparen', ob_san_text: 'Der San (Tanda, Cundina, Susu) ist der klassische Spar-Kreis: Alle zahlen jede Woche ein, und jeder bekommt der Reihe nach den Topf. PETO Finanzas führt Reihenfolge, Runden und Belege ganz ohne Notizbuch.', ob_san_btn: 'Meinen San am Ende erstellen', ob_bank_title: 'Verbinde deine Bank', ob_bank_text: 'Wenn du magst, verbinde deine Bank, damit deine Umsätze von selbst eintreffen und deine Salden immer aktuell sind. Ganz optional: am Ende der Begrüßung oder später in den Einstellungen.', ob_bank_btn: 'Ich möchte meine Bank verbinden', ob_pod_title: 'Lerne mit dem Podcast', ob_pod_text: '„Persönliche Finanzen“, der Podcast von PETO Finanzas: Folgen auf Spanisch mit Lucía und Marco, mit Beispielen und konkreten Schritten für dein Geld. Direkt in der App anhören.', ob_pod_btn: 'Den Podcast am Ende ansehen', ob_bell_title: 'Aktiviere deine Erinnerungen', ob_bell_text: 'Erhalte einen Hinweis, wenn eine Fixzahlung bald fällig ist, plus deine Tagesübersicht. So geht nichts unter.', ob_bell_btn: 'Erinnerungen aktivieren', ob_bell_done: '✓ Erinnerungen aktiviert.', ob_cloud_btn: 'Mein Konto am Ende erstellen', ob_pending_ok: '✓ Erledigt! Am Ende der Begrüßung bringe ich dich direkt dorthin.', ob_pending_btn: '✓ Öffnet sich am Ende', spend_ctx_below: 'Du liegst {amount} unter dem Tempo des Vormonats', spend_ctx_above: 'Du liegst {amount} über dem Tempo des Vormonats', spend_ctx_bank: 'Bank verbunden', sec_card_title: 'Sicherheit', sec_card_read: 'Bankverbindung nur lesend: Wir können Ihr Geld niemals bewegen', sec_card_enc: 'Ihre Daten werden verschlüsselt übertragen und gespeichert', sec_card_lock: 'Sperre mit PIN und Fingerabdruck', sec_card_lock_faceid: 'Sperre mit PIN und Face ID', sec_card_lock_generic: 'Sperre mit PIN und biometrischen Daten', bud_per_semana: 'pro Woche', bud_per_quincena: 'pro zwei Wochen', bud_per_mes: 'pro Monat', spend_left_periods: 'Dir bleiben {amount} über alle deine Zeiträume.', spend_x_periods: 'Jede Kategorie wird über ihren eigenen Zeitraum verteilt:', spend_x_cat: '{cat} ({per}): {left} übrig ÷ {days} Tage = {daily} heute', bud_period_aria: 'Zeitraum des Limits für {cat}', nav_gastos: 'Ausgaben', nav_presupuesto: 'Budget', nav_ajustes: 'Einstellungen', ob_bio_label: 'Mit Fingerabdruck öffnen (falls ich eine PIN erstelle)', ob_bio_label_faceid: 'Mit Face ID anmelden (wenn ich eine PIN erstelle)', ob_bio_label_generic: 'Mit biometrischen Daten anmelden (wenn ich eine PIN erstelle)', panel_vs_title: '📊 Dieser Monat vs. letzter Monat', panel_vs_empty: 'Es gibt noch keine Daten vom letzten Monat zum Vergleichen.', panel_vs_cur: 'Dieser Monat', panel_vs_prev: 'Letzter Monat', panel_week: 'Wo. {n}', panel_vs_up: '⬆ Du liegst {amount} über dem gleichen Abschnitt des letzten Monats ({pct}%)', panel_vs_down: '⬇ Du liegst {amount} unter dem gleichen Abschnitt des letzten Monats ({pct}%)', panel_vs_same: 'Du liegst gleichauf mit dem gleichen Abschnitt des letzten Monats.', panel_top_title: '🏆 Kategorien mit den höchsten Ausgaben des Monats', panel_top_empty: 'Diesen Monat noch keine Ausgaben.', panel_flow_title: '💵 Cashflow', panel_flow_empty: 'Sobald du Bewegungen aus mehreren Monaten hast, siehst du hier, wie dein Geld kommt und geht.', panel_flow_in: 'Einnahmen', panel_flow_out: 'Ausgaben', panel_flow_net: 'Netto: {amount}', panel_bc_title: '🎯 Fortschritt deiner Limits', panel_bc_budget: 'Budget', panel_bc_spent: 'Ausgegeben', panel_bc_left: 'Übrig', panel_bc_empty: 'Du hast noch keine Limits pro Kategorie: Lege eines in der Liste fest und der Fortschritt erscheint hier.'
 },
 zh: {
+  sec_ataque: "进攻计划",
+  c109_secdesc_ataque: "你的一年，一周一周来：支出、储蓄和债务",
+  atk128_home_btn: "🎯 进攻计划",
+  atk128_sub: "每份工资都有任务：勾选你每周完成的事，全年总计会自动累加。",
+  atk128_setup_title: "创建你的进攻计划",
+  atk128_year: "计划年份",
+  atk128_income: "每周收入 ($)",
+  atk128_kind_gasto: "支出",
+  atk128_kind_ahorro: "储蓄",
+  atk128_kind_deuda: "债务",
+  atk128_add_row: "＋ 添加一行",
+  atk128_diff_ok: "✓ 完美平衡：支出 + 储蓄 + 债务 = 你的收入。",
+  atk128_diff_missing: "还差 {amount} 需要分配才能平衡。",
+  atk128_diff_over: "超出了 {amount}：调低某一行。",
+  atk128_create: "创建我的年度计划",
+  atk128_example_note: "可编辑示例：按你的生活调整每一行。如果你已记录债务，它们会来自「我的债务」。",
+  atk128_week: "第 {n} 周",
+  atk128_done_on: "完成于 {date}",
+  atk128_add_week_row: "＋ 本周添加一行",
+  atk128_edit_title: "编辑行",
+  atk128_new_title: "新行",
+  atk128_register_also: "同时记录",
+  atk128_registered: "已记录 ✓",
+  atk128_register_confirm: "也把「{name}」{amount} 记录到你的流水中吗？只记一次，避免重复。",
+  atk128_total_year: "全年总计",
+  atk128_total_done: "已累加：{done} / {goal}（{pct}%）",
+  atk128_total_left: "还差：{amount}",
+  atk128_month_line: "{month}：{done} · 累计 {accum}",
+  atk128_delete_plan: "删除此计划",
+  atk128_delete_confirm: "删除整个进攻计划吗？已记录到流水的内容会保留。",
+  atk128_extra_week: "本月第 5 份工资：额外一周 / 奖金 🎉",
+  atk128_key: "全年已完成 {pct}%",
+  atk128_key_none: "制定你的逐周计划",
+  atk128_created: "计划已创建！一周一周进攻 🎯",
+  atk128_empty_week: "本周没有行。",
+  atk128_fondo: "债务 / 基金",
+  atk128_p_seguro: "保险",
+  atk128_p_telefono: "电话",
+  atk128_p_inversion: "投资",
+  atk128_p_vacaciones: "假期",
+  atk128_progress_line: "{name}：{done} / {goal}（{pct}%）",
+  atk128_week_total: "本周：{done} / {goal}",
+  atk128_kind_total: "{kind}：{done} / {goal}",
+  atk128_p_renta: "房租",
+  atk128_p_comida: "食物",
   cat_Transferencias: '转账',
   c99_key_net_month: '本月净额：{amount}',
   c99_daily_btn: '✨ 我的今日一句',
@@ -8545,6 +8910,51 @@ zh: {
   ob_signin_btn: '我已有账户 · 登录', ob_signin_help: '用邮箱登录，你的数据会自动下载。', ob_signin_back: '返回', ob_exp_amount_ph: '金额（例如 25.00）', ob_exp_add: '记下我的第一笔支出', ob_exp_done: '✓ 已记下！记一笔支出就是这么简单。', ob_fix_title: '你的固定支出与预算', ob_fix_text: '添加每月重复的支出（房租、电话费、订阅）。PETO Finanzas 会据此制定你的预算，并算出你今天可以花多少。以后随时可以再添加。', ob_fix_name_ph: '名称（例如 房租）', ob_fix_day_ph: '日期（1-31）', ob_fix_add: '＋ 添加固定支出', ob_fix_added: '✓ 已添加固定支出。可以再加一笔或继续。', ob_goal_title: '你的储蓄目标', ob_goal_text: '给你的第一个目标起个名字并设定金额（例如应急基金）。有了明确的目标，存钱会容易得多。', ob_goal_name_ph: '名称（例如 应急基金）', ob_goal_target_ph: '目标金额（例如 1,000）', ob_goal_add: '创建我的目标', ob_goal_added: '✓ 目标已创建！可以在“储蓄”中查看。', ob_san_title: 'San：大家一起存钱', ob_san_text: 'San（tanda、cundina、susu）是经典的集体储蓄圈：每个人每周出资，轮流领取整笔钱。PETO Finanzas 帮你管理顺序、轮次和收据，不用记账本。', ob_san_btn: '结束时创建我的 san', ob_bank_title: '连接你的银行', ob_bank_text: '如果你愿意，可以连接银行，让交易自动导入、余额随时更新。这完全自愿：可以在欢迎流程结束时连接，也可以以后在“设置”中连接。', ob_bank_btn: '我想连接我的银行', ob_pod_title: '听播客学理财', ob_pod_text: '《个人理财》是 PETO Finanzas 的播客：Lucía 和 Marco 用西班牙语讲真实案例和具体步骤。可以在应用内收听。', ob_pod_btn: '结束时查看播客', ob_bell_title: '打开你的提醒', ob_bell_text: '固定支出快到期时提醒你，还有每日摘要。这样什么都不会错过。', ob_bell_btn: '打开提醒', ob_bell_done: '✓ 提醒已打开。', ob_cloud_btn: '结束时创建我的账户', ob_pending_ok: '✓ 好的！欢迎流程结束后，我直接带你去那里。', ob_pending_btn: '✓ 完成时打开', spend_ctx_below: '你比上个月的节奏少了 {amount}', spend_ctx_above: '你比上个月的节奏多了 {amount}', spend_ctx_bank: '银行已连接', sec_card_title: '安全', sec_card_read: '银行连接为只读:我们永远无法动用你的资金', sec_card_enc: '你的数据在传输和存储时均已加密', sec_card_lock: 'PIN 和指纹锁定', sec_card_lock_faceid: 'PIN 和 Face ID 锁定', sec_card_lock_generic: 'PIN 和生物识别锁定', bud_per_semana: '每周', bud_per_quincena: '每两周', bud_per_mes: '每月', spend_left_periods: '所有周期合计还剩 {amount}。', spend_x_periods: '每个类别按自己的周期分摊：', spend_x_cat: '{cat}（{per}）：剩 {left} ÷ {days} 天 = 今天 {daily}', bud_period_aria: '{cat} 的上限周期', nav_gastos: '支出', nav_presupuesto: '预算', nav_ajustes: '设置', ob_bio_label: '用指纹进入（如果我创建了 PIN）', ob_bio_label_faceid: '使用 Face ID 进入（如果我创建 PIN）', ob_bio_label_generic: '使用生物识别进入（如果我创建 PIN）', panel_vs_title: '📊 本月 vs 上月', panel_vs_empty: '目前还没有上月的数据可供比较。', panel_vs_cur: '本月', panel_vs_prev: '上月', panel_week: '第{n}周', panel_vs_up: '⬆ 您比上月同期多花了 {amount}（{pct}%）', panel_vs_down: '⬇ 您比上月同期少花了 {amount}（{pct}%）', panel_vs_same: '您与上月同期持平。', panel_top_title: '🏆 本月支出最多的类别', panel_top_empty: '本月还没有支出。', panel_flow_title: '💵 现金流', panel_flow_empty: '当您有多个月的记录时，这里会显示资金的进出情况。', panel_flow_in: '收入', panel_flow_out: '支出', panel_flow_net: '净额：{amount}', panel_bc_title: '🎯 您的上限进度', panel_bc_budget: '预算', panel_bc_spent: '已花', panel_bc_left: '剩余', panel_bc_empty: '您还没有按类别设置上限：在列表中设置一个，进度会显示在这里。'
 },
 ja: {
+  sec_ataque: "アタックプラン",
+  c109_secdesc_ataque: "1年を1週間ずつ：支出・貯蓄・借金",
+  atk128_home_btn: "🎯 アタックプラン",
+  atk128_sub: "給料ごとにミッション：毎週終わらせたものにチェックすると、年間の合計が自動で積み上がります。",
+  atk128_setup_title: "アタックプランを作る",
+  atk128_year: "プランの年",
+  atk128_income: "週間収入 ($)",
+  atk128_kind_gasto: "支出",
+  atk128_kind_ahorro: "貯蓄",
+  atk128_kind_deuda: "借金",
+  atk128_add_row: "＋ 行を追加",
+  atk128_diff_ok: "✓ ぴったり：支出＋貯蓄＋借金＝収入。",
+  atk128_diff_missing: "収入に合わせるにはあと {amount} の割り当てが必要です。",
+  atk128_diff_over: "{amount} 超えています：どこかの行を下げてください。",
+  atk128_create: "年間プランを作る",
+  atk128_example_note: "編集できる例です：各行を自分の生活に合わせてください。借金は記録済みなら「私の借金」から来ます。",
+  atk128_week: "第{n}週",
+  atk128_done_on: "{date} に完了",
+  atk128_add_week_row: "＋ この週に行を追加",
+  atk128_edit_title: "行を編集",
+  atk128_new_title: "新しい行",
+  atk128_register_also: "記録もする",
+  atk128_registered: "記録済み ✓",
+  atk128_register_confirm: "「{name}」{amount} を取引にも記録しますか？重複を避けるため1回だけです。",
+  atk128_total_year: "年間合計",
+  atk128_total_done: "積み上げ：{goal} 中 {done}（{pct}%）",
+  atk128_total_left: "残り：{amount}",
+  atk128_month_line: "{month}：{done} · 累計 {accum}",
+  atk128_delete_plan: "このプランを削除",
+  atk128_delete_confirm: "アタックプラン全体を削除しますか？取引に記録済みのものは残ります。",
+  atk128_extra_week: "今月5回目の給料：追加の週／ボーナス 🎉",
+  atk128_key: "年間の {pct}% 完了",
+  atk128_key_none: "週ごとのプランを作ろう",
+  atk128_created: "プラン完成！1週間ずつ攻めよう 🎯",
+  atk128_empty_week: "今週は行がありません。",
+  atk128_fondo: "借金／ファンド",
+  atk128_p_seguro: "保険",
+  atk128_p_telefono: "電話",
+  atk128_p_inversion: "投資",
+  atk128_p_vacaciones: "休暇",
+  atk128_progress_line: "{name}：{goal} 中 {done}（{pct}%）",
+  atk128_week_total: "今週：{goal} 中 {done}",
+  atk128_kind_total: "{kind}：{goal} 中 {done}",
+  atk128_p_renta: "家賃",
+  atk128_p_comida: "食費",
   cat_Transferencias: '送金',
   c99_key_net_month: '今月の純額：{amount}',
   c99_daily_btn: '✨ 今日の一言',
@@ -9622,6 +10032,51 @@ ja: {
   ob_signin_btn: 'アカウントを持っている · ログイン', ob_signin_help: 'メールでログインすれば、データは自動で降りてきます。', ob_signin_back: '戻る', ob_exp_amount_ph: '金額（例：25.00）', ob_exp_add: '最初の支出を記録', ob_exp_done: '✓ 記録しました！支出の記録はこれだけ簡単です。', ob_fix_title: '固定費と予算', ob_fix_text: '毎月繰り返す支払い（家賃、電話、サブスク）を追加してください。それをもとに PETO Finanzas が予算を作り、今日使える金額を計算します。あとからいつでも追加できます。', ob_fix_name_ph: '名前（例：家賃）', ob_fix_day_ph: '日（1-31）', ob_fix_add: '＋ 固定費を追加', ob_fix_added: '✓ 固定費を追加しました。もう一つ追加するか、そのまま進んでください。', ob_goal_title: '貯蓄の目標', ob_goal_text: '最初の目標に名前と金額をつけてください（例：緊急用資金）。明確な目標があると、貯蓄はずっと簡単になります。', ob_goal_name_ph: '名前（例：緊急用資金）', ob_goal_target_ph: '目標金額（例：1,000）', ob_goal_add: '目標を作成', ob_goal_added: '✓ 目標を作成しました！「貯蓄」で確認できます。', ob_san_title: 'San：みんなで貯める', ob_san_text: 'San（タンダ、クンディナ、スス）は昔ながらのグループ貯蓄サークルです。全員が毎週出し合い、順番にまとまったお金を受け取ります。PETO Finanzas が順番や記録をノートなしで管理します。', ob_san_btn: '終了時に san を作成', ob_bank_title: '銀行を連携', ob_bank_text: 'よければ銀行を連携すると、取引が自動で入り、残高が常に最新になります。任意です：ウェルカムの最後でも、後で設定からでもできます。', ob_bank_btn: '銀行を連携したい', ob_pod_title: 'ポッドキャストで学ぶ', ob_pod_text: 'PETO Finanzas のポッドキャスト「個人ファイナンス」：Lucía と Marco がスペイン語で、実例と具体的なステップをお届けします。アプリ内で聴けます。', ob_pod_btn: '終了時にポッドキャストを見る', ob_bell_title: 'リマインダーをオン', ob_bell_text: '固定費の期限が近づいたらお知らせし、その日のまとめも届きます。うっかりを防げます。', ob_bell_btn: 'リマインダーをオンにする', ob_bell_done: '✓ リマインダーをオンにしました。', ob_cloud_btn: '終了時にアカウントを作成', ob_pending_ok: '✓ 了解です！ウェルカムの終了時に、そのままご案内します。', ob_pending_btn: '✓ 終了時に開きます', spend_ctx_below: '先月のペースより {amount} 下回っています', spend_ctx_above: '先月のペースより {amount} 上回っています', spend_ctx_bank: '銀行が接続されています', sec_card_title: 'セキュリティ', sec_card_read: '銀行接続は読み取り専用:あなたの資金を動かすことは決してできません', sec_card_enc: 'データは暗号化されて送信・保存されます', sec_card_lock: 'PINと指紋によるロック', sec_card_lock_faceid: 'PINとFace IDによるロック', sec_card_lock_generic: 'PINと生体認証によるロック', bud_per_semana: '週ごと', bud_per_quincena: '2週間ごと', bud_per_mes: '月ごと', spend_left_periods: 'すべての期間を合わせて、残りは {amount} です。', spend_x_periods: '各カテゴリはそれぞれの期間で按分されます：', spend_x_cat: '{cat}（{per}）：残り {left} ÷ {days} 日 = 今日 {daily}', bud_period_aria: '{cat}の上限期間', nav_gastos: '支出', nav_presupuesto: '予算', nav_ajustes: '設定', ob_bio_label: '指紋で入る（PIN を作成した場合）', ob_bio_label_faceid: 'Face ID で入る（PIN を作成した場合）', ob_bio_label_generic: '生体認証で入る（PIN を作成した場合）', panel_vs_title: '📊 今月 vs 先月', panel_vs_empty: '比較できる先月のデータがまだありません。', panel_vs_cur: '今月', panel_vs_prev: '先月', panel_week: '{n}週目', panel_vs_up: '⬆ 先月の同時期より {amount} 多いです（{pct}%）', panel_vs_down: '⬇ 先月の同時期より {amount} 少ないです（{pct}%）', panel_vs_same: '先月の同時期と同じです。', panel_top_title: '🏆 今月の支出が多いカテゴリ', panel_top_empty: '今月はまだ支出がありません。', panel_flow_title: '💵 キャッシュフロー', panel_flow_empty: '複数月の動きがたまると、ここでお金の出入りが見られます。', panel_flow_in: '収入', panel_flow_out: '支出', panel_flow_net: '純額：{amount}', panel_bc_title: '🎯 上限の進み具合', panel_bc_budget: '予算', panel_bc_spent: '支出済み', panel_bc_left: '残り', panel_bc_empty: 'カテゴリごとの上限がまだありません：リストで設定すると、ここに進み具合が表示されます。'
 },
 ko: {
+  sec_ataque: "공격 계획",
+  c109_secdesc_ataque: "1년을 한 주씩: 지출, 저축, 빚",
+  atk128_home_btn: "🎯 공격 계획",
+  atk128_sub: "월급마다 임무가 있어요: 매주 해결한 것을 체크하면 연간 합계가 자동으로 쌓입니다.",
+  atk128_setup_title: "공격 계획 만들기",
+  atk128_year: "계획 연도",
+  atk128_income: "주간 수입 ($)",
+  atk128_kind_gasto: "지출",
+  atk128_kind_ahorro: "저축",
+  atk128_kind_deuda: "빚",
+  atk128_add_row: "＋ 행 추가",
+  atk128_diff_ok: "✓ 완벽해요: 지출 + 저축 + 빚 = 수입.",
+  atk128_diff_missing: "수입에 맞추려면 {amount}를 더 배정해야 해요.",
+  atk128_diff_over: "{amount} 초과했어요: 행 하나를 낮추세요.",
+  atk128_create: "연간 계획 만들기",
+  atk128_example_note: "편집 가능한 예시예요: 각 행을 내 삶에 맞게 조정하세요. 빚은 이미 적어 두었다면 «내 빚»에서 가져옵니다.",
+  atk128_week: "{n}주차",
+  atk128_done_on: "{date}에 완료",
+  atk128_add_week_row: "＋ 이번 주에 행 추가",
+  atk128_edit_title: "행 편집",
+  atk128_new_title: "새 행",
+  atk128_register_also: "기록도 하기",
+  atk128_registered: "기록됨 ✓",
+  atk128_register_confirm: "«{name}» {amount}를 거래에도 기록할까요? 중복을 피하려고 한 번만요.",
+  atk128_total_year: "연간 합계",
+  atk128_total_done: "누적: {goal} 중 {done} ({pct}%)",
+  atk128_total_left: "남은 금액: {amount}",
+  atk128_month_line: "{month}: {done} · 누적 {accum}",
+  atk128_delete_plan: "이 계획 삭제",
+  atk128_delete_confirm: "공격 계획 전체를 삭제할까요? 거래에 이미 기록된 것은 남아요.",
+  atk128_extra_week: "이번 달 5번째 월급: 추가 주 / 보너스 🎉",
+  atk128_key: "연간의 {pct}% 완료",
+  atk128_key_none: "주간 계획 세우기",
+  atk128_created: "계획 완성! 한 주씩 공격하세요 🎯",
+  atk128_empty_week: "이번 주에는 행이 없어요.",
+  atk128_fondo: "빚 / 펀드",
+  atk128_p_seguro: "보험",
+  atk128_p_telefono: "전화",
+  atk128_p_inversion: "투자",
+  atk128_p_vacaciones: "휴가",
+  atk128_progress_line: "{name}: {goal} 중 {done} ({pct}%)",
+  atk128_week_total: "이번 주: {goal} 중 {done}",
+  atk128_kind_total: "{kind}: {goal} 중 {done}",
+  atk128_p_renta: "월세",
+  atk128_p_comida: "식비",
   cat_Transferencias: '이체',
   c99_key_net_month: '이번 달 순액: {amount}',
   c99_daily_btn: '✨ 오늘의 한마디',
@@ -10699,6 +11154,51 @@ ko: {
   ob_signin_btn: '이미 계정이 있어요 · 로그인', ob_signin_help: '이메일로 로그인하면 데이터가 자동으로 내려옵니다.', ob_signin_back: '뒤로', ob_exp_amount_ph: '금액 (예: 25.00)', ob_exp_add: '첫 지출 기록하기', ob_exp_done: '✓ 기록했어요! 지출 기록은 이렇게 간단합니다.', ob_fix_title: '고정 지출과 예산', ob_fix_text: '매달 반복되는 지출(월세, 전화, 구독)을 추가하세요. PETO Finanzas가 그것으로 예산을 만들고 오늘 쓸 수 있는 금액을 계산합니다. 나중에 언제든 더 추가할 수 있어요.', ob_fix_name_ph: '이름 (예: 월세)', ob_fix_day_ph: '날짜 (1-31)', ob_fix_add: '＋ 고정 지출 추가', ob_fix_added: '✓ 고정 지출을 추가했습니다. 더 추가하거나 계속하세요.', ob_goal_title: '저축 목표', ob_goal_text: '첫 목표에 이름과 금액을 정해 보세요(예: 비상금). 명확한 목표가 있으면 저축이 훨씬 쉬워집니다.', ob_goal_name_ph: '이름 (예: 비상금)', ob_goal_target_ph: '목표 금액 (예: 1,000)', ob_goal_add: '내 목표 만들기', ob_goal_added: '✓ 목표를 만들었습니다! ‘저축’에서 확인할 수 있어요.', ob_san_title: 'San: 함께 모으기', ob_san_text: 'San(탄다, 쿤디나, 수수)은 전통적인 그룹 저축 모임입니다. 모두가 매주 내고, 차례대로 목돈을 받습니다. PETO Finanzas가 순서와 차례, 영수증을 공책 없이 관리합니다.', ob_san_btn: '마칠 때 내 san 만들기', ob_bank_title: '은행 연결하기', ob_bank_text: '원하시면 은행을 연결해 거래가 자동으로 들어오고 잔액이 항상 최신으로 유지됩니다. 선택 사항입니다: 환영 절차를 마칠 때 하거나, 나중에 설정에서 할 수 있어요.', ob_bank_btn: '은행을 연결하고 싶어요', ob_pod_title: '팟캐스트로 배우기', ob_pod_text: 'PETO Finanzas의 팟캐스트 «개인 금융»: Lucía와 Marco가 스페인어로 실제 예시와 구체적인 단계를 전합니다. 앱 안에서 들을 수 있어요.', ob_pod_btn: '마칠 때 팟캐스트 보기', ob_bell_title: '알림 켜기', ob_bell_text: '고정 지출 기한이 가까워지면 알려 주고, 하루 요약도 보내 드립니다. 놓치는 일이 없어요.', ob_bell_btn: '알림 켜기', ob_bell_done: '✓ 알림을 켰습니다.', ob_cloud_btn: '마칠 때 내 계정 만들기', ob_pending_ok: '✓ 좋아요! 환영 절차를 마치면 바로 그곳으로 안내합니다.', ob_pending_btn: '✓ 마칠 때 열립니다', spend_ctx_below: '지난달 페이스보다 {amount} 아래입니다', spend_ctx_above: '지난달 페이스보다 {amount} 위입니다', spend_ctx_bank: '은행 연결됨', sec_card_title: '보안', sec_card_read: '은행 연결은 읽기 전용: 자금을 절대 이동할 수 없습니다', sec_card_enc: '데이터는 암호화되어 전송되고 저장됩니다', sec_card_lock: 'PIN 및 지문 잠금', sec_card_lock_faceid: 'PIN 및 Face ID 잠금', sec_card_lock_generic: 'PIN 및 생체 인증 잠금', bud_per_semana: '주당', bud_per_quincena: '2주당', bud_per_mes: '월당', spend_left_periods: '모든 기간을 합쳐 {amount} 남았습니다.', spend_x_periods: '각 카테고리는 자신의 기간에 맞춰 나뉩니다:', spend_x_cat: '{cat} ({per}): {left} 남음 ÷ {days}일 = 오늘 {daily}', bud_period_aria: '{cat} 한도 기간', nav_gastos: '지출', nav_presupuesto: '예산', nav_ajustes: '설정', ob_bio_label: '지문으로 들어가기 (PIN을 만드는 경우)', ob_bio_label_faceid: 'Face ID로 들어가기 (PIN을 만드는 경우)', ob_bio_label_generic: '생체 인증으로 들어가기 (PIN을 만드는 경우)', panel_vs_title: '📊 이번 달 vs 지난 달', panel_vs_empty: '비교할 지난 달 데이터가 아직 없습니다.', panel_vs_cur: '이번 달', panel_vs_prev: '지난 달', panel_week: '{n}주차', panel_vs_up: '⬆ 지난 달 같은 기간보다 {amount} 더 썼습니다 ({pct}%)', panel_vs_down: '⬇ 지난 달 같은 기간보다 {amount} 덜 썼습니다 ({pct}%)', panel_vs_same: '지난 달 같은 기간과 같습니다.', panel_top_title: '🏆 이번 달 지출이 많은 카테고리', panel_top_empty: '이번 달은 아직 지출이 없습니다.', panel_flow_title: '💵 현금 흐름', panel_flow_empty: '여러 달의 내역이 쌓이면 여기서 돈의 출입을 볼 수 있습니다.', panel_flow_in: '수입', panel_flow_out: '지출', panel_flow_net: '순액: {amount}', panel_bc_title: '🎯 한도 진행 상황', panel_bc_budget: '예산', panel_bc_spent: '지출', panel_bc_left: '남음', panel_bc_empty: '아직 카테고리별 한도가 없습니다: 목록에서 설정하면 진행 상황이 여기에 표시됩니다.'
 },
 ru: {
+  sec_ataque: "План атаки",
+  c109_secdesc_ataque: "Ваш год неделя за неделей: расходы, сбережения и долги",
+  atk128_home_btn: "🎯 План атаки",
+  atk128_sub: "У каждой зарплаты своя миссия: отмечайте сделанное каждую неделю, и итог года суммируется сам.",
+  atk128_setup_title: "Создайте свой план атаки",
+  atk128_year: "Год плана",
+  atk128_income: "Недельный доход ($)",
+  atk128_kind_gasto: "Расходы",
+  atk128_kind_ahorro: "Сбережения",
+  atk128_kind_deuda: "Долги",
+  atk128_add_row: "＋ Добавить строку",
+  atk128_diff_ok: "✓ Идеально: расходы + сбережения + долги = ваш доход.",
+  atk128_diff_missing: "Осталось распределить {amount}, чтобы сойтись с доходом.",
+  atk128_diff_over: "Вы превысили на {amount}: уменьшите какую-нибудь строку.",
+  atk128_create: "Создать мой план на год",
+  atk128_example_note: "Редактируемый пример: настройте каждую строку под свою жизнь. Долги берутся из «Мои долги», если вы их уже записали.",
+  atk128_week: "Неделя {n}",
+  atk128_done_on: "Сделано {date}",
+  atk128_add_week_row: "＋ Строка на этой неделе",
+  atk128_edit_title: "Изменить строку",
+  atk128_new_title: "Новая строка",
+  atk128_register_also: "Записать тоже",
+  atk128_registered: "Записано ✓",
+  atk128_register_confirm: "Записать также «{name}» на {amount} в ваши операции? Только один раз, чтобы не дублировать.",
+  atk128_total_year: "Итог года",
+  atk128_total_done: "Суммировано: {done} из {goal} ({pct}%)",
+  atk128_total_left: "Осталось: {amount}",
+  atk128_month_line: "{month}: {done} · накоплено {accum}",
+  atk128_delete_plan: "Удалить этот план",
+  atk128_delete_confirm: "Удалить весь план атаки? То, что уже записано в операциях, останется.",
+  atk128_extra_week: "5-я зарплата в этом месяце: лишняя неделя / бонус 🎉",
+  atk128_key: "{pct}% года сделано",
+  atk128_key_none: "Составьте план по неделям",
+  atk128_created: "План создан! Атакуйте неделя за неделей 🎯",
+  atk128_empty_week: "На этой неделе нет строк.",
+  atk128_fondo: "Долги / фонд",
+  atk128_p_seguro: "Страховка",
+  atk128_p_telefono: "Телефон",
+  atk128_p_inversion: "Инвестиции",
+  atk128_p_vacaciones: "Отпуск",
+  atk128_progress_line: "{name}: {done} из {goal} ({pct}%)",
+  atk128_week_total: "Неделя: {done} из {goal}",
+  atk128_kind_total: "{kind}: {done} из {goal}",
+  atk128_p_renta: "Аренда",
+  atk128_p_comida: "Еда",
   cat_Transferencias: 'Переводы',
   c99_key_net_month: 'Чистыми за месяц: {amount}',
   c99_daily_btn: '✨ Моя фраза дня',
@@ -11776,6 +12276,51 @@ ru: {
   ob_signin_btn: 'У меня уже есть аккаунт · Войти', ob_signin_help: 'Войди по почте — твои данные подгрузятся сами.', ob_signin_back: 'Назад', ob_exp_amount_ph: 'Сумма (напр. 25.00)', ob_exp_add: 'Записать мой первый расход', ob_exp_done: '✓ Записано! Записывать расходы — вот так просто.', ob_fix_title: 'Ваши постоянные платежи и бюджет', ob_fix_text: 'Добавьте платежи, которые повторяются каждый месяц (аренда, телефон, подписки). Из них PETO Finanzas составит ваш бюджет и посчитает, сколько можно потратить сегодня. Добавить ещё можно в любой момент.', ob_fix_name_ph: 'Название (напр. Аренда)', ob_fix_day_ph: 'День (1-31)', ob_fix_add: '＋ Добавить постоянный платёж', ob_fix_added: '✓ Постоянный платёж добавлен. Добавьте ещё или продолжайте.', ob_goal_title: 'Ваша цель накоплений', ob_goal_text: 'Дайте первой цели имя и сумму (например, подушка безопасности). С понятной целью копить намного легче.', ob_goal_name_ph: 'Название (напр. Подушка безопасности)', ob_goal_target_ph: 'Сумма цели (напр. 1 000)', ob_goal_add: 'Создать мою цель', ob_goal_added: '✓ Цель создана! Вы найдёте её в разделе «Накопления».', ob_san_title: 'Сан: копить вместе', ob_san_text: 'Сан (танда, кундина, сусу) — классический кружок совместных накоплений: все скидываются каждую неделю, и каждый по очереди получает общий котёл. PETO Finanzas ведёт порядок, очередь и квитанции без тетрадей.', ob_san_btn: 'Создать мой сан в конце', ob_bank_title: 'Подключите свой банк', ob_bank_text: 'Если хотите, подключите банк, чтобы операции поступали сами, а остатки всегда были актуальны. Это необязательно: в конце приветствия или позже в «Настройках».', ob_bank_btn: 'Хочу подключить банк', ob_pod_title: 'Учитесь с подкастом', ob_pod_text: '«Личные финансы» — подкаст PETO Finanzas: выпуски на испанском с Лусией и Марко, с примерами и конкретными шагами для ваших денег. Слушайте прямо в приложении.', ob_pod_btn: 'Посмотреть подкаст в конце', ob_bell_title: 'Включите напоминания', ob_bell_text: 'Получайте напоминание, когда срок постоянного платежа приближается, и сводку вашего дня. Так ничего не ускользнёт.', ob_bell_btn: 'Включить напоминания', ob_bell_done: '✓ Напоминания включены.', ob_cloud_btn: 'Создать мой аккаунт в конце', ob_pending_ok: '✓ Готово! В конце приветствия я отведу вас прямо туда.', ob_pending_btn: '✓ Откроется в конце', spend_ctx_below: 'Вы на {amount} ниже темпа прошлого месяца', spend_ctx_above: 'Вы на {amount} выше темпа прошлого месяца', spend_ctx_bank: 'Банк подключён', sec_card_title: 'Безопасность', sec_card_read: 'Банковское подключение только для чтения: мы никогда не можем перемещать ваши деньги', sec_card_enc: 'Ваши данные передаются и хранятся в зашифрованном виде', sec_card_lock: 'Блокировка по PIN-коду и отпечатку', sec_card_lock_faceid: 'Блокировка по PIN-коду и Face ID', sec_card_lock_generic: 'Блокировка по PIN-коду и биометрии', bud_per_semana: 'в неделю', bud_per_quincena: 'за две недели', bud_per_mes: 'в месяц', spend_left_periods: 'По всем периодам у вас осталось {amount}.', spend_x_periods: 'Каждая категория распределяется по своему периоду:', spend_x_cat: '{cat} ({per}): осталось {left} ÷ {days} дн. = {daily} сегодня', bud_period_aria: 'Период лимита для {cat}', nav_gastos: 'Расходы', nav_presupuesto: 'Бюджет', nav_ajustes: 'Настройки', ob_bio_label: 'Вход по отпечатку (если создам PIN)', ob_bio_label_faceid: 'Вход по Face ID (если создам PIN)', ob_bio_label_generic: 'Вход по биометрии (если создам PIN)', panel_vs_title: '📊 Этот месяц против прошлого', panel_vs_empty: 'Данных за прошлый месяц для сравнения пока нет.', panel_vs_cur: 'Этот месяц', panel_vs_prev: 'Прошлый месяц', panel_week: 'Нед. {n}', panel_vs_up: '⬆ Вы на {amount} выше того же отрезка прошлого месяца ({pct}%)', panel_vs_down: '⬇ Вы на {amount} ниже того же отрезка прошлого месяца ({pct}%)', panel_vs_same: 'Вы идёте вровень с тем же отрезком прошлого месяца.', panel_top_title: '🏆 Категории с самыми большими тратами месяца', panel_top_empty: 'В этом месяце трат пока нет.', panel_flow_title: '💵 Денежный поток', panel_flow_empty: 'Когда появятся операции за несколько месяцев, здесь будет видно, как деньги приходят и уходят.', panel_flow_in: 'Доходы', panel_flow_out: 'Расходы', panel_flow_net: 'Чистый итог: {amount}', panel_bc_title: '🎯 Прогресс ваших лимитов', panel_bc_budget: 'Бюджет', panel_bc_spent: 'Потрачено', panel_bc_left: 'Осталось', panel_bc_empty: 'Лимитов по категориям пока нет: задайте один в списке, и его прогресс появится здесь.'
 },
 hi: {
+  sec_ataque: "अटैक प्लान",
+  c109_secdesc_ataque: "आपका साल हफ़्ता-दर-हफ़्ता: खर्च, बचत और कर्ज़",
+  atk128_home_btn: "🎯 अटैक प्लान",
+  atk128_sub: "हर तनख्वाह का एक मिशन है: हर हफ़्ते जो निपटाया उसे टिक करें, साल का कुल अपने आप जुड़ता जाएगा।",
+  atk128_setup_title: "अपना अटैक प्लान बनाएं",
+  atk128_year: "प्लान का साल",
+  atk128_income: "साप्ताहिक आय ($)",
+  atk128_kind_gasto: "खर्च",
+  atk128_kind_ahorro: "बचत",
+  atk128_kind_deuda: "कर्ज़",
+  atk128_add_row: "＋ पंक्ति जोड़ें",
+  atk128_diff_ok: "✓ बिल्कुल सही: खर्च + बचत + कर्ज़ = आपकी आय।",
+  atk128_diff_missing: "आय से मिलान के लिए {amount} और बांटना बाकी है।",
+  atk128_diff_over: "आप {amount} ज़्यादा हैं: कोई पंक्ति घटाएं।",
+  atk128_create: "मेरा साल का प्लान बनाएं",
+  atk128_example_note: "बदलने योग्य उदाहरण: हर पंक्ति अपनी ज़िंदगी के हिसाब से रखें। कर्ज़ «मेरे कर्ज़» से आते हैं अगर आपने पहले से लिखे हैं।",
+  atk128_week: "हफ़्ता {n}",
+  atk128_done_on: "{date} को पूरा",
+  atk128_add_week_row: "＋ इस हफ़्ते पंक्ति",
+  atk128_edit_title: "पंक्ति बदलें",
+  atk128_new_title: "नई पंक्ति",
+  atk128_register_also: "रिकॉर्ड भी करें",
+  atk128_registered: "रिकॉर्ड हो गया ✓",
+  atk128_register_confirm: "«{name}» {amount} को अपने लेन-देन में भी रिकॉर्ड करें? सिर्फ़ एक बार, दोहराव से बचने के लिए।",
+  atk128_total_year: "साल का कुल",
+  atk128_total_done: "जुड़ा हुआ: {goal} में से {done} ({pct}%)",
+  atk128_total_left: "बाकी: {amount}",
+  atk128_month_line: "{month}: {done} · जमा {accum}",
+  atk128_delete_plan: "यह प्लान हटाएं",
+  atk128_delete_confirm: "पूरा अटैक प्लान हटाएं? लेन-देन में जो रिकॉर्ड हो चुका है वह रहेगा।",
+  atk128_extra_week: "इस महीने 5वीं तनख्वाह: अतिरिक्त हफ़्ता / बोनस 🎉",
+  atk128_key: "साल का {pct}% पूरा",
+  atk128_key_none: "हफ़्ता-दर-हफ़्ता प्लान बनाएं",
+  atk128_created: "प्लान बन गया! हफ़्ता-दर-हफ़्ता हमला करें 🎯",
+  atk128_empty_week: "इस हफ़्ते कोई पंक्ति नहीं।",
+  atk128_fondo: "कर्ज़ / फ़ंड",
+  atk128_p_seguro: "बीमा",
+  atk128_p_telefono: "फ़ोन",
+  atk128_p_inversion: "निवेश",
+  atk128_p_vacaciones: "छुट्टी",
+  atk128_progress_line: "{name}: {goal} में से {done} ({pct}%)",
+  atk128_week_total: "हफ़्ता: {goal} में से {done}",
+  atk128_kind_total: "{kind}: {goal} में से {done}",
+  atk128_p_renta: "किराया",
+  atk128_p_comida: "खाना",
   cat_Transferencias: 'स्थानांतरण',
   c99_key_net_month: 'इस महीने का शुद्ध: {amount}',
   c99_daily_btn: '✨ मेरी आज की पंक्ति',
@@ -12853,6 +13398,51 @@ hi: {
   ob_signin_btn: 'मेरा खाता पहले से है · साइन इन', ob_signin_help: 'अपने ईमेल से प्रवेश करें और आपका डेटा अपने आप आ जाएगा।', ob_signin_back: 'वापस', ob_exp_amount_ph: 'राशि (उदा. 25.00)', ob_exp_add: 'मेरा पहला खर्च दर्ज करें', ob_exp_done: '✓ दर्ज हो गया! खर्च दर्ज करना इतना ही आसान है।', ob_fix_title: 'आपके तय भुगतान और आपका बजट', ob_fix_text: 'वे भुगतान जोड़ें जो हर महीने दोहराए जाते हैं (किराया, फोन, सब्सक्रिप्शन)। इन्हीं से PETO Finanzas आपका बजट बनाता है और हिसाब लगाता है कि आज आप कितना खर्च कर सकते हैं। बाद में कभी भी और जोड़ सकते हैं।', ob_fix_name_ph: 'नाम (उदा. किराया)', ob_fix_day_ph: 'दिन (1-31)', ob_fix_add: '＋ तय भुगतान जोड़ें', ob_fix_added: '✓ तय भुगतान जुड़ गया। एक और जोड़ें या आगे बढ़ें।', ob_goal_title: 'आपका बचत लक्ष्य', ob_goal_text: 'अपने पहले लक्ष्य को नाम और राशि दें (उदाहरण के लिए, आपका आपातकालीन फंड)। साफ़ लक्ष्य हो तो बचत बहुत आसान हो जाती है।', ob_goal_name_ph: 'नाम (उदा. आपातकालीन फंड)', ob_goal_target_ph: 'लक्ष्य राशि (उदा. 1,000)', ob_goal_add: 'मेरा लक्ष्य बनाएं', ob_goal_added: '✓ लक्ष्य बन गया! यह आपको बचत में दिखेगा।', ob_san_title: 'सन: समूह में बचत', ob_san_text: 'सन (टांडा, कुंडीना, सुसु) बचत का पुराना समूह-घेरा है: हर कोई हर हफ़्ते योगदान करता है और हर किसी को अपनी बारी पर पूरा फंड मिलता है। PETO Finanzas क्रम, बारी और रसीदें बिना कॉपी के संभालता है।', ob_san_btn: 'अंत में मेरा सन बनाएं', ob_bank_title: 'अपना बैंक जोड़ें', ob_bank_text: 'चाहें तो अपना बैंक जोड़ें ताकि आपके लेन-देन खुद आ जाएं और बैलेंस हमेशा ताज़ा रहें। यह वैकल्पिक है: स्वागत के अंत में या बाद में सेटिंग्स में करें।', ob_bank_btn: 'मैं अपना बैंक जोड़ना चाहता/चाहती हूं', ob_pod_title: 'पॉडकास्ट से सीखें', ob_pod_text: '«व्यक्तिगत वित्त», PETO Finanzas का पॉडकास्ट: लूसिया और मार्को के साथ स्पेनिश में एपिसोड, उदाहरणों और आपके पैसों के लिए ठोस कदमों के साथ। ऐप के अंदर ही सुनें।', ob_pod_btn: 'अंत में पॉडकास्ट देखें', ob_bell_title: 'अपने रिमाइंडर चालू करें', ob_bell_text: 'जब कोई तय भुगतान जल्द देय हो तो सूचना पाएं, साथ ही अपने दिन का सारांश भी। फिर कुछ नहीं छूटेगा।', ob_bell_btn: 'रिमाइंडर चालू करें', ob_bell_done: '✓ रिमाइंडर चालू हो गए।', ob_cloud_btn: 'अंत में मेरा खाता बनाएं', ob_pending_ok: '✓ हो गया! स्वागत के अंत में मैं आपको सीधे वहीं ले जाऊंगा।', ob_pending_btn: '✓ अंत में खुलेगा', spend_ctx_below: 'आप पिछले महीने की गति से {amount} नीचे हैं', spend_ctx_above: 'आप पिछले महीने की गति से {amount} ऊपर हैं', spend_ctx_bank: 'बैंक जुड़ा हुआ है', sec_card_title: 'सुरक्षा', sec_card_read: 'बैंक कनेक्शन केवल पढ़ने के लिए: हम आपका पैसा कभी नहीं हिला सकते', sec_card_enc: 'आपका डेटा एन्क्रिप्ट होकर जाता और सहेजा जाता है', sec_card_lock: 'PIN और फ़िंगरप्रिंट लॉक', sec_card_lock_faceid: 'PIN और Face ID लॉक', sec_card_lock_generic: 'PIN और बायोमेट्रिक्स लॉक', bud_per_semana: 'प्रति सप्ताह', bud_per_quincena: 'प्रति पखवाड़ा', bud_per_mes: 'प्रति माह', spend_left_periods: 'आपके सभी अवधियों में कुल {amount} बचे हैं।', spend_x_periods: 'हर श्रेणी अपनी अवधि के अनुसार बँटती है:', spend_x_cat: '{cat} ({per}): {left} बचे ÷ {days} दिन = आज {daily}', bud_period_aria: '{cat} के लिए सीमा अवधि', nav_gastos: 'खर्च', nav_presupuesto: 'बजट', nav_ajustes: 'सेटिंग्स', ob_bio_label: 'फिंगरप्रिंट से प्रवेश (अगर मैं PIN बनाऊं)', ob_bio_label_faceid: 'Face ID से प्रवेश (अगर मैं PIN बनाऊं)', ob_bio_label_generic: 'बायोमेट्रिक्स से प्रवेश (अगर मैं PIN बनाऊं)', panel_vs_title: '📊 इस महीना बनाम पिछला महीना', panel_vs_empty: 'तुलना के लिए पिछले महीने का डेटा अभी नहीं है।', panel_vs_cur: 'इस महीना', panel_vs_prev: 'पिछला महीना', panel_week: 'सप्ताह {n}', panel_vs_up: '⬆ आप पिछले महीने की इसी अवधि से {amount} ऊपर हैं ({pct}%)', panel_vs_down: '⬇ आप पिछले महीने की इसी अवधि से {amount} नीचे हैं ({pct}%)', panel_vs_same: 'आप पिछले महीने की इसी अवधि के बराबर हैं।', panel_top_title: '🏆 इस महीने की सबसे ज़्यादा खर्च वाली श्रेणियाँ', panel_top_empty: 'इस महीने अभी कोई खर्च नहीं है।', panel_flow_title: '💵 कैश फ़्लो', panel_flow_empty: 'जब कई महीनों के लेन-देन होंगे, तो यहाँ दिखेगा कि आपका पैसा कैसे आता-जाता है।', panel_flow_in: 'आय', panel_flow_out: 'खर्च', panel_flow_net: 'शुद्ध: {amount}', panel_bc_title: '🎯 आपकी सीमाओं की प्रगति', panel_bc_budget: 'बजट', panel_bc_spent: 'खर्च हुआ', panel_bc_left: 'बचा', panel_bc_empty: 'अभी श्रेणी के अनुसार कोई सीमा नहीं है: सूची में एक सीमा तय करें और उसकी प्रगति यहाँ दिखेगी।'
 },
 ar: {
+  sec_ataque: "خطة الهجوم",
+  c109_secdesc_ataque: "سنتك أسبوعًا بأسبوع: مصروفات وادخار وديون",
+  atk128_home_btn: "🎯 خطة الهجوم",
+  atk128_sub: "لكل راتب مهمة: علّم ما أنجزته كل أسبوع وسيُجمع إجمالي السنة تلقائيًا.",
+  atk128_setup_title: "أنشئ خطة الهجوم",
+  atk128_year: "سنة الخطة",
+  atk128_income: "الدخل الأسبوعي ($)",
+  atk128_kind_gasto: "المصروفات",
+  atk128_kind_ahorro: "الادخار",
+  atk128_kind_deuda: "الديون",
+  atk128_add_row: "＋ إضافة سطر",
+  atk128_diff_ok: "✓ متوازن تمامًا: مصروفات + ادخار + ديون = دخلك.",
+  atk128_diff_missing: "ما زال عليك توزيع {amount} لتطابق دخلك.",
+  atk128_diff_over: "تجاوزت بمقدار {amount}: خفّض أحد السطور.",
+  atk128_create: "إنشاء خطة سنتي",
+  atk128_example_note: "مثال قابل للتعديل: عدّل كل سطر حسب حياتك. الديون تأتي من «ديوني» إذا كنت قد سجلتها.",
+  atk128_week: "الأسبوع {n}",
+  atk128_done_on: "أُنجز في {date}",
+  atk128_add_week_row: "＋ سطر في هذا الأسبوع",
+  atk128_edit_title: "تعديل السطر",
+  atk128_new_title: "سطر جديد",
+  atk128_register_also: "تسجيل أيضًا",
+  atk128_registered: "تم التسجيل ✓",
+  atk128_register_confirm: "هل تسجل أيضًا «{name}» بمبلغ {amount} في حركاتك؟ مرة واحدة فقط لتجنب التكرار.",
+  atk128_total_year: "إجمالي السنة",
+  atk128_total_done: "المجموع: {done} من {goal} ({pct}٪)",
+  atk128_total_left: "المتبقي: {amount}",
+  atk128_month_line: "{month}: {done} · المتراكم {accum}",
+  atk128_delete_plan: "حذف هذه الخطة",
+  atk128_delete_confirm: "حذف خطة الهجوم كاملة؟ ما سُجل في حركاتك سيبقى.",
+  atk128_extra_week: "الراتب الخامس هذا الشهر: أسبوع إضافي / مكافأة 🎉",
+  atk128_key: "أُنجز {pct}٪ من السنة",
+  atk128_key_none: "ابنِ خطتك أسبوعًا بأسبوع",
+  atk128_created: "تم إنشاء الخطة! هاجم أسبوعًا بأسبوع 🎯",
+  atk128_empty_week: "لا سطور هذا الأسبوع.",
+  atk128_fondo: "ديون / صندوق",
+  atk128_p_seguro: "تأمين",
+  atk128_p_telefono: "هاتف",
+  atk128_p_inversion: "استثمار",
+  atk128_p_vacaciones: "إجازة",
+  atk128_progress_line: "{name}: {done} من {goal} ({pct}٪)",
+  atk128_week_total: "الأسبوع: {done} من {goal}",
+  atk128_kind_total: "{kind}: {done} من {goal}",
+  atk128_p_renta: "إيجار",
+  atk128_p_comida: "طعام",
   cat_Transferencias: 'التحويلات',
   c99_key_net_month: 'صافي هذا الشهر: {amount}',
   c99_daily_btn: '✨ عبارتي لليوم',
@@ -14139,7 +14729,7 @@ async function checkPin(pin) {
 function validPinFormat(pin) { return /^[0-9]{4,6}$/.test(pin); }
 
 /* ---------------- Navegación ---------------- */
-const VIEW_IDS = ['home', 'gastos', 'ingresos', 'ahorros', 'buscar', 'resumen', 'presupuesto', 'pagos', 'cuentas', 'deudas', 'remesas', 'san', 'podcast', 'ajustes'];
+const VIEW_IDS = ['home', 'gastos', 'ingresos', 'ahorros', 'buscar', 'resumen', 'presupuesto', 'ataque', 'pagos', 'cuentas', 'deudas', 'remesas', 'san', 'podcast', 'ajustes'];
 let currentView = 'home';
 function showView(name) {
   /* Compilación 36: al salir de la vista del Podcast, la reproducción
@@ -14177,6 +14767,7 @@ function showView(name) {
   if (name === 'buscar') renderSearch();
   if (name === 'resumen') renderResumen();
   if (name === 'presupuesto') { renderBudgets(); checkBudgetAlerts(); }
+  if (name === 'ataque') renderAttack128();
   if (name === 'pagos') renderFixed();
   if (name === 'cuentas') renderAccounts();
   if (name === 'deudas') renderDebts();
@@ -14987,6 +15578,7 @@ function menuKeyText(id) {
     }
     return t('key_san_none');
   }
+  if (id === 'ataque') return attack128KeyText();
   if (id === 'podcast') return t('key_podcast');
   return '';
 }
@@ -20432,6 +21024,443 @@ function onDebtSubmit(ev) {
   }
   save(); resetDebtForm(); renderDebts(); showUndoToast();
 }
+
+/* ---------------- Compilación 128 · Plan de ataque ----------------
+   El año semana a semana, como las notas de la foto de Sterlin:
+   12 meses × 4 semanas de cheque, checklist de gastos / ahorro /
+   deudas por semana y una última hoja «Total del año» que suma
+   sola todo lo marcado. Para el público NO se precargan deudas de
+   nadie: el ejemplo editable trae gastos y ahorro genéricos y las
+   deudas salen de «Mis deudas» de cada persona (el remanente
+   semanal se reparte entre ellas; sin deudas, va a «Deudas /
+   fondo»). Validación al crear: gastos + ahorro + deudas =
+   ingreso semanal; si no cuadra, se muestra la diferencia y no
+   se puede crear. Marcar resuelto NO crea movimientos: cada
+   renglón resuelto ofrece «Registrar también» (una sola vez,
+   marca registered) para no duplicar; el ahorro sigue manual,
+   lo registra la persona con su confirmación. Los datos viven en
+   db.attack128 (centavos enteros): entran en export/import JSON
+   y en la sincronización de la nube igual que todo db. */
+let atk128Month = null;      /* 0-11 o 'total'; null = mes actual */
+let atk128Draft = null;      /* borrador de creación (en memoria) */
+let atk128Form = null;       /* {month, week, id|null} renglón en edición */
+
+function attack128Totals(plan) {
+  const tot = { goal: 0, done: 0, byKind: {}, byMonth: [], byName: {} };
+  for (const k of ATTACK128_KINDS) tot.byKind[k] = { goal: 0, done: 0 };
+  for (let m = 0; m < 12; m++) tot.byMonth.push({ goal: 0, done: 0 });
+  if (!plan) return tot;
+  for (const it of plan.items) {
+    tot.goal += it.amountCents;
+    tot.byKind[it.kind].goal += it.amountCents;
+    tot.byMonth[it.month].goal += it.amountCents;
+    const nk = it.kind + '|' + it.name;
+    if (!tot.byName[nk]) tot.byName[nk] = { kind: it.kind, name: it.name, goal: 0, done: 0 };
+    tot.byName[nk].goal += it.amountCents;
+    if (it.doneDate) {
+      tot.done += it.amountCents;
+      tot.byKind[it.kind].done += it.amountCents;
+      tot.byMonth[it.month].done += it.amountCents;
+      tot.byName[nk].done += it.amountCents;
+    }
+  }
+  return tot;
+}
+function attack128Pct(done, goal) {
+  return goal > 0 ? Math.min(100, Math.floor(done / goal * 100)) : 0;
+}
+function attack128KeyText() {
+  if (!db.attack128) return t('atk128_key_none');
+  const tot = attack128Totals(db.attack128);
+  return t('atk128_key', { pct: attack128Pct(tot.done, tot.goal) });
+}
+/* Mes con 5.º cheque: el día de cobro de la persona (o viernes
+   si no lo fijó) cae 5 veces en ese mes del año del plan. */
+function attack128ExtraWeek(year, month) {
+  const payday = (db.settings && typeof db.settings.payday === 'number') ? db.settings.payday : 5;
+  let count = 0;
+  const days = new Date(year, month + 1, 0).getDate();
+  for (let d = 1; d <= days; d++) {
+    if (new Date(year, month, d).getDay() === payday) count++;
+  }
+  return count >= 5;
+}
+function attack128MonthName(year, month, short) {
+  const s = new Intl.DateTimeFormat(localeTag(), { month: short ? 'short' : 'long' })
+    .format(new Date(year, month, 1));
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+function attack128PresetDraft() {
+  const now = new Date();
+  const year = now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear();
+  const rows = [
+    { kind: 'gasto', name: t('atk128_p_renta'), amountCents: 12500, debtId: null },
+    { kind: 'gasto', name: t('split_familia'), amountCents: 10000, debtId: null },
+    { kind: 'gasto', name: t('atk128_p_seguro'), amountCents: 2500, debtId: null },
+    { kind: 'gasto', name: t('atk128_p_telefono'), amountCents: 5600, debtId: null },
+    { kind: 'gasto', name: t('atk128_p_comida'), amountCents: 10000, debtId: null },
+    { kind: 'ahorro', name: t('atk128_p_inversion'), amountCents: 19300, debtId: null },
+    { kind: 'ahorro', name: t('atk128_p_vacaciones'), amountCents: 19300, debtId: null },
+    { kind: 'ahorro', name: t('split_ahorro'), amountCents: 9700, debtId: null },
+    { kind: 'ahorro', name: t('split_negocio'), amountCents: 19300, debtId: null }
+  ];
+  const rest = 140000 - rows.reduce((a, r) => a + r.amountCents, 0);
+  const pending = db.debts.filter((d) => d.status !== 'pagada' && d.amountCents > 0).slice(0, 6);
+  if (pending.length && rest > 0) {
+    const each = Math.floor(rest / pending.length);
+    pending.forEach((d, i) => {
+      rows.push({ kind: 'deuda', name: d.name, debtId: d.id,
+        amountCents: each + (i === 0 ? rest - each * pending.length : 0) });
+    });
+  } else {
+    rows.push({ kind: 'deuda', name: t('atk128_fondo'), amountCents: Math.max(0, rest), debtId: null });
+  }
+  return { year: year, weeklyIncomeCents: 140000, rows: rows };
+}
+function attack128DraftDiff(draft) {
+  return draft.rows.reduce((a, r) => a + (r.amountCents || 0), 0) - draft.weeklyIncomeCents;
+}
+function attack128Create() {
+  const draft = atk128Draft;
+  if (!draft || attack128DraftDiff(draft) !== 0) return;
+  const items = [];
+  for (let m = 0; m < 12; m++) {
+    for (let w = 0; w < 4; w++) {
+      for (const r of draft.rows) {
+        if (!r.amountCents || r.amountCents <= 0 || !cleanText(r.name, 60)) continue;
+        items.push({ id: uid(), month: m, week: w, kind: r.kind,
+          name: cleanText(r.name, 60), amountCents: r.amountCents,
+          doneDate: null, debtId: r.debtId || null, registered: false });
+      }
+    }
+  }
+  if (!items.length) return;
+  beginUndo();
+  db.attack128 = { year: draft.year, weeklyIncomeCents: draft.weeklyIncomeCents, items: items };
+  atk128Draft = null;
+  atk128Month = draft.year === new Date().getFullYear() ? new Date().getMonth() : 0;
+  save(); renderAttack128(); showToastMsg(t('atk128_created')); showUndoToast();
+}
+function attack128Toggle(item) {
+  item.doneDate = item.doneDate ? null : todayStr();
+  save(); renderAttack128();
+}
+function attack128Register(item) {
+  if (item.registered || !item.doneDate) return;
+  if (!window.confirm(t('atk128_register_confirm', { name: item.name, amount: fmt(item.amountCents) }))) return;
+  beginUndo();
+  if (item.kind === 'ahorro') {
+    db.savings.push({ id: uid(), amountCents: item.amountCents, date: todayStr(),
+      note: item.name, goalId: null, roundUpOf: null });
+  } else if (item.kind === 'deuda' && item.debtId) {
+    const debt = db.debts.find((d) => d.id === item.debtId);
+    if (debt) {
+      debt.amountCents = Math.max(0, debt.amountCents - item.amountCents);
+      if (debt.amountCents === 0) debt.status = 'pagada';
+    }
+  } else {
+    db.expenses.push({ id: uid(), amountCents: item.amountCents, category: 'Otros',
+      date: todayStr(), note: item.name, photo: null, biz: false, transfer: false,
+      accountId: null, fromSavings: false, src: null, currency: 'USD',
+      origCents: item.amountCents, rate116: null, roundUpCents: 0,
+      tripId118: null, author_id: null, author_name: null });
+  }
+  item.registered = true;
+  save(); renderAttack128(); showUndoToast();
+}
+function attack128Bar(done, goal) {
+  const wrap = el('div', 'atk128-bar');
+  const fill = el('div', 'atk128-bar-fill');
+  fill.style.width = attack128Pct(done, goal) + '%';
+  wrap.appendChild(fill);
+  return wrap;
+}
+function renderAttack128Setup(root) {
+  if (!atk128Draft) atk128Draft = attack128PresetDraft();
+  const draft = atk128Draft;
+  const card = el('section', 'card');
+  card.appendChild(el('h3', null, t('atk128_setup_title')));
+  card.appendChild(el('p', 'muted small', t('atk128_sub')));
+  card.appendChild(el('p', 'muted small', t('atk128_example_note')));
+  const top = el('div', 'atk128-setup-top');
+  const yearWrap = el('label', 'atk128-field');
+  yearWrap.appendChild(el('span', 'muted small', t('atk128_year')));
+  const yearIn = el('input'); yearIn.type = 'number'; yearIn.min = '2000'; yearIn.max = '2100';
+  yearIn.value = String(draft.year); yearIn.id = 'atk128-year';
+  yearIn.addEventListener('input', () => {
+    const y = Math.trunc(Number(yearIn.value));
+    if (Number.isFinite(y) && y >= 2000 && y <= 2100) draft.year = y;
+  });
+  yearWrap.appendChild(yearIn);
+  const incWrap = el('label', 'atk128-field');
+  incWrap.appendChild(el('span', 'muted small', t('atk128_income')));
+  const incIn = el('input'); incIn.type = 'number'; incIn.inputMode = 'decimal';
+  incIn.min = '0'; incIn.step = '0.01'; incIn.id = 'atk128-income';
+  incIn.value = (draft.weeklyIncomeCents / 100).toFixed(2);
+  incWrap.appendChild(incIn);
+  top.appendChild(yearWrap); top.appendChild(incWrap);
+  card.appendChild(top);
+  const rowsBox = el('div', 'atk128-rows');
+  const diffLine = el('p', 'atk128-diff');
+  const createBtn = el('button', 'btn btn-primary', t('atk128_create'));
+  createBtn.type = 'button'; createBtn.id = 'atk128-create';
+  const syncDiff = () => {
+    const diff = attack128DraftDiff(draft);
+    diffLine.textContent = diff === 0 ? t('atk128_diff_ok')
+      : (diff < 0 ? t('atk128_diff_missing', { amount: fmt(-diff) })
+                  : t('atk128_diff_over', { amount: fmt(diff) }));
+    diffLine.classList.toggle('atk128-diff-ok', diff === 0);
+    createBtn.disabled = diff !== 0;
+  };
+  incIn.addEventListener('input', () => {
+    const c = parseAmount(incIn.value.trim(), false);
+    draft.weeklyIncomeCents = c === null ? 0 : c;
+    syncDiff();
+  });
+  draft.rows.forEach((row, idx) => {
+    const line = el('div', 'atk128-row');
+    const nameIn = el('input', 'atk128-row-name'); nameIn.type = 'text';
+    nameIn.maxLength = 60; nameIn.value = row.name;
+    nameIn.setAttribute('aria-label', t('name_label'));
+    nameIn.addEventListener('input', () => { row.name = nameIn.value; });
+    const kindSel = el('select', 'atk128-row-kind');
+    for (const k of ATTACK128_KINDS) {
+      const o = el('option', null, t('atk128_kind_' + k)); o.value = k;
+      kindSel.appendChild(o);
+    }
+    kindSel.value = row.kind;
+    kindSel.addEventListener('change', () => { row.kind = kindSel.value; if (row.kind !== 'deuda') row.debtId = null; });
+    const amtIn = el('input', 'atk128-row-amt'); amtIn.type = 'number';
+    amtIn.inputMode = 'decimal'; amtIn.min = '0'; amtIn.step = '0.01';
+    amtIn.value = (row.amountCents / 100).toFixed(2);
+    amtIn.setAttribute('aria-label', t('amount_label'));
+    amtIn.addEventListener('input', () => {
+      const c = parseAmount(amtIn.value.trim(), false);
+      row.amountCents = c === null ? 0 : c;
+      syncDiff();
+    });
+    const del = actionButton('✕', 'btn-ghost atk128-row-del', () => {
+      draft.rows.splice(idx, 1); renderAttack128();
+    });
+    del.setAttribute('aria-label', t('btn_delete'));
+    line.appendChild(nameIn); line.appendChild(kindSel);
+    line.appendChild(amtIn); line.appendChild(del);
+    rowsBox.appendChild(line);
+  });
+  card.appendChild(rowsBox);
+  const addBtn = actionButton(t('atk128_add_row'), 'btn-secondary', () => {
+    draft.rows.push({ kind: 'gasto', name: '', amountCents: 0, debtId: null });
+    renderAttack128();
+  });
+  card.appendChild(addBtn);
+  card.appendChild(diffLine);
+  createBtn.addEventListener('click', attack128Create);
+  const acts = el('div', 'form-actions');
+  acts.appendChild(createBtn);
+  card.appendChild(acts);
+  root.appendChild(card);
+  syncDiff();
+}
+function renderAttack128Item(item) {
+  const li = el('li', 'atk128-item' + (item.doneDate ? ' done' : ''));
+  const check = el('input', 'atk128-check');
+  check.type = 'checkbox'; check.checked = !!item.doneDate;
+  check.setAttribute('aria-label', item.name);
+  check.addEventListener('change', () => attack128Toggle(item));
+  li.appendChild(check);
+  const main = el('div', 'atk128-item-main');
+  main.appendChild(el('span', 'atk128-item-name', item.name));
+  if (item.doneDate) {
+    main.appendChild(el('span', 'muted small',
+      t('atk128_done_on', { date: prettyDate(item.doneDate) })));
+  }
+  li.appendChild(main);
+  li.appendChild(el('span', 'atk128-item-amt', fmt(item.amountCents)));
+  const acts = el('div', 'atk128-item-acts');
+  if (item.doneDate && !item.registered) {
+    acts.appendChild(actionButton(t('atk128_register_also'), 'btn-secondary',
+      () => attack128Register(item)));
+  }
+  if (item.registered) acts.appendChild(el('span', 'muted small', t('atk128_registered')));
+  acts.appendChild(actionButton(t('btn_edit'), 'btn-ghost', () => {
+    atk128Form = { month: item.month, week: item.week, id: item.id };
+    renderAttack128();
+  }));
+  acts.appendChild(actionButton(t('btn_delete'), 'btn-ghost', () => {
+    beginUndo();
+    db.attack128.items = db.attack128.items.filter((x) => x.id !== item.id);
+    save(); renderAttack128(); showUndoToast();
+  }));
+  li.appendChild(acts);
+  return li;
+}
+function renderAttack128Form(root) {
+  if (!atk128Form) return;
+  const plan = db.attack128;
+  const item = atk128Form.id ? plan.items.find((x) => x.id === atk128Form.id) : null;
+  const card = el('section', 'card atk128-form');
+  card.id = 'atk128-form-card';
+  card.appendChild(el('h3', null, t(item ? 'atk128_edit_title' : 'atk128_new_title')));
+  const nameIn = el('input'); nameIn.type = 'text'; nameIn.maxLength = 60;
+  nameIn.value = item ? item.name : ''; nameIn.id = 'atk128-form-name';
+  nameIn.setAttribute('aria-label', t('name_label'));
+  nameIn.placeholder = t('name_label');
+  const kindSel = el('select'); kindSel.id = 'atk128-form-kind';
+  for (const k of ATTACK128_KINDS) {
+    const o = el('option', null, t('atk128_kind_' + k)); o.value = k;
+    kindSel.appendChild(o);
+  }
+  kindSel.value = item ? item.kind : 'gasto';
+  const amtIn = el('input'); amtIn.type = 'number'; amtIn.inputMode = 'decimal';
+  amtIn.min = '0'; amtIn.step = '0.01'; amtIn.id = 'atk128-form-amount';
+  amtIn.value = item ? (item.amountCents / 100).toFixed(2) : '';
+  amtIn.setAttribute('aria-label', t('amount_label'));
+  amtIn.placeholder = t('amount_label');
+  const err = el('p', 'error'); err.hidden = true;
+  const saveBtn = el('button', 'btn btn-primary', t('btn_save'));
+  saveBtn.type = 'button';
+  saveBtn.addEventListener('click', () => {
+    const name = cleanText(nameIn.value, 60);
+    const cents = parseAmount(amtIn.value.trim(), false);
+    if (!name) { err.textContent = t('err_name'); err.hidden = false; return; }
+    if (cents === null) { err.textContent = t('err_amount_generic'); err.hidden = false; return; }
+    beginUndo();
+    if (item) {
+      item.name = name; item.kind = kindSel.value; item.amountCents = cents;
+      if (item.kind !== 'deuda') item.debtId = null;
+    } else {
+      plan.items.push({ id: uid(), month: atk128Form.month, week: atk128Form.week,
+        kind: kindSel.value, name: name, amountCents: cents,
+        doneDate: null, debtId: null, registered: false });
+    }
+    atk128Form = null;
+    save(); renderAttack128(); showUndoToast();
+  });
+  const cancelBtn = actionButton(t('btn_cancel'), 'btn-ghost', () => {
+    atk128Form = null; renderAttack128();
+  });
+  const row = el('div', 'atk128-row');
+  row.appendChild(nameIn); row.appendChild(kindSel); row.appendChild(amtIn);
+  card.appendChild(row);
+  card.appendChild(err);
+  const acts = el('div', 'form-actions');
+  acts.appendChild(saveBtn); acts.appendChild(cancelBtn);
+  card.appendChild(acts);
+  root.appendChild(card);
+}
+function renderAttack128Month(root, plan, month) {
+  renderAttack128Form(root);
+  if (attack128ExtraWeek(plan.year, month)) {
+    root.appendChild(el('p', 'atk128-extra', t('atk128_extra_week')));
+  }
+  for (let w = 0; w < 4; w++) {
+    const items = plan.items.filter((x) => x.month === month && x.week === w);
+    const goal = items.reduce((a, x) => a + x.amountCents, 0);
+    const done = items.filter((x) => x.doneDate).reduce((a, x) => a + x.amountCents, 0);
+    const note = el('section', 'card atk128-note atk128-note-' + w);
+    const head = el('div', 'atk128-note-head');
+    head.appendChild(el('h3', null,
+      attack128MonthName(plan.year, month, false) + ' · ' + t('atk128_week', { n: w + 1 })));
+    head.appendChild(el('span', 'muted small',
+      t('atk128_week_total', { done: fmt(done), goal: fmt(goal) })));
+    note.appendChild(head);
+    note.appendChild(attack128Bar(done, goal));
+    if (!items.length) note.appendChild(el('p', 'muted small', t('atk128_empty_week')));
+    for (const kind of ATTACK128_KINDS) {
+      const group = items.filter((x) => x.kind === kind);
+      if (!group.length) continue;
+      const gGoal = group.reduce((a, x) => a + x.amountCents, 0);
+      const gDone = group.filter((x) => x.doneDate).reduce((a, x) => a + x.amountCents, 0);
+      note.appendChild(el('p', 'atk128-kind-head',
+        t('atk128_kind_total', { kind: t('atk128_kind_' + kind), done: fmt(gDone), goal: fmt(gGoal) })));
+      const ul = el('ul', 'atk128-list');
+      for (const item of group) ul.appendChild(renderAttack128Item(item));
+      note.appendChild(ul);
+    }
+    note.appendChild(actionButton(t('atk128_add_week_row'), 'btn-secondary', () => {
+      atk128Form = { month: month, week: w, id: null };
+      renderAttack128();
+      const fc = document.getElementById('atk128-form-card');
+      if (fc && fc.scrollIntoView) fc.scrollIntoView({ block: 'center' });
+    }));
+    root.appendChild(note);
+  }
+}
+function renderAttack128Total(root, plan, tot) {
+  const card = el('section', 'card atk128-total');
+  card.appendChild(el('h3', null, t('atk128_total_year') + ' ' + plan.year));
+  card.appendChild(el('p', 'atk128-total-big',
+    t('atk128_total_done', { done: fmt(tot.done), goal: fmt(tot.goal),
+      pct: attack128Pct(tot.done, tot.goal) })));
+  card.appendChild(attack128Bar(tot.done, tot.goal));
+  card.appendChild(el('p', 'muted',
+    t('atk128_total_left', { amount: fmt(Math.max(0, tot.goal - tot.done)) })));
+  for (const kind of ATTACK128_KINDS) {
+    const k = tot.byKind[kind];
+    card.appendChild(el('p', null,
+      t('atk128_kind_total', { kind: t('atk128_kind_' + kind), done: fmt(k.done), goal: fmt(k.goal) })));
+    card.appendChild(attack128Bar(k.done, k.goal));
+  }
+  const names = Object.values(tot.byName)
+    .sort((a, b) => b.goal - a.goal);
+  for (const n of names) {
+    card.appendChild(el('p', 'muted small',
+      t('atk128_progress_line', { name: n.name, done: fmt(n.done), goal: fmt(n.goal),
+        pct: attack128Pct(n.done, n.goal) })));
+  }
+  let accum = 0;
+  for (let m = 0; m < 12; m++) {
+    accum += tot.byMonth[m].done;
+    card.appendChild(el('p', 'muted small',
+      t('atk128_month_line', { month: attack128MonthName(plan.year, m, false),
+        done: fmt(tot.byMonth[m].done), accum: fmt(accum) })));
+  }
+  const del = actionButton(t('atk128_delete_plan'), 'btn-ghost atk128-delete', () => {
+    if (!window.confirm(t('atk128_delete_confirm'))) return;
+    beginUndo();
+    db.attack128 = null; atk128Month = null; atk128Form = null;
+    save(); renderAttack128(); showUndoToast();
+  });
+  card.appendChild(del);
+  root.appendChild(card);
+}
+function renderAttack128() {
+  const root = document.getElementById('attack128-root');
+  if (!root) return;
+  clearNode(root);
+  const plan = db.attack128;
+  if (!plan) { renderAttack128Setup(root); return; }
+  const tot = attack128Totals(plan);
+  if (atk128Month === null) {
+    atk128Month = plan.year === new Date().getFullYear() ? new Date().getMonth() : 0;
+  }
+  const head = el('section', 'card');
+  head.appendChild(el('h3', null, t('sec_ataque') + ' ' + plan.year));
+  head.appendChild(el('p', 'muted small', t('atk128_sub')));
+  head.appendChild(el('p', null,
+    t('atk128_total_done', { done: fmt(tot.done), goal: fmt(tot.goal),
+      pct: attack128Pct(tot.done, tot.goal) })));
+  head.appendChild(attack128Bar(tot.done, tot.goal));
+  root.appendChild(head);
+  const tabs = el('div', 'atk128-tabs');
+  for (let m = 0; m < 12; m++) {
+    const b = el('button', 'atk128-tab' + (atk128Month === m ? ' active' : ''),
+      attack128MonthName(plan.year, m, true) + ' ' +
+      attack128Pct(tot.byMonth[m].done, tot.byMonth[m].goal) + '%');
+    b.type = 'button';
+    b.addEventListener('click', () => { atk128Month = m; atk128Form = null; renderAttack128(); });
+    tabs.appendChild(b);
+  }
+  const totalBtn = el('button', 'atk128-tab atk128-tab-total' + (atk128Month === 'total' ? ' active' : ''),
+    t('atk128_total_year'));
+  totalBtn.type = 'button';
+  totalBtn.addEventListener('click', () => { atk128Month = 'total'; atk128Form = null; renderAttack128(); });
+  tabs.appendChild(totalBtn);
+  root.appendChild(tabs);
+  if (atk128Month === 'total') renderAttack128Total(root, plan, tot);
+  else renderAttack128Month(root, plan, atk128Month);
+}
+
 
 /* ---------------- SAN / TANDA ----------------
    Un solo san activo. Los participantes van en orden: la semana 1 le
@@ -35068,6 +36097,8 @@ function wireEvents() {
   if (homeAddExp105) homeAddExp105.addEventListener('click', openNewExpense105);
   const homeSubs105 = document.getElementById('home-subs105');
   if (homeSubs105) homeSubs105.addEventListener('click', goSubscriptions105);
+  const homeAttack128 = document.getElementById('home-attack128');
+  if (homeAttack128) homeAttack128.addEventListener('click', () => showView('ataque'));
   const gastosNew105 = document.getElementById('gastos-new105');
   if (gastosNew105) gastosNew105.addEventListener('click', openNewExpense105);
   const budDetect105 = document.getElementById('budget-detect-bank105');
