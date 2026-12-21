@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-12-20",
+  "actualizado": "2026-12-21",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -464,6 +464,20 @@
       "titulo": "La canción de peinarse",
       "archivo": "assets/cancion-2026-12-20-peinarse.mp3",
       "fecha": "2026-12-20"
+    },
+    {
+      "id": "dibujo-2026-12-21-mono",
+      "tipo": "dibujo",
+      "titulo": "Tito y el mono",
+      "archivo": "assets/dibujo-2026-12-21-mono.png",
+      "fecha": "2026-12-21"
+    },
+    {
+      "id": "cancion-2026-12-21-zapatos",
+      "tipo": "cancion",
+      "titulo": "La canción de los zapatos",
+      "archivo": "assets/cancion-2026-12-21-zapatos.mp3",
+      "fecha": "2026-12-21"
     }
   ]
 }
