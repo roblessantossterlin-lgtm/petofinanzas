@@ -2164,3 +2164,9 @@ body.setup-open126 #fab-universal{display:none !important}
 .atk128-diff-ok{color:#3FA34D}
 .atk128-total-big{font-size:1.25rem;font-weight:800}
 .atk128-delete{margin-top:1rem}
+
+/* Compilación 129: carpetas del Plan de ataque (próximas/archivadas) */
+.atk129-folder-head{font:inherit;font-weight:800;font-size:1rem;width:100%;text-align:left;background:none;border:none;color:var(--ink);cursor:pointer;padding:.3rem 0}
+.atk129-week-row{font:inherit;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer;padding:.55rem 0}
+.atk129-week-row:last-child{border-bottom:none}
+.atk129-carried{color:var(--accent-dark);font-weight:700}
