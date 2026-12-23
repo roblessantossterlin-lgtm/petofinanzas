@@ -103,6 +103,13 @@
       <button id="ob-interview-btn" type="button" class="btn btn-primary btn-big" data-i18n="c123_ob_cta">Empezar mi plan</button>
       <p class="muted small" data-i18n="c98_ob_hint">La IA te pregunta y arma tus datos iniciales: ingreso, pagos fijos, deudas y categorías. Nada se guarda sin que lo confirmes.</p>
     </div>
+    <!-- Compilación 131: valor antes de cuenta — el primer gasto se
+         registra sin cuenta y la cuenta se pide después del primer
+         resultado («Guarda tu plan» en Inicio). -->
+    <div class="ob-first131">
+      <button id="ob-first-expense131" type="button" class="btn btn-secondary btn-big" data-i18n="c123_firstexp_btn">Registrar mi primer gasto</button>
+      <p class="muted small" data-i18n="c131_ob_first_hint">Sin cuenta: anota tu primer gasto y mira cuánto puedes gastar hoy.</p>
+    </div>
     <div id="ob-start-wrap">
       <button id="ob-start" type="button" class="btn btn-ghost" data-i18n="c123_ob_manual">Empezar sin la IA (formularios)</button>
     </div>
@@ -215,13 +222,15 @@
       <span class="pro-bar101-d" data-i18n="c105_pro_line">$4.99 al mes · 14 días gratis · Sincronización bancaria incluida</span>
     </button>
 
-    <!-- Compilación 76: primero la cuenta, después el banco. -->
+    <!-- Compilación 131: «Guarda tu plan» — la cuenta se pide DESPUÉS
+         del primer resultado (primer gasto o las 3 preguntas), con
+         Google/Apple (SSO de la Comp. 123) o correo; «Saltar»
+         siempre visible. La pinta renderSavePlan131. -->
     <section id="home-account" class="card" hidden>
-      <h3 data-i18n="home_account_title">Crea tu cuenta de PETO Finanzas</h3>
-      <p class="muted" data-i18n="home_account_text">Guarda tu dinero en la nube, sincroniza entre dispositivos y conecta tu banco.</p>
-      <div class="form-actions">
-        <button id="home-account-btn" class="btn btn-primary" type="button" data-i18n="home_account_btn">Crear cuenta</button>
-      </div>
+      <h3 data-i18n="c123_link_title">Guarda tu plan</h3>
+      <p class="muted" data-i18n="c123_link_text">Tu plan ya está armado. Crea tu cuenta gratis para guardarlo, entrar desde cualquier dispositivo y no perder nada de lo que hicimos. Solo guardamos tu correo: nunca tu contraseña del banco.</p>
+      <p id="saveplan131-error" class="error" role="alert" hidden></p>
+      <div class="form-actions" id="home-account-actions131"></div>
     </section>
 
     <div id="home-bank" hidden></div>
@@ -326,6 +335,20 @@
       <button id="home-subs105" class="btn btn-secondary" type="button" data-i18n="c105_subs_btn">🔁 Suscripciones</button>
       <button id="home-attack128" class="btn btn-secondary" type="button" data-i18n="atk128_home_btn">🎯 Plan de ataque</button>
     </div>
+
+    <!-- Compilación 131: 3 preguntas / línea del plan, lista de
+         arranque y sugerencia de widget — bajo la fila de acciones
+         y fuera de la tarjeta verde compacta. Las pintan
+         renderWelcome131 / renderChecklist131 / renderWidget131. -->
+    <section id="welcome131-card" class="card" hidden></section>
+    <section id="checklist131-card" class="card" hidden></section>
+    <section id="widget131-card" class="card" hidden></section>
+
+    <!-- Compilación 130: tarjeta del motor de reseñas (uso real,
+         una sola vez, «Ahora no» pospone 7 días). La pinta
+         paintReviewCard130; en el teléfono el botón abre el
+         diálogo nativo sin salir de la app. -->
+    <section id="review-card-home" class="card" hidden></section>
 
     <section id="payday-card" class="card" hidden>
       <h3 data-i18n="pay18_title">Resumen de tu día de cobro</h3>

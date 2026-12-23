@@ -2170,3 +2170,31 @@ body.setup-open126 #fab-universal{display:none !important}
 .atk129-week-row{font:inherit;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer;padding:.55rem 0}
 .atk129-week-row:last-child{border-bottom:none}
 .atk129-carried{color:var(--accent-dark);font-weight:700}
+
+/* Compilación 131 · Bienvenida que da valor primero: 3 preguntas con
+   chips, línea del plan, lista de arranque y vista previa del widget.
+   Todo en el flujo normal de Inicio (fuera de la tarjeta verde), así
+   el área segura de iOS la respeta el contenedor de siempre. */
+.c131-q-label{font-weight:700;margin:.7rem 0 .35rem}
+.c131-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.c131-chip{flex:1 1 30%;min-height:44px}
+.c131-chip.active{background:var(--accent,#1a7f4b);color:#fff;border-color:transparent}
+.c131-income-row{display:flex;gap:.5rem}
+.c131-income{flex:1 1 auto;min-width:0}
+.c131-freq{flex:0 1 42%}
+.c131-plan-line{font-weight:700;margin:.2rem 0}
+.welcome131-plan .form-actions{margin-top:.3rem}
+.c131-check-row{display:flex;align-items:center;gap:.6rem;padding:.45rem 0;border-bottom:1px solid rgba(127,127,127,.18)}
+.c131-check-row:last-of-type{border-bottom:0}
+.c131-check-mark{flex:0 0 1.4rem;text-align:center;font-weight:800}
+.c131-check-row.done .c131-check-mark{color:var(--accent,#1a7f4b)}
+.c131-check-row.done .c131-check-label{opacity:.65;text-decoration:line-through}
+.c131-check-label{flex:1 1 auto}
+.c131-check-go{min-width:44px;min-height:44px;font-size:1.2rem}
+.c131-widget-preview{display:flex;flex-direction:column;align-items:center;gap:.15rem;margin:.7rem auto;padding:.9rem 1rem;max-width:280px;border-radius:20px;background:linear-gradient(135deg,#14532d,#1a7f4b);color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.c131-widget-preview-label{font-size:.82rem;opacity:.9}
+.c131-widget-preview-amount{font-size:2rem;font-weight:800;letter-spacing:-.02em}
+.c131-widget-preview-brand{font-size:.78rem;opacity:.85}
+.c131-widget-steps{margin:.5rem 0 .5rem 1.2rem;padding:0}
+.c131-widget-steps li{margin:.3rem 0}
+.ob-first131{margin:.6rem 0}
