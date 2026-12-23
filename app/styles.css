@@ -1911,6 +1911,8 @@ html[data-theme="oscuro"] .chat-pill93{background:rgba(19,19,43,.45)}
 .ob-lang-top label{font-weight:600;white-space:nowrap;margin:0}
 .ob-lang-top select{width:auto;max-width:62%;min-height:var(--tap);padding:.45rem .6rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
 .welcome-box .ob-demo,.welcome-box .ob-signin{margin-top:.1rem}
+/* Compilación 132: botones apilados de crear cuenta (Google/Apple) sobre «Ya tengo cuenta» */
+.welcome-box .ob-signin .btn{margin-top:.5rem}
 .welcome-box .ob-demo p,.welcome-box .ob-signin p,.welcome-box .ob-interview p{margin:.3rem 0 0}
 .welcome-box #ob-note{margin:.35rem 0 0}
 /* P22(a): el panel de Sign in de la bienvenida no vive en una

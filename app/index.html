@@ -122,6 +122,13 @@
          de la web): entra con su cuenta en la nube y sus datos
          bajan solos, sin pasar por el alta ni por Ajustes. -->
     <div class="ob-signin" id="ob-signin">
+      <!-- Compilación 132: crear cuenta con Google/Apple visible
+           desde la bienvenida (mismo SSO de «Guarda tu plan»);
+           Apple se oculta en Android desde app.js. Si la cuenta
+           ya existía, el mismo botón entra. -->
+      <button id="ob-create-google132" type="button" class="btn btn-secondary" data-i18n="c132_ob_google">Crear cuenta con Google</button>
+      <button id="ob-create-apple132" type="button" class="btn btn-secondary" data-i18n="c132_ob_apple">Crear cuenta con Apple</button>
+      <p id="ob-create-error132" class="error" role="alert" hidden></p>
       <button id="ob-signin-open" type="button" class="btn btn-ghost" data-i18n="ob_signin_btn">Ya tengo cuenta · Iniciar sesión</button>
       <p class="muted small" data-i18n="ob_signin_help">Si ya usas PETO Finanzas en otro teléfono o en la web, entra con tu correo y tus datos bajan solos.</p>
     </div>
