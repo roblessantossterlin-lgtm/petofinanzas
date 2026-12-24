@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-12-23",
+  "actualizado": "2026-12-24",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -506,6 +506,20 @@
       "titulo": "La canción de poner la mesa",
       "archivo": "assets/cancion-2026-12-23-mesa.mp3",
       "fecha": "2026-12-23"
+    },
+    {
+      "id": "dibujo-2026-12-24-reno",
+      "tipo": "dibujo",
+      "titulo": "Tito y el reno",
+      "archivo": "assets/dibujo-2026-12-24-reno.png",
+      "fecha": "2026-12-24"
+    },
+    {
+      "id": "cancion-2026-12-24-mascota",
+      "tipo": "cancion",
+      "titulo": "La canción de la mascota",
+      "archivo": "assets/cancion-2026-12-24-mascota.mp3",
+      "fecha": "2026-12-24"
     }
   ]
 }
