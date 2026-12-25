@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-12-24",
+  "actualizado": "2026-12-25",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -520,6 +520,20 @@
       "titulo": "La canción de la mascota",
       "archivo": "assets/cancion-2026-12-24-mascota.mp3",
       "fecha": "2026-12-24"
+    },
+    {
+      "id": "dibujo-2026-12-25-navidad",
+      "tipo": "dibujo",
+      "titulo": "Tito y el árbol de Navidad",
+      "archivo": "assets/dibujo-2026-12-25-navidad.png",
+      "fecha": "2026-12-25"
+    },
+    {
+      "id": "cancion-2026-12-25-barrer",
+      "tipo": "cancion",
+      "titulo": "La canción de barrer",
+      "archivo": "assets/cancion-2026-12-25-barrer.mp3",
+      "fecha": "2026-12-25"
     }
   ]
 }
