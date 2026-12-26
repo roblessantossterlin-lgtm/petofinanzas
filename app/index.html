@@ -1701,6 +1701,14 @@
             <div id="setacc-cloud-body" hidden>
             <p class="muted small set92-oneline" data-i18n="cloud_help">Con una cuenta, tus datos se guardan también en la nube y se sincronizan: si cambias de teléfono, entras con tu correo y todo sigue ahí. Sin cuenta, la app funciona solo en este teléfono, como siempre.</p>
             <div id="cloud-signedout">
+              <!-- Compilación 133: entrar con Google/Apple también en
+                   Ajustes → Cuenta en la nube (mismo cloudSso123 de la
+                   bienvenida); Apple oculto en Android. -->
+              <div class="form-actions" id="cloud-sso133">
+                <button id="btn-cloud-google133" type="button" class="btn btn-secondary" data-i18n="c133_sso_google">Entrar con Google</button>
+                <button id="btn-cloud-apple133" type="button" class="btn btn-secondary" data-i18n="c133_sso_apple">Entrar con Apple</button>
+              </div>
+              <p class="muted small" data-i18n="c133_sso_or">o con tu correo</p>
               <label for="cloud-name" data-i18n="set_name_label">Tu nombre</label>
               <input id="cloud-name" type="text" autocomplete="name" maxlength="40">
               <label for="cloud-email" data-i18n="cloud_email">Correo electrónico</label>

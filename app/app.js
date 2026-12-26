@@ -36,8 +36,8 @@ applyPlatformClass();
 
 /* ---------------- Constantes ---------------- */
 const DB_KEY = 'cgastos.db.v1';
-const BUILD_LABEL = 'Compilación 132';
-const BUILD_NUM = 132;
+const BUILD_LABEL = 'Compilación 133';
+const BUILD_NUM = 133;
 /* Compilación 58 (informe de testers, día 6): la etiqueta visible se
    lee en el idioma activo — en inglés el pie ya no termina en la
    palabra española «Compilación». BUILD_LABEL queda como forma
@@ -1938,7 +1938,7 @@ es: {
   c130_review_text_ios: 'Si PETO Finanzas te ayuda a cuidar tu dinero, una reseña en la App Store nos ayuda muchísimo a llegar a más personas. ¡Gracias!',
   c130_review_text_web: 'Si PETO Finanzas te ayuda a cuidar tu dinero, una reseña en tu tienda nos ayuda muchísimo a llegar a más personas. ¡Gracias!',
   review_yes: '⭐ Calificar en Google Play', c130_review_yes_ios: '⭐ Calificar en la App Store', review_no: 'Ahora no',
-  c132_ob_google: 'Crear cuenta con Google', c132_ob_apple: 'Crear cuenta con Apple',
+  c132_ob_google: 'Crear cuenta con Google', c132_ob_apple: 'Crear cuenta con Apple', c133_sso_google: 'Entrar con Google', c133_sso_apple: 'Entrar con Apple', c133_sso_or: 'o con tu correo',
   c131_ob_first_hint: "Sin cuenta: anota tu primer gasto y mira cuánto puedes gastar hoy.", c131_q_title: "3 preguntas y tu Inicio se arma a tu medida", c131_q_sub: "Toma menos de un minuto. Puedes saltarlo y hacerlo luego.", c131_q_goal: "1. ¿Cuál es tu meta?", c131_goal_save: "Ahorrar", c131_goal_debt: "Salir de deudas", c131_goal_control: "Controlar mis gastos", c131_q_income: "2. ¿Cuánto ganas y cada cuánto?", c131_income_ph: "Tu ingreso (ej.: 800)", c131_q_pain: "3. ¿Qué es lo que más te duele?", c131_pain_small: "Los gastos pequeños", c131_pain_debt: "Mis deudas", c131_pain_month: "Llegar a fin de mes", c131_q_save: "Guardar y ver mi plan", c131_skip: "Saltar", c131_plan_line: "Tu meta: {goal} · Ingreso: {amount} ({freq})", c131_plan_line_noinc: "Tu meta: {goal}", c131_edit: "Editar mis respuestas", c131_spend_estimate: "Estimación según tu ingreso declarado. Se afina cuando armes tu presupuesto.", c131_saveplan_email: "Crear cuenta con correo", c131_check_title: "Tu lista de arranque", c131_check_expense: "Registrar tu primer gasto", c131_check_goal: "Elegir tu meta", c131_check_widget: "Poner el widget en tu pantalla", c131_check_review: "Calificar PETO Finanzas", c131_check_dismiss: "Ocultar esta lista", c131_review_later: "La reseña se pide tras usar la app unos días: sigue anotando y te la pediremos aquí.", c131_widget_title: "Tu dinero, sin abrir la app", c131_widget_text: "Pon el widget de PETO Finanzas en tu pantalla de inicio y mira cuánto puedes gastar hoy de un vistazo.", c131_widget_add: "Agregar el widget", c131_widget_ios1: "Mantén presionada tu pantalla de inicio.", c131_widget_ios2: "Toca el botón + de arriba.", c131_widget_ios3: "Busca PETO Finanzas y toca Agregar widget.", c131_widget_done_btn: "Ya lo agregué", c131_widget_android_manual: "Mantén presionada tu pantalla de inicio, toca Widgets y elige PETO Finanzas.", c131_widget_unsupported: "Este teléfono no deja agregar el widget con un toque: hazlo a mano desde tu pantalla de inicio.",
   share_report_title: 'Mi resumen de PETO Finanzas',
   notif_fixed_title: 'Pago fijo mañana', notif_fixed_today: 'Pago fijo hoy', notif_fixed_body: '{name} · {amount}',
@@ -2826,7 +2826,7 @@ en: {
   c130_review_text_ios: 'If PETO Finanzas helps you look after your money, a review on the App Store helps us a lot to reach more people. Thank you!',
   c130_review_text_web: 'If PETO Finanzas helps you look after your money, a review in your app store helps us a lot to reach more people. Thank you!',
   review_yes: '⭐ Rate on Google Play', c130_review_yes_ios: '⭐ Rate on the App Store', review_no: 'Not now',
-  c132_ob_google: 'Create account with Google', c132_ob_apple: 'Create account with Apple',
+  c132_ob_google: 'Create account with Google', c132_ob_apple: 'Create account with Apple', c133_sso_google: 'Sign in with Google', c133_sso_apple: 'Sign in with Apple', c133_sso_or: 'or with your email',
   c131_ob_first_hint: "No account needed: record your first expense and see how much you can spend today.", c131_q_title: "3 questions and your Home is built around you", c131_q_sub: "It takes under a minute. You can skip it and do it later.", c131_q_goal: "1. What is your goal?", c131_goal_save: "Save money", c131_goal_debt: "Get out of debt", c131_goal_control: "Control my spending", c131_q_income: "2. How much do you earn, and how often?", c131_income_ph: "Your income (e.g. 800)", c131_q_pain: "3. What hurts the most?", c131_pain_small: "Small expenses", c131_pain_debt: "My debts", c131_pain_month: "Making it to month-end", c131_q_save: "Save and see my plan", c131_skip: "Skip", c131_plan_line: "Your goal: {goal} · Income: {amount} ({freq})", c131_plan_line_noinc: "Your goal: {goal}", c131_edit: "Edit my answers", c131_spend_estimate: "Estimate based on the income you told us. It gets sharper once you build your budget.", c131_saveplan_email: "Create account with email", c131_check_title: "Your starter checklist", c131_check_expense: "Record your first expense", c131_check_goal: "Choose your goal", c131_check_widget: "Put the widget on your screen", c131_check_review: "Rate PETO Finanzas", c131_check_dismiss: "Hide this list", c131_review_later: "We ask for a review after a few days of use: keep recording and we will ask you here.", c131_widget_title: "Your money, without opening the app", c131_widget_text: "Put the PETO Finanzas widget on your home screen and see how much you can spend today at a glance.", c131_widget_add: "Add the widget", c131_widget_ios1: "Press and hold your home screen.", c131_widget_ios2: "Tap the + button at the top.", c131_widget_ios3: "Find PETO Finanzas and tap Add widget.", c131_widget_done_btn: "I already added it", c131_widget_android_manual: "Press and hold your home screen, tap Widgets and choose PETO Finanzas.", c131_widget_unsupported: "This phone does not allow one-tap widget adding: add it manually from your home screen.",
   share_report_title: 'My PETO Finanzas summary',
   notif_fixed_title: 'Fixed payment tomorrow', notif_fixed_today: 'Fixed payment today', notif_fixed_body: '{name} · {amount}',
@@ -3736,7 +3736,7 @@ it: {
   c130_review_text_ios: 'Se PETO Finanzas ti aiuta a prenderti cura dei tuoi soldi, una recensione su App Store ci aiuta moltissimo a raggiungere più persone. Grazie!',
   c130_review_text_web: 'Se PETO Finanzas ti aiuta a prenderti cura dei tuoi soldi, una recensione nel tuo store ci aiuta moltissimo a raggiungere più persone. Grazie!',
   review_yes: '⭐ Valuta su Google Play', c130_review_yes_ios: '⭐ Valuta su App Store',
-  c132_ob_google: 'Crea un account con Google', c132_ob_apple: 'Crea un account con Apple',
+  c132_ob_google: 'Crea un account con Google', c132_ob_apple: 'Crea un account con Apple', c133_sso_google: 'Accedi con Google', c133_sso_apple: 'Accedi con Apple', c133_sso_or: 'o con la tua email',
   c131_ob_first_hint: "Senza account: registra la tua prima spesa e guarda quanto puoi spendere oggi.", c131_q_title: "3 domande e la tua Home si costruisce su di te", c131_q_sub: "Ci vuole meno di un minuto. Puoi saltarlo e farlo dopo.", c131_q_goal: "1. Qual è il tuo obiettivo?", c131_goal_save: "Risparmiare", c131_goal_debt: "Uscire dai debiti", c131_goal_control: "Controllare le mie spese", c131_q_income: "2. Quanto guadagni e ogni quanto?", c131_income_ph: "Il tuo reddito (es.: 800)", c131_q_pain: "3. Cosa ti pesa di più?", c131_pain_small: "Le piccole spese", c131_pain_debt: "I miei debiti", c131_pain_month: "Arrivare a fine mese", c131_q_save: "Salva e guarda il mio piano", c131_skip: "Salta", c131_plan_line: "Il tuo obiettivo: {goal} · Reddito: {amount} ({freq})", c131_plan_line_noinc: "Il tuo obiettivo: {goal}", c131_edit: "Modifica le mie risposte", c131_spend_estimate: "Stima in base al reddito che ci hai detto. Si affina quando crei il tuo budget.", c131_saveplan_email: "Crea account con email", c131_check_title: "La tua lista di partenza", c131_check_expense: "Registra la tua prima spesa", c131_check_goal: "Scegli il tuo obiettivo", c131_check_widget: "Metti il widget sulla tua schermata", c131_check_review: "Valuta PETO Finanzas", c131_check_dismiss: "Nascondi questa lista", c131_review_later: "La recensione si chiede dopo alcuni giorni di uso: continua a registrare e te la chiederemo qui.", c131_widget_title: "I tuoi soldi, senza aprire la app", c131_widget_text: "Metti il widget di PETO Finanzas sulla schermata principale e guarda quanto puoi spendere oggi a colpo d’occhio.", c131_widget_add: "Aggiungi il widget", c131_widget_ios1: "Tieni premuta la schermata principale.", c131_widget_ios2: "Tocca il pulsante + in alto.", c131_widget_ios3: "Cerca PETO Finanzas e tocca Aggiungi widget.", c131_widget_done_btn: "L’ho già aggiunto", c131_widget_android_manual: "Tieni premuta la schermata principale, tocca Widget e scegli PETO Finanzas.", c131_widget_unsupported: "Questo telefono non permette di aggiungere il widget con un tocco: fallo a mano dalla schermata principale.",
   review_no: 'Non ora',
   share_report_title: 'Il mio riepilogo di PETO Finanzas',
@@ -4867,7 +4867,7 @@ pt: {
   c130_review_text_ios: 'Se o PETO Finanzas te ajuda a cuidar do seu dinheiro, uma avaliação no App Store nos ajuda muito a alcançar mais pessoas. Obrigado!',
   c130_review_text_web: 'Se o PETO Finanzas te ajuda a cuidar do seu dinheiro, uma avaliação na sua loja de apps nos ajuda muito a alcançar mais pessoas. Obrigado!',
   review_yes: '⭐ Avaliar no Google Play', c130_review_yes_ios: '⭐ Avaliar no App Store',
-  c132_ob_google: 'Criar conta com Google', c132_ob_apple: 'Criar conta com Apple',
+  c132_ob_google: 'Criar conta com Google', c132_ob_apple: 'Criar conta com Apple', c133_sso_google: 'Entrar com o Google', c133_sso_apple: 'Entrar com a Apple', c133_sso_or: 'ou com seu e-mail',
   c131_ob_first_hint: "Sem conta: anote seu primeiro gasto e veja quanto você pode gastar hoje.", c131_q_title: "3 perguntas e sua tela inicial se monta do seu jeito", c131_q_sub: "Leva menos de um minuto. Você pode pular e fazer depois.", c131_q_goal: "1. Qual é a sua meta?", c131_goal_save: "Economizar", c131_goal_debt: "Sair das dívidas", c131_goal_control: "Controlar meus gastos", c131_q_income: "2. Quanto você ganha e com que frequência?", c131_income_ph: "Sua renda (ex.: 800)", c131_q_pain: "3. O que mais dói?", c131_pain_small: "Os gastos pequenos", c131_pain_debt: "Minhas dívidas", c131_pain_month: "Chegar ao fim do mês", c131_q_save: "Salvar e ver meu plano", c131_skip: "Pular", c131_plan_line: "Sua meta: {goal} · Renda: {amount} ({freq})", c131_plan_line_noinc: "Sua meta: {goal}", c131_edit: "Editar minhas respostas", c131_spend_estimate: "Estimativa com base na renda que você informou. Ela fica mais precisa quando você montar seu orçamento.", c131_saveplan_email: "Criar conta com e-mail", c131_check_title: "Sua lista de começo", c131_check_expense: "Anotar seu primeiro gasto", c131_check_goal: "Escolher sua meta", c131_check_widget: "Colocar o widget na sua tela", c131_check_review: "Avaliar o PETO Finanzas", c131_check_dismiss: "Ocultar esta lista", c131_review_later: "A avaliação é pedida após alguns dias de uso: continue anotando e pediremos aqui.", c131_widget_title: "Seu dinheiro, sem abrir o app", c131_widget_text: "Coloque o widget do PETO Finanzas na sua tela inicial e veja quanto você pode gastar hoje num relance.", c131_widget_add: "Adicionar o widget", c131_widget_ios1: "Pressione e segure sua tela inicial.", c131_widget_ios2: "Toque no botão + no topo.", c131_widget_ios3: "Procure PETO Finanzas e toque em Adicionar widget.", c131_widget_done_btn: "Já adicionei", c131_widget_android_manual: "Pressione e segure sua tela inicial, toque em Widgets e escolha PETO Finanzas.", c131_widget_unsupported: "Este telefone não permite adicionar o widget com um toque: faça manualmente pela tela inicial.",
   review_no: 'Agora não',
   share_report_title: 'Meu resumo do PETO Finanzas',
@@ -5998,7 +5998,7 @@ fr: {
   c130_review_text_ios: 'Si PETO Finanzas t’aide à prendre soin de ton argent, un avis sur App Store nous aide beaucoup à toucher plus de monde. Merci !',
   c130_review_text_web: 'Si PETO Finanzas t’aide à prendre soin de ton argent, un avis dans ta boutique d’applications nous aide beaucoup à toucher plus de monde. Merci !',
   review_yes: '⭐ Noter sur Google Play', c130_review_yes_ios: '⭐ Noter sur App Store',
-  c132_ob_google: 'Créer un compte avec Google', c132_ob_apple: 'Créer un compte avec Apple',
+  c132_ob_google: 'Créer un compte avec Google', c132_ob_apple: 'Créer un compte avec Apple', c133_sso_google: 'Se connecter avec Google', c133_sso_apple: 'Se connecter avec Apple', c133_sso_or: 'ou avec votre e-mail',
   c131_ob_first_hint: "Sans compte : note ta première dépense et vois combien tu peux dépenser aujourd’hui.", c131_q_title: "3 questions et ton accueil se construit pour toi", c131_q_sub: "Moins d’une minute. Tu peux passer et le faire plus tard.", c131_q_goal: "1. Quel est ton objectif ?", c131_goal_save: "Épargner", c131_goal_debt: "Sortir des dettes", c131_goal_control: "Contrôler mes dépenses", c131_q_income: "2. Combien gagnes-tu, et à quelle fréquence ?", c131_income_ph: "Ton revenu (ex. : 800)", c131_q_pain: "3. Qu’est-ce qui te pèse le plus ?", c131_pain_small: "Les petites dépenses", c131_pain_debt: "Mes dettes", c131_pain_month: "Tenir jusqu’à la fin du mois", c131_q_save: "Enregistrer et voir mon plan", c131_skip: "Passer", c131_plan_line: "Ton objectif : {goal} · Revenu : {amount} ({freq})", c131_plan_line_noinc: "Ton objectif : {goal}", c131_edit: "Modifier mes réponses", c131_spend_estimate: "Estimation selon le revenu indiqué. Elle s’affine quand tu crées ton budget.", c131_saveplan_email: "Créer un compte avec e-mail", c131_check_title: "Ta liste de démarrage", c131_check_expense: "Noter ta première dépense", c131_check_goal: "Choisir ton objectif", c131_check_widget: "Mettre le widget sur ton écran", c131_check_review: "Noter PETO Finanzas", c131_check_dismiss: "Masquer cette liste", c131_review_later: "L’avis se demande après quelques jours d’usage : continue de noter et on te le demandera ici.", c131_widget_title: "Ton argent, sans ouvrir l’app", c131_widget_text: "Mets le widget PETO Finanzas sur ton écran d’accueil et vois d’un coup d’œil combien tu peux dépenser aujourd’hui.", c131_widget_add: "Ajouter le widget", c131_widget_ios1: "Appuie longuement sur ton écran d’accueil.", c131_widget_ios2: "Touche le bouton + en haut.", c131_widget_ios3: "Cherche PETO Finanzas et touche Ajouter le widget.", c131_widget_done_btn: "Je l’ai déjà ajouté", c131_widget_android_manual: "Appuie longuement sur ton écran d’accueil, touche Widgets et choisis PETO Finanzas.", c131_widget_unsupported: "Ce téléphone ne permet pas l’ajout en un toucher : fais-le à la main depuis ton écran d’accueil.",
   review_no: 'Pas maintenant',
   share_report_title: 'Mon résumé PETO Finanzas',
@@ -7129,7 +7129,7 @@ de: {
   c130_review_text_ios: 'Wenn dir PETO Finanzas hilft, auf dein Geld aufzupassen, hilft uns eine Bewertung bei App Store sehr, mehr Menschen zu erreichen. Danke!',
   c130_review_text_web: 'Wenn dir PETO Finanzas hilft, auf dein Geld aufzupassen, hilft uns eine Bewertung in deinem App-Store sehr, mehr Menschen zu erreichen. Danke!',
   review_yes: '⭐ Bei Google Play bewerten', c130_review_yes_ios: '⭐ Bei App Store bewerten',
-  c132_ob_google: 'Konto mit Google erstellen', c132_ob_apple: 'Konto mit Apple erstellen',
+  c132_ob_google: 'Konto mit Google erstellen', c132_ob_apple: 'Konto mit Apple erstellen', c133_sso_google: 'Mit Google anmelden', c133_sso_apple: 'Mit Apple anmelden', c133_sso_or: 'oder mit deiner E-Mail',
   c131_ob_first_hint: "Ohne Konto: Trage deine erste Ausgabe ein und sieh, wie viel du heute ausgeben kannst.", c131_q_title: "3 Fragen und dein Startbildschirm passt zu dir", c131_q_sub: "Weniger als eine Minute. Du kannst es überspringen und später machen.", c131_q_goal: "1. Was ist dein Ziel?", c131_goal_save: "Sparen", c131_goal_debt: "Schulden loswerden", c131_goal_control: "Meine Ausgaben kontrollieren", c131_q_income: "2. Wie viel verdienst du, und wie oft?", c131_income_ph: "Dein Einkommen (z. B. 800)", c131_q_pain: "3. Was tut am meisten weh?", c131_pain_small: "Die kleinen Ausgaben", c131_pain_debt: "Meine Schulden", c131_pain_month: "Bis zum Monatsende kommen", c131_q_save: "Speichern und meinen Plan sehen", c131_skip: "Überspringen", c131_plan_line: "Dein Ziel: {goal} · Einkommen: {amount} ({freq})", c131_plan_line_noinc: "Dein Ziel: {goal}", c131_edit: "Meine Antworten ändern", c131_spend_estimate: "Schätzung nach deinem angegebenen Einkommen. Sie wird genauer, wenn du dein Budget erstellst.", c131_saveplan_email: "Konto mit E-Mail erstellen", c131_check_title: "Deine Startliste", c131_check_expense: "Trage deine erste Ausgabe ein", c131_check_goal: "Wähle dein Ziel", c131_check_widget: "Lege das Widget auf deinen Bildschirm", c131_check_review: "PETO Finanzas bewerten", c131_check_dismiss: "Diese Liste ausblenden", c131_review_later: "Die Bewertung fragen wir nach ein paar Tagen Nutzung: Trage weiter ein, wir fragen dich hier.", c131_widget_title: "Dein Geld, ohne die App zu öffnen", c131_widget_text: "Lege das PETO Finanzas Widget auf deinen Startbildschirm und sieh auf einen Blick, wie viel du heute ausgeben kannst.", c131_widget_add: "Widget hinzufügen", c131_widget_ios1: "Halte deinen Startbildschirm gedrückt.", c131_widget_ios2: "Tippe oben auf die Schaltfläche +.", c131_widget_ios3: "Suche PETO Finanzas und tippe auf Widget hinzufügen.", c131_widget_done_btn: "Ich habe es schon hinzugefügt", c131_widget_android_manual: "Halte deinen Startbildschirm gedrückt, tippe auf Widgets und wähle PETO Finanzas.", c131_widget_unsupported: "Dieses Telefon erlaubt kein Hinzufügen mit einem Tipp: Füge es manuell über deinen Startbildschirm hinzu.",
   review_no: 'Nicht jetzt',
   share_report_title: 'Meine PETO Finanzas-Übersicht',
@@ -8260,7 +8260,7 @@ zh: {
   c130_review_text_ios: '如果 PETO Finanzas 帮你管好了钱，在 App Store 上留个评价能帮我们触达更多人。谢谢！',
   c130_review_text_web: '如果 PETO Finanzas 帮你管好了钱，在你的应用商店留个评价能帮我们触达更多人。谢谢！',
   review_yes: '⭐ 在 Google Play 上评价', c130_review_yes_ios: '⭐ 在 App Store 上评价',
-  c132_ob_google: '使用 Google 创建账户', c132_ob_apple: '使用 Apple 创建账户',
+  c132_ob_google: '使用 Google 创建账户', c132_ob_apple: '使用 Apple 创建账户', c133_sso_google: '使用 Google 登录', c133_sso_apple: '使用 Apple 登录', c133_sso_or: '或使用邮箱',
   c131_ob_first_hint: "无需账户：记下你的第一笔支出，看看今天能花多少钱。", c131_q_title: "3个问题，你的首页就按你来定制", c131_q_sub: "不到一分钟。可以跳过，稍后再做。", c131_q_goal: "1. 你的目标是什么？", c131_goal_save: "存钱", c131_goal_debt: "摆脱债务", c131_goal_control: "控制我的支出", c131_q_income: "2. 你收入多少，多久一次？", c131_income_ph: "你的收入（例如 800）", c131_q_pain: "3. 什么最让你头疼？", c131_pain_small: "小额支出", c131_pain_debt: "我的债务", c131_pain_month: "撑到月底", c131_q_save: "保存并查看我的计划", c131_skip: "跳过", c131_plan_line: "你的目标：{goal} · 收入：{amount}（{freq}）", c131_plan_line_noinc: "你的目标：{goal}", c131_edit: "修改我的回答", c131_spend_estimate: "根据你填写的收入估算。建立预算后会更准确。", c131_saveplan_email: "用邮箱创建账户", c131_check_title: "你的起步清单", c131_check_expense: "记下你的第一笔支出", c131_check_goal: "选择你的目标", c131_check_widget: "把小组件放到屏幕上", c131_check_review: "评价 PETO Finanzas", c131_check_dismiss: "隐藏此清单", c131_review_later: "使用几天后我们会请你评价：继续记账，我们会在这里问你。", c131_widget_title: "不打开应用也能看你的钱", c131_widget_text: "把 PETO Finanzas 小组件放到主屏幕，一眼看到今天能花多少。", c131_widget_add: "添加小组件", c131_widget_ios1: "长按你的主屏幕。", c131_widget_ios2: "点顶部的 + 按钮。", c131_widget_ios3: "找到 PETO Finanzas，点添加小组件。", c131_widget_done_btn: "我已经添加了", c131_widget_android_manual: "长按主屏幕，点小组件，选择 PETO Finanzas。", c131_widget_unsupported: "这部手机不支持一键添加小组件：请从主屏幕手动添加。",
   review_no: '以后再说',
   share_report_title: '我的 PETO Finanzas 汇总',
@@ -9391,7 +9391,7 @@ ja: {
   c130_review_text_ios: 'PETO Finanzasがお金の管理に役立っているなら、App Storeでのレビューがより多くの人に届ける大きな助けになります。ありがとうございます！',
   c130_review_text_web: 'PETO Finanzasがお金の管理に役立っているなら、あなたのアプリストアでのレビューがより多くの人に届ける大きな助けになります。ありがとうございます！',
   review_yes: '⭐ Google Playで評価', c130_review_yes_ios: '⭐ App Storeで評価',
-  c132_ob_google: 'Googleでアカウントを作成', c132_ob_apple: 'Appleでアカウントを作成',
+  c132_ob_google: 'Googleでアカウントを作成', c132_ob_apple: 'Appleでアカウントを作成', c133_sso_google: 'Googleでログイン', c133_sso_apple: 'Appleでログイン', c133_sso_or: 'またはメールで',
   c131_ob_first_hint: "アカウント不要：最初の支出を記録して、今日いくら使えるか見てみよう。", c131_q_title: "3つの質問で、ホームがあなた仕様になります", c131_q_sub: "1分もかかりません。スキップして後でもできます。", c131_q_goal: "1. あなたの目標は？", c131_goal_save: "貯める", c131_goal_debt: "借金をなくす", c131_goal_control: "支出をコントロールする", c131_q_income: "2. 収入はいくらで、どのくらいの頻度ですか？", c131_income_ph: "あなたの収入（例：800）", c131_q_pain: "3. 一番つらいのは何ですか？", c131_pain_small: "小さな支出", c131_pain_debt: "借金", c131_pain_month: "月末までもたせること", c131_q_save: "保存してプランを見る", c131_skip: "スキップ", c131_plan_line: "あなたの目標：{goal} · 収入：{amount}（{freq}）", c131_plan_line_noinc: "あなたの目標：{goal}", c131_edit: "回答を編集", c131_spend_estimate: "入力した収入に基づく推定です。予算を作るとより正確になります。", c131_saveplan_email: "メールでアカウント作成", c131_check_title: "スタートチェックリスト", c131_check_expense: "最初の支出を記録", c131_check_goal: "目標を選ぶ", c131_check_widget: "ウィジェットを画面に置く", c131_check_review: "PETO Finanzasを評価", c131_check_dismiss: "このリストを隠す", c131_review_later: "レビューは数日使った後にお願いします。記録を続けてください。ここでお聞きします。", c131_widget_title: "アプリを開かずに、お金を確認", c131_widget_text: "PETO Finanzasのウィジェットをホーム画面に置いて、今日使える金額をひと目で確認。", c131_widget_add: "ウィジェットを追加", c131_widget_ios1: "ホーム画面を長押し。", c131_widget_ios2: "上の + ボタンをタップ。", c131_widget_ios3: "PETO Finanzasを探して「ウィジェットを追加」をタップ。", c131_widget_done_btn: "もう追加した", c131_widget_android_manual: "ホーム画面を長押しし、ウィジェットをタップしてPETO Finanzasを選ぶ。", c131_widget_unsupported: "この電話ではワンタップ追加ができません。ホーム画面から手動で追加してください。",
   review_no: '後で',
   share_report_title: '私のPETO Finanzas概要',
@@ -10522,7 +10522,7 @@ ko: {
   c130_review_text_ios: 'PETO Finanzas가 돈 관리에 도움이 된다면 App Store 리뷰가 더 많은 사람에게 닿는 큰 힘이 됩니다. 감사합니다!',
   c130_review_text_web: 'PETO Finanzas가 돈 관리에 도움이 된다면 앱 스토어 리뷰가 더 많은 사람에게 닿는 큰 힘이 됩니다. 감사합니다!',
   review_yes: '⭐ Google Play에서 평가하기', c130_review_yes_ios: '⭐ App Store에서 평가하기',
-  c132_ob_google: 'Google로 계정 만들기', c132_ob_apple: 'Apple로 계정 만들기',
+  c132_ob_google: 'Google로 계정 만들기', c132_ob_apple: 'Apple로 계정 만들기', c133_sso_google: 'Google로 로그인', c133_sso_apple: 'Apple로 로그인', c133_sso_or: '또는 이메일로',
   c131_ob_first_hint: "계정 없이: 첫 지출을 기록하고 오늘 얼마를 쓸 수 있는지 확인하세요.", c131_q_title: "질문 3개로 홈이 당신에게 맞게 만들어집니다", c131_q_sub: "1분도 안 걸립니다. 건너뛰고 나중에 할 수 있습니다.", c131_q_goal: "1. 목표가 무엇인가요?", c131_goal_save: "저축하기", c131_goal_debt: "빚에서 벗어나기", c131_goal_control: "지출 관리하기", c131_q_income: "2. 수입은 얼마이고, 얼마나 자주 받나요?", c131_income_ph: "수입 (예: 800)", c131_q_pain: "3. 가장 힘든 점은 무엇인가요?", c131_pain_small: "작은 지출들", c131_pain_debt: "내 빚", c131_pain_month: "월말까지 버티기", c131_q_save: "저장하고 내 계획 보기", c131_skip: "건너뛰기", c131_plan_line: "목표: {goal} · 수입: {amount} ({freq})", c131_plan_line_noinc: "목표: {goal}", c131_edit: "답변 수정", c131_spend_estimate: "입력한 수입 기준 추정치입니다. 예산을 만들면 더 정확해집니다.", c131_saveplan_email: "이메일로 계정 만들기", c131_check_title: "시작 체크리스트", c131_check_expense: "첫 지출 기록하기", c131_check_goal: "목표 선택하기", c131_check_widget: "위젯을 화면에 놓기", c131_check_review: "PETO Finanzas 평가하기", c131_check_dismiss: "이 목록 숨기기", c131_review_later: "리뷰는 며칠 사용한 뒤에 요청합니다. 계속 기록하시면 여기서 여쭤볼게요.", c131_widget_title: "앱을 열지 않고 내 돈 확인", c131_widget_text: "PETO Finanzas 위젯을 홈 화면에 놓고 오늘 쓸 수 있는 금액을 한눈에 확인하세요.", c131_widget_add: "위젯 추가", c131_widget_ios1: "홈 화면을 길게 누르세요.", c131_widget_ios2: "위쪽 + 버튼을 누르세요.", c131_widget_ios3: "PETO Finanzas를 찾아 위젯 추가를 누르세요.", c131_widget_done_btn: "이미 추가했어요", c131_widget_android_manual: "홈 화면을 길게 누르고 위젯을 눌러 PETO Finanzas를 선택하세요.", c131_widget_unsupported: "이 전화는 한 번의 탭으로 위젯 추가를 지원하지 않습니다. 홈 화면에서 직접 추가하세요.",
   review_no: '나중에',
   share_report_title: '내 PETO Finanzas 요약',
@@ -11653,7 +11653,7 @@ ru: {
   c130_review_text_ios: 'Если PETO Finanzas помогает вам беречь деньги, отзыв в App Store очень поможет нам охватить больше людей. Спасибо!',
   c130_review_text_web: 'Если PETO Finanzas помогает вам беречь деньги, отзыв в вашем магазине приложений очень поможет нам охватить больше людей. Спасибо!',
   review_yes: '⭐ Оценить в Google Play', c130_review_yes_ios: '⭐ Оценить в App Store',
-  c132_ob_google: 'Создать аккаунт через Google', c132_ob_apple: 'Создать аккаунт через Apple',
+  c132_ob_google: 'Создать аккаунт через Google', c132_ob_apple: 'Создать аккаунт через Apple', c133_sso_google: 'Войти через Google', c133_sso_apple: 'Войти через Apple', c133_sso_or: 'или по электронной почте',
   c131_ob_first_hint: "Без аккаунта: запиши первый расход и посмотри, сколько можно потратить сегодня.", c131_q_title: "3 вопроса — и твой главный экран подстроится под тебя", c131_q_sub: "Меньше минуты. Можно пропустить и сделать позже.", c131_q_goal: "1. Какая у тебя цель?", c131_goal_save: "Копить", c131_goal_debt: "Выбраться из долгов", c131_goal_control: "Контролировать расходы", c131_q_income: "2. Сколько ты зарабатываешь и как часто?", c131_income_ph: "Твой доход (напр.: 800)", c131_q_pain: "3. Что болит больше всего?", c131_pain_small: "Мелкие расходы", c131_pain_debt: "Мои долги", c131_pain_month: "Дотянуть до конца месяца", c131_q_save: "Сохранить и увидеть мой план", c131_skip: "Пропустить", c131_plan_line: "Твоя цель: {goal} · Доход: {amount} ({freq})", c131_plan_line_noinc: "Твоя цель: {goal}", c131_edit: "Изменить мои ответы", c131_spend_estimate: "Оценка по указанному доходу. Станет точнее, когда составишь бюджет.", c131_saveplan_email: "Создать аккаунт по почте", c131_check_title: "Твой стартовый список", c131_check_expense: "Записать первый расход", c131_check_goal: "Выбрать цель", c131_check_widget: "Поставить виджет на экран", c131_check_review: "Оценить PETO Finanzas", c131_check_dismiss: "Скрыть этот список", c131_review_later: "Отзыв мы просим после нескольких дней использования: продолжай записывать, и мы спросим здесь.", c131_widget_title: "Твои деньги без открытия приложения", c131_widget_text: "Поставь виджет PETO Finanzas на главный экран и с одного взгляда видь, сколько можно потратить сегодня.", c131_widget_add: "Добавить виджет", c131_widget_ios1: "Нажми и удерживай главный экран.", c131_widget_ios2: "Нажми кнопку + сверху.", c131_widget_ios3: "Найди PETO Finanzas и нажми «Добавить виджет».", c131_widget_done_btn: "Я уже добавил", c131_widget_android_manual: "Нажми и удерживай главный экран, нажми «Виджеты» и выбери PETO Finanzas.", c131_widget_unsupported: "Этот телефон не позволяет добавить виджет одним касанием: добавь вручную с главного экрана.",
   review_no: 'Не сейчас',
   share_report_title: 'Моя сводка PETO Finanzas',
@@ -12784,7 +12784,7 @@ hi: {
   c130_review_text_ios: 'अगर PETO Finanzas आपके पैसे की देखभाल में मदद करता है, तो App Store पर समीक्षा हमें ज़्यादा लोगों तक पहुँचने में बहुत मदद करेगी। धन्यवाद!',
   c130_review_text_web: 'अगर PETO Finanzas आपके पैसे की देखभाल में मदद करता है, तो आपके ऐप स्टोर पर समीक्षा हमें ज़्यादा लोगों तक पहुँचने में बहुत मदद करेगी। धन्यवाद!',
   review_yes: '⭐ Google Play पर रेट करें', c130_review_yes_ios: '⭐ App Store पर रेट करें',
-  c132_ob_google: 'Google से खाता बनाएँ', c132_ob_apple: 'Apple से खाता बनाएँ',
+  c132_ob_google: 'Google से खाता बनाएँ', c132_ob_apple: 'Apple से खाता बनाएँ', c133_sso_google: 'Google से साइन इन करें', c133_sso_apple: 'Apple से साइन इन करें', c133_sso_or: 'या अपने ईमेल से',
   c131_ob_first_hint: "बिना खाते के: अपना पहला खर्च लिखो और देखो आज कितना खर्च कर सकते हो।", c131_q_title: "3 सवाल और तुम्हारी होम स्क्रीन तुम्हारे हिसाब से बन जाएगी", c131_q_sub: "एक मिनट से भी कम। छोड़कर बाद में भी कर सकते हो।", c131_q_goal: "1. तुम्हारा लक्ष्य क्या है?", c131_goal_save: "बचत करना", c131_goal_debt: "कर्ज़ से निकलना", c131_goal_control: "अपने खर्च काबू में रखना", c131_q_income: "2. तुम कितना कमाते हो और कितनी बार?", c131_income_ph: "तुम्हारी आय (जैसे: 800)", c131_q_pain: "3. सबसे ज़्यादा क्या चुभता है?", c131_pain_small: "छोटे-छोटे खर्च", c131_pain_debt: "मेरे कर्ज़", c131_pain_month: "महीने के अंत तक पहुँचना", c131_q_save: "सेव करके मेरा प्लान देखो", c131_skip: "छोड़ो", c131_plan_line: "तुम्हारा लक्ष्य: {goal} · आय: {amount} ({freq})", c131_plan_line_noinc: "तुम्हारा लक्ष्य: {goal}", c131_edit: "मेरे जवाब बदलो", c131_spend_estimate: "तुम्हारी बताई आय पर आधारित अनुमान। बजट बनाने पर यह और सटीक होगा।", c131_saveplan_email: "ईमेल से खाता बनाओ", c131_check_title: "तुम्हारी शुरुआत की सूची", c131_check_expense: "अपना पहला खर्च लिखो", c131_check_goal: "अपना लक्ष्य चुनो", c131_check_widget: "विजेट अपनी स्क्रीन पर लगाओ", c131_check_review: "PETO Finanzas को रेट करो", c131_check_dismiss: "यह सूची छिपाओ", c131_review_later: "रिव्यू कुछ दिन इस्तेमाल के बाद माँगते हैं: लिखते रहो, हम यहीं पूछेंगे।", c131_widget_title: "ऐप खोले बिना तुम्हारा पैसा", c131_widget_text: "PETO Finanzas विजेट अपनी होम स्क्रीन पर लगाओ और एक नज़र में देखो आज कितना खर्च कर सकते हो।", c131_widget_add: "विजेट जोड़ो", c131_widget_ios1: "अपनी होम स्क्रीन को दबाकर रखो।", c131_widget_ios2: "ऊपर + बटन दबाओ।", c131_widget_ios3: "PETO Finanzas खोजो और विजेट जोड़ो दबाओ।", c131_widget_done_btn: "मैंने जोड़ लिया", c131_widget_android_manual: "होम स्क्रीन दबाकर रखो, विजेट दबाओ और PETO Finanzas चुनो।", c131_widget_unsupported: "यह फ़ोन एक टैप में विजेट जोड़ने नहीं देता: होम स्क्रीन से खुद जोड़ो।",
   review_no: 'अभी नहीं',
   share_report_title: 'मेरा PETO Finanzas सारांश',
@@ -13915,7 +13915,7 @@ ar: {
   c130_review_text_ios: 'إذا كان PETO Finanzas يساعدك في العناية بأموالك، فتقييمك على App Store يساعدنا كثيرًا في الوصول إلى المزيد من الناس. شكرًا!',
   c130_review_text_web: 'إذا كان PETO Finanzas يساعدك في العناية بأموالك، فتقييمك في متجر التطبيقات يساعدنا كثيرًا في الوصول إلى المزيد من الناس. شكرًا!',
   review_yes: '⭐ التقييم على Google Play', c130_review_yes_ios: '⭐ التقييم على App Store',
-  c132_ob_google: 'إنشاء حساب باستخدام Google', c132_ob_apple: 'إنشاء حساب باستخدام Apple',
+  c132_ob_google: 'إنشاء حساب باستخدام Google', c132_ob_apple: 'إنشاء حساب باستخدام Apple', c133_sso_google: 'تسجيل الدخول باستخدام Google', c133_sso_apple: 'تسجيل الدخول باستخدام Apple', c133_sso_or: 'أو ببريدك الإلكتروني',
   c131_ob_first_hint: "بدون حساب: سجّل أول مصروف وشاهد كم يمكنك أن تنفق اليوم.", c131_q_title: "3 أسئلة وتصبح شاشتك الرئيسية على مقاسك", c131_q_sub: "أقل من دقيقة. يمكنك التخطي والقيام به لاحقًا.", c131_q_goal: "1. ما هو هدفك؟", c131_goal_save: "الادخار", c131_goal_debt: "الخروج من الديون", c131_goal_control: "التحكم في مصاريفي", c131_q_income: "2. كم تكسب وكل كم؟", c131_income_ph: "دخلك (مثال: 800)", c131_q_pain: "3. ما الذي يؤلمك أكثر؟", c131_pain_small: "المصاريف الصغيرة", c131_pain_debt: "ديوني", c131_pain_month: "الوصول إلى نهاية الشهر", c131_q_save: "احفظ وشاهد خطتي", c131_skip: "تخطي", c131_plan_line: "هدفك: {goal} · الدخل: {amount} ({freq})", c131_plan_line_noinc: "هدفك: {goal}", c131_edit: "تعديل إجاباتي", c131_spend_estimate: "تقدير حسب الدخل الذي ذكرته. يصبح أدق عندما تبني ميزانيتك.", c131_saveplan_email: "إنشاء حساب بالبريد", c131_check_title: "قائمة البداية الخاصة بك", c131_check_expense: "تسجيل أول مصروف", c131_check_goal: "اختيار هدفك", c131_check_widget: "وضع الأداة على شاشتك", c131_check_review: "تقييم PETO Finanzas", c131_check_dismiss: "إخفاء هذه القائمة", c131_review_later: "نطلب التقييم بعد أيام من الاستخدام: واصل التسجيل وسنسألك هنا.", c131_widget_title: "أموالك دون فتح التطبيق", c131_widget_text: "ضع أداة PETO Finanzas على شاشتك الرئيسية وشاهد بلمحة كم يمكنك أن تنفق اليوم.", c131_widget_add: "إضافة الأداة", c131_widget_ios1: "اضغط مطولًا على شاشتك الرئيسية.", c131_widget_ios2: "اضغط زر + في الأعلى.", c131_widget_ios3: "ابحث عن PETO Finanzas واضغط إضافة الأداة.", c131_widget_done_btn: "لقد أضفتها بالفعل", c131_widget_android_manual: "اضغط مطولًا على الشاشة الرئيسية، اضغط الأدوات واختر PETO Finanzas.", c131_widget_unsupported: "هذا الهاتف لا يسمح بإضافة الأداة بلمسة واحدة: أضفها يدويًا من الشاشة الرئيسية.",
   review_no: 'ليس الآن',
   share_report_title: 'ملخصي في PETO Finanzas',
@@ -26160,6 +26160,9 @@ function renderCloudCard() {
     const em = document.getElementById('cloud-email');
     if (em && cloudState.email && !em.value) em.value = cloudState.email;
   }
+  /* Compilación 133: Apple fuera en Android también en la
+     tarjeta de la nube, como en la bienvenida. */
+  syncCloudSso133();
   /* Compilación 56: la cabecera de la tarjeta de la nube
      (correo o «Sin cuenta») se refresca con cada pintado. */
   updateSetAccSummaries();
@@ -26271,6 +26274,10 @@ async function cloudBoot() {
         await cloudReconcile(false);
         sharedRefresh();
       }
+      /* Compilación 133: retorno web de «Entrar con Google/Apple»
+         de Ajustes — la reconciliación de arriba ya cerró el
+         retorno; la marca no debe quedar para otra sesión. */
+      cloudSso133Clear();
     }
   } catch (e) { /* sin red: la app sigue local */ }
   renderCloudCard();
@@ -26631,6 +26638,59 @@ async function obCreate132Finish132() {
   const gate = document.getElementById('view-gate103');
   if (gate) gate.hidden = true;
   enterApp();
+  return true;
+}
+
+/* ------------- Entrar con Google/Apple en Ajustes (Compilación 133,
+   reporte de Sterlin 26-dic-2026) -------------
+   En Ajustes → «Cuenta en la nube» solo salía correo/contraseña:
+   los botones Google/Apple vivían en la bienvenida (132) y en
+   «Guarda tu plan» (131), pero no aquí. Ahora la tarjeta de la
+   nube ofrece «Entrar con Google/Apple» encima del formulario,
+   reutilizando cloudSso123 (mismo flujo Supabase: linkIdentity
+   si hay sesión anónima de la entrevista, signInWithOAuth si
+   no; sirve para entrar y para crear). Apple se oculta en
+   Android, como en la bienvenida; Google, siempre. Al tocar se
+   deja la marca peto_cloud_sso133 porque el proveedor saca a la
+   persona de la app/página: al volver con sesión se reconcilia
+   como en onCloudSignIn (la nube de una cuenta que ya existía
+   manda según cloudReconcile) en vez del cloudPush directo de
+   ob123SsoFinish, que pisaría esa nube con lo local. Si el SSO
+   falla, el aviso suave sale en cloud-error y la marca se
+   limpia; el correo sigue ahí, intacto. */
+const CLOUD_SSO133_KEY = 'peto_cloud_sso133';
+function cloudSso133Pending() {
+  try { return localStorage.getItem(CLOUD_SSO133_KEY) === '1'; } catch (e) { return false; }
+}
+function cloudSso133Clear() {
+  try { localStorage.removeItem(CLOUD_SSO133_KEY); } catch (e) { /* sin marca que borrar */ }
+}
+function syncCloudSso133() {
+  const apple = document.getElementById('btn-cloud-apple133');
+  if (apple) apple.hidden = proPlatformName() === 'android';
+}
+function onCloudSso133(provider) {
+  try { localStorage.setItem(CLOUD_SSO133_KEY, '1'); } catch (e) { /* el retorno entra por la sesión igual */ }
+  showError('cloud-error', '');
+  cloudSso123(provider, null);
+}
+function cloudSso133Error() {
+  if (!cloudSso133Pending()) return;
+  cloudSso133Clear();
+  showError('cloud-error', t('c123_sso_unavail'));
+}
+/* Cierre del retorno nativo (lo llama ob123SsoFinish): con marca
+   pendiente y sesión real se reconcilia como el «Entrar» de
+   correo. En demo jamás. Devuelve true solo si completó, para
+   que el llamador no siga con su cloudPush/oferta de Pro. El
+   retorno web lo cierra cloudBoot reconciliando al arrancar. */
+async function cloudSso133Finish133() {
+  if (demoMode || !cloudUser || !db || !cloudSso133Pending()) return false;
+  cloudSso133Clear();
+  await cloudReconcile(true);
+  sharedRefresh();
+  renderCloudCard();
+  cloudStatus(t('cloud_ok_in'));
   return true;
 }
 async function onObSignIn(ev) {
@@ -32809,22 +32869,42 @@ const PetoBilling = {
     if (!this._initPromise) {
       this._initPromise = (async () => {
         const C = this._bridge();
-        if (!C) { this.available = false; return false; }
+        if (!C) { this.available = false; this._initPromise = null; return false; }
         try {
           const platform = this._platform(C);
-          this._listen(C);
-          C.store.register(proProducts().map((p) => ({
-            id: p.id,
-            type: C.ProductType.PAID_SUBSCRIPTION,
-            platform
-          })));
+          if (!this._listening133) { this._listen(C); this._listening133 = true; }
+          if (!this._registered133) {
+            C.store.register(proProducts().map((p) => ({
+              id: p.id,
+              type: C.ProductType.PAID_SUBSCRIPTION,
+              platform
+            })));
+            this._registered133 = true;
+          }
           const errors = await C.store.initialize([platform]);
-          if (errors && errors.length) { this.available = false; return false; }
+          /* Arreglo 26-dic-2026: initialize() devuelve el PRIMER error
+             de carga de productos. Si UN producto no está activo en
+             la tienda (peto_pro_anual en borrador), ese error NO debe
+             tumbar la compra del otro plan: el muro degrada a un solo
+             plan. Solo es fatal si NINGÚN producto cargó con oferta. */
+          this._lastInitErrors133 = errors || [];
+          const anyLoaded = proProducts().some((p) => {
+            try {
+              const prod = C.store.get(p.id, platform);
+              return !!(prod && typeof prod.getOffer === 'function' && prod.getOffer());
+            } catch (e) { return false; }
+          });
+          if (!anyLoaded && errors && errors.length) {
+            this.available = false;
+            this._initPromise = null; /* reintentar en la próxima apertura */
+            return false;
+          }
           this.available = true;
           this._sync();
           return true;
         } catch (e) {
           this.available = false;
+          this._initPromise = null;
           return false;
         }
       })();
@@ -35760,7 +35840,7 @@ async function cloudSso123(provider, m) {
   const d = m ? (m.data || (m.data = {})) : {};
   if (!sb) {
     if (m) { d.error = t('c123_sso_unavail'); renderAiChat(); }
-    else { const e131 = document.getElementById('saveplan131-error'); if (e131) { e131.textContent = t('c123_sso_unavail'); e131.hidden = false; } const e132 = document.getElementById('ob-create-error132'); if (e132) { e132.textContent = t('c123_sso_unavail'); e132.hidden = false; } obCreate132Clear(); }
+    else { const e131 = document.getElementById('saveplan131-error'); if (e131) { e131.textContent = t('c123_sso_unavail'); e131.hidden = false; } const e132 = document.getElementById('ob-create-error132'); if (e132) { e132.textContent = t('c123_sso_unavail'); e132.hidden = false; } obCreate132Clear(); cloudSso133Error(); }
     return;
   }
   const native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
@@ -35782,7 +35862,7 @@ async function cloudSso123(provider, m) {
     }
   } catch (e) {
     if (m) { d.error = t('c123_sso_unavail'); renderAiChat(); }
-    else { const e131 = document.getElementById('saveplan131-error'); if (e131) { e131.textContent = t('c123_sso_unavail'); e131.hidden = false; } const e132 = document.getElementById('ob-create-error132'); if (e132) { e132.textContent = t('c123_sso_unavail'); e132.hidden = false; } obCreate132Clear(); }
+    else { const e131 = document.getElementById('saveplan131-error'); if (e131) { e131.textContent = t('c123_sso_unavail'); e131.hidden = false; } const e132 = document.getElementById('ob-create-error132'); if (e132) { e132.textContent = t('c123_sso_unavail'); e132.hidden = false; } obCreate132Clear(); cloudSso133Error(); }
   }
 }
 
@@ -35806,6 +35886,10 @@ async function ob123SsoFinish(user) {
      existía, su nube manda) y no sigue el camino de la
      entrevista/«Guarda tu plan». Sin marca, intacto. */
   if (await obCreate132Finish132()) return;
+  /* Compilación 133: si el SSO salió de Ajustes → Cuenta en la
+     nube, se reconcilia como el «Entrar» de correo y no se
+     sigue con el cloudPush de abajo. */
+  if (await cloudSso133Finish133()) return;
   try { await cloudPush(); } catch (e) { /* la nube reintenta sola */ }
   if (!ob123MaybeBankCard()) { markProOfferPending120(); maybeShowProOffer120(); }
 }
@@ -37253,6 +37337,11 @@ function wireEvents() {
   document.getElementById('ob-create-google132').addEventListener('click', () => onObCreate132('google'));
   document.getElementById('ob-create-apple132').addEventListener('click', () => onObCreate132('apple'));
   syncObCreate132();
+  /* Compilación 133: «Entrar con Google/Apple» en Ajustes →
+     Cuenta en la nube, encima del formulario de correo. */
+  document.getElementById('btn-cloud-google133').addEventListener('click', () => onCloudSso133('google'));
+  document.getElementById('btn-cloud-apple133').addEventListener('click', () => onCloudSso133('apple'));
+  syncCloudSso133();
   document.getElementById('ob-signin-open').addEventListener('click', openObSignIn);
   document.getElementById('ob-signin-panel').addEventListener('submit', onObSignIn);
   document.getElementById('ob-signin-back').addEventListener('click', closeObSignIn);
