@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-12-25",
+  "actualizado": "2026-12-26",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -534,6 +534,20 @@
       "titulo": "La canción de barrer",
       "archivo": "assets/cancion-2026-12-25-barrer.mp3",
       "fecha": "2026-12-25"
+    },
+    {
+      "id": "dibujo-2026-12-26-vaca",
+      "tipo": "dibujo",
+      "titulo": "Tito y la vaca",
+      "archivo": "assets/dibujo-2026-12-26-vaca.png",
+      "fecha": "2026-12-26"
+    },
+    {
+      "id": "cancion-2026-12-26-bano",
+      "tipo": "cancion",
+      "titulo": "La canción del baño",
+      "archivo": "assets/cancion-2026-12-26-bano.mp3",
+      "fecha": "2026-12-26"
     }
   ]
 }
