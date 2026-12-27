@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-12-26",
+  "actualizado": "2026-12-27",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -548,6 +548,20 @@
       "titulo": "La canción del baño",
       "archivo": "assets/cancion-2026-12-26-bano.mp3",
       "fecha": "2026-12-26"
+    },
+    {
+      "id": "dibujo-2026-12-27-oveja",
+      "tipo": "dibujo",
+      "titulo": "Tito y la oveja",
+      "archivo": "assets/dibujo-2026-12-27-oveja.png",
+      "fecha": "2026-12-27"
+    },
+    {
+      "id": "cancion-2026-12-27-juguetes",
+      "tipo": "cancion",
+      "titulo": "La canción de guardar los juguetes",
+      "archivo": "assets/cancion-2026-12-27-juguetes.mp3",
+      "fecha": "2026-12-27"
     }
   ]
 }
