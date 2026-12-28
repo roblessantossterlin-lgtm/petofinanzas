@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-12-27",
+  "actualizado": "2026-12-28",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -562,6 +562,20 @@
       "titulo": "La canción de guardar los juguetes",
       "archivo": "assets/cancion-2026-12-27-juguetes.mp3",
       "fecha": "2026-12-27"
+    },
+    {
+      "id": "dibujo-2026-12-28-cerdo",
+      "tipo": "dibujo",
+      "titulo": "Tito y el cerdo",
+      "archivo": "assets/dibujo-2026-12-28-cerdo.png",
+      "fecha": "2026-12-28"
+    },
+    {
+      "id": "cancion-2026-12-28-tomaragua",
+      "tipo": "cancion",
+      "titulo": "La canción de tomar agua",
+      "archivo": "assets/cancion-2026-12-28-tomaragua.mp3",
+      "fecha": "2026-12-28"
     }
   ]
 }
