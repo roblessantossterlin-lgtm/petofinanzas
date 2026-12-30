@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-12-29",
+  "actualizado": "2026-12-30",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -590,6 +590,20 @@
       "titulo": "La canción del ejercicio",
       "archivo": "assets/cancion-2026-12-29-ejercicio.mp3",
       "fecha": "2026-12-29"
+    },
+    {
+      "id": "dibujo-2026-12-30-cabra",
+      "tipo": "dibujo",
+      "titulo": "Tito y la cabra",
+      "archivo": "assets/dibujo-2026-12-30-cabra.png",
+      "fecha": "2026-12-30"
+    },
+    {
+      "id": "cancion-2026-12-30-cocinar",
+      "tipo": "cancion",
+      "titulo": "La canción de cocinar",
+      "archivo": "assets/cancion-2026-12-30-cocinar.mp3",
+      "fecha": "2026-12-30"
     }
   ]
 }
