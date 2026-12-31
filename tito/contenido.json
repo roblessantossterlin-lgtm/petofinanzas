@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-12-30",
+  "actualizado": "2026-12-31",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -604,6 +604,20 @@
       "titulo": "La canción de cocinar",
       "archivo": "assets/cancion-2026-12-30-cocinar.mp3",
       "fecha": "2026-12-30"
+    },
+    {
+      "id": "dibujo-2026-12-31-burro",
+      "tipo": "dibujo",
+      "titulo": "Tito y el burro",
+      "archivo": "assets/dibujo-2026-12-31-burro.png",
+      "fecha": "2026-12-31"
+    },
+    {
+      "id": "cancion-2026-12-31-comer",
+      "tipo": "cancion",
+      "titulo": "La canción de comer en la mesa",
+      "archivo": "assets/cancion-2026-12-31-comer.mp3",
+      "fecha": "2026-12-31"
     }
   ]
 }
