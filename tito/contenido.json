@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2026-12-31",
+  "actualizado": "2027-01-01",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -618,6 +618,20 @@
       "titulo": "La canción de comer en la mesa",
       "archivo": "assets/cancion-2026-12-31-comer.mp3",
       "fecha": "2026-12-31"
+    },
+    {
+      "id": "dibujo-2027-01-01-ardilla",
+      "tipo": "dibujo",
+      "titulo": "Tito y la ardilla",
+      "archivo": "assets/dibujo-2027-01-01-ardilla.png",
+      "fecha": "2027-01-01"
+    },
+    {
+      "id": "cancion-2027-01-01-jugar",
+      "tipo": "cancion",
+      "titulo": "La canción de jugar sin pelear",
+      "archivo": "assets/cancion-2027-01-01-jugar.mp3",
+      "fecha": "2027-01-01"
     }
   ]
 }
