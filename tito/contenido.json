@@ -1,7 +1,7 @@
 {
   "app": "tito-el-zorrito",
   "version": 1,
-  "actualizado": "2027-01-01",
+  "actualizado": "2027-01-02",
   "items": [
     {
       "id": "dibujo-2026-11-19-pez",
@@ -632,6 +632,20 @@
       "titulo": "La canción de jugar sin pelear",
       "archivo": "assets/cancion-2027-01-01-jugar.mp3",
       "fecha": "2027-01-01"
+    },
+    {
+      "id": "dibujo-2027-01-02-cebra",
+      "tipo": "dibujo",
+      "titulo": "Tito y la cebra",
+      "archivo": "assets/dibujo-2027-01-02-cebra.png",
+      "fecha": "2027-01-02"
+    },
+    {
+      "id": "cancion-2027-01-02-hermanitos",
+      "tipo": "cancion",
+      "titulo": "La canción de los hermanitos",
+      "archivo": "assets/cancion-2027-01-02-hermanitos.mp3",
+      "fecha": "2027-01-02"
     }
   ]
 }
